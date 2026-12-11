@@ -1,0 +1,329 @@
+# Victorian terrace 1 (straight)
+output_prefix: "victorian_terraces_1"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: tiles
+  roof_2: none
+
+ground:
+  # Rear garden lawns
+  - type: rect
+    material: grass
+  # Paved by street (8-unit front yard/pavement)
+  - type: rect
+    x: 0
+    y: 56
+    w: 64
+    d: 8
+    material: concrete
+    snow: false
+  - type: rect
+    x: 0
+    y: 16
+    w: 64
+    d: 16
+    material: concrete
+    snow: false
+    y_repeat_count: 4
+    y_repeat_distance: 16
+
+objects:
+  # terrace (y=32..56, 8 units back from road at y=64)
+  - type: group
+    name: "terrace"
+    x: 0
+    y: 32
+    z: 0
+    x_repeat_count: 4
+    x_repeat_distance: 16
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 16
+        d: 24
+        h: 24
+        material: wall_1;wall_1;wall_2;wall_1
+        windows: w,d;w,0,0
+        window_width: 4;2
+        surround_material: wall_2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # First floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 24
+        w: 16
+        d: 24
+        h: 20
+        material: wall_1;wall_1;wall_2;wall_1
+        windows: w;0
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # Main pitched roof
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 44
+        w: 16
+        d: 24
+        pitch: "1:1"
+        orientation: "x"
+        end1: "gable"
+        end2: "gable"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 0
+
+      # Chimneys
+      - type: chimney
+        x: 16
+        y: 10
+        z: 0
+        w: 2
+        d: 4
+        h: 64
+        material: wall_1
+        pot_material: wall_1
+
+      # Drainpipes
+      - type: line
+        x: 1,1
+        y: -0.5,-0.5
+        z: 0,43
+        material: metalwork
+        width: 2
+      - type: line
+        x: 1,1
+        y: 23.5,23.5
+        z: 0,43
+        material: metalwork
+        width: 2
+
+      # End exposed pipework
+      - type: line
+        x: 16.5,16.5,16.5
+        y: 20,20,16
+        z: 0,24,28
+        material: metalwork
+        width: 2
+      - type: line
+        x: -0.5,-0.5,-0.5,-0.5
+        y: 16,16,20,20
+        z: 0,20,24,28
+        material: metalwork
+        width: 2
+      - type: line
+        x: -0.5,-0.5,-0.5
+        y: 16,12,12
+        z: 20,24,30
+        material: metalwork
+        width: 2
+
+  # Rear extension: flat-roof wing
+  - type: group
+    name: "Rear flat-roof extension"
+    x: 0
+    y: 20
+    z: 0
+    objects:
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 8
+        d: 12
+        h: 24
+        material: wall_2
+        windows: 0;w,d;0;0
+        window_width: 4
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: flat_roof
+        x: 0
+        y: 0
+        z: 24
+        w: 8
+        d: 12
+        roof_material: roof_2
+        facia: true
+        overhang: 0
+
+  # Rear extension: single-slope wing
+  - type: group
+    name: "Rear single-slope extension"
+    x: 32
+    y: 24
+    z: 0
+    objects:
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 16
+        d: 8
+        h: 24
+        material: wall_2
+        windows: w,d;0
+        window_width: 4
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: single_slope_roof
+        x: 0
+        y: 0
+        z: 24
+        w: 16
+        d: 8
+        roof_material: roof_1
+        wall_material: wall_2
+        raised_edge: SW
+        facia: true
+        overhang: 0
+
+  # Front walls & railings
+  # terrace
+  - type: group
+    name: "terrace"
+    x: 0
+    y: 56
+    z: 0
+    objects:
+      - type: wall
+        x: 0,0
+        y: 0,8
+        z: 0
+        h: 8
+        material: wall_1
+        x_repeat_count: 4
+        x_repeat_distance: 16
+      - type: wall
+        x: 63,63
+        y: 0,8
+        z: 0
+        h: 8
+        material: wall_1
+
+  # Internal garden-garden separators (perimeter walls provided by standard fences)
+  - type: wall
+    x: 16,16
+    y: 0,32
+    z: 0
+    h: 12
+    material: wall_1
+  - type: wall
+    x: 32,32
+    y: 0,32
+    z: 0
+    h: 12
+    material: wall_1
+  - type: wall
+    x: 48,48
+    y: 0,28
+    z: 0
+    h: 12
+    material: wall_1
+
+  # Garden plants and hedges
+  # Front detail
+  - type: sphere
+    x: 22
+    y: 58
+    z: 0
+    radius: 2
+    material: foliage_1
+
+  # Garden 1 (x: 0-16, y: 0-24) — rear extension at x: 0-8, y: 24-36
+  - type: sphere
+    x: 10
+    y: 4
+    z: 2
+    radius: 2
+    material: foliage_3
+    x_repeat_count: 2
+    x_repeat_distance: 4
+  - type: block
+    x: 1
+    y: 2
+    z: 0
+    w: 2
+    d: 12
+    h: 10
+    material: foliage_1
+
+  # Garden 2 (x: 16-32, y: 0-36)
+  - type: block
+    x: 18
+    y: 2
+    z: 0
+    w: 12
+    d: 2
+    h: 14
+    material: foliage_2
+  - type: sphere
+    x: 18
+    y: 10
+    z: 2
+    radius: 2
+    material: foliage_4
+    y_repeat_count: 3
+    y_repeat_distance: 8
+
+  # Garden 3 (x: 32-48, y: 0-28) — rear extension at x: 32-48, y: 28-36
+  - type: block
+    x: 34
+    y: 2
+    z: 0
+    w: 2
+    d: 10
+    h: 12
+    material: foliage_3
+  - type: sphere
+    x: 42
+    y: 6
+    z: 2
+    radius: 3
+    material: foliage_2
+
+  # Garden 4 (x: 48-64, y: 0-32)
+  - type: block
+    x: 50
+    y: 2
+    z: 0
+    w: 10
+    d: 2
+    h: 16
+    material: foliage_4
+  - type: sphere
+    x: 60
+    y: 14
+    z: 2
+    radius: 2
+    material: foliage_1
+    y_repeat_count: 2
+    y_repeat_distance: 8
+  

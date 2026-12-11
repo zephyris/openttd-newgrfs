@@ -1,0 +1,166 @@
+# Interwar bungalow 2 (40x32, no garage, 2 chimneys)
+output_prefix: "interwar_bungalow_2"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: brick
+  wall_2: wood
+  roof_1: tiles
+  roof_2: none
+
+ground:
+  # Garden lawns (transparent grass mask)
+  - type: rect
+    material: grass
+  # Front entrance path aligned to standard fence gate
+  - type: rect
+    x: 28
+    y: 52
+    w: 8
+    d: 12
+    material: concrete
+    snow: false
+  # Front terrace strip
+  - type: rect
+    x: 12
+    y: 52
+    w: 40
+    d: 4
+    material: paving
+    snow: false
+  # Rear patio
+  - type: rect
+    x: 12
+    y: 12
+    w: 40
+    d: 8
+    material: paving
+    snow: false
+
+objects:
+  # Wide, shallow bungalow (40x32)
+  - type: group
+    name: "bungalow"
+    x: 12
+    y: 20
+    z: 0
+    objects:
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 40
+        d: 32
+        h: 24
+        material: wall_1
+        windows: "w,w,d,w,w;w,0,0,w;w,w,d,w,w;w,0,0,w"
+        window_width: "4;3;3;3"
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+
+      - type: pitched_roof
+        x: 0
+        y: -2
+        z: 24
+        w: 40
+        d: 36
+        pitch: "1:1"
+        orientation: "x"
+        end1: "full_hip"
+        end2: "full_hip"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 0
+        fascia: false
+
+      # 2 symmetrical side chimneys (1 NW, 1 SE)
+      - type: group
+        name: "chimney NW"
+        objects:
+          - type: pitched_roof
+            x: 0
+            y: 12
+            z: 24
+            w: 12
+            d: 8
+            pitch: "2:1"
+            orientation: "x"
+            end1: "parapet"
+            end2: "gable"
+            overhang: 0
+            fascia: false
+            roof_material: roof_1
+            wall_material: wall_1
+          - type: chimney
+            x: 0
+            y: 15
+            z: 0
+            w: 2
+            d: 2
+            h: 48
+            material: wall_1
+            pot_material: wall_1
+
+      - type: group
+        name: "chimney SE"
+        objects:
+          - type: pitched_roof
+            x: 28
+            y: 12
+            z: 24
+            w: 12
+            d: 8
+            pitch: "2:1"
+            orientation: "x"
+            end1: "gable"
+            end2: "parapet"
+            overhang: 0
+            fascia: false
+            roof_material: roof_1
+            wall_material: wall_1
+          - type: chimney
+            x: 38
+            y: 15
+            z: 0
+            w: 2
+            d: 2
+            h: 48
+            material: wall_1
+            pot_material: wall_1
+
+      # Drainpipes
+      - type: vertical_cylinder
+        x: 1
+        y: -0.5
+        z: 0
+        radius: 0.3
+        h: 23
+        x_repeat_count: 2
+        x_repeat_distance: 38
+        material: metalwork
+
+  # Garden shrubs
+  - type: sphere
+    x: 6
+    y: 54
+    z: 2
+    radius: 3
+    material: foliage_2
+  - type: sphere
+    x: 56
+    y: 10
+    z: 2
+    radius: 3
+    material: foliage_1

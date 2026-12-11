@@ -1,0 +1,391 @@
+# Old tall tenements (straight): 6-storey Scottish Old Town stone tenements
+output_prefix: "old_tall_tenements_1"
+canvas_height: 512
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: tiles
+
+ground:
+  # Rear garden yard
+  - type: rect
+    material: paving
+  # Paved by street
+  - type: rect
+    x: 0
+    y: 60
+    w: 64
+    d: 4
+    material: concrete
+    snow: false
+  - type: rect
+    x: 0
+    y: 16
+    w: 64
+    d: 16
+    material: concrete
+    snow: false
+    y_repeat_count: 4
+    y_repeat_distance: 16
+
+objects:
+  # tenement
+  - type: group
+    name: "right wing"
+    x: 48
+    y: 16
+    z: 0
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 16
+        d: 40
+        h: 24
+        material: wall_1
+        windows: w,0;0,w,0,0,w,0
+        window_height: 0.6
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+        z_repeat_count: 6
+        z_repeat_distance: 24
+      # Roof
+      - type: single_slope_roof
+        x: 0
+        y: 20
+        z: 144
+        w: 16
+        d: 20
+        pitch: "1:1"
+        raised_edge: "NE"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 1
+      - type: storey
+        x: 0
+        y: 0
+        z: 144
+        w: 16
+        d: 20
+        h: 16
+        material: wall_1
+        windows: w,0;0,w,0,0,w,0
+        window_height: 0.6
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+      - type: flat_parapet_roof
+        x: 0
+        y: 0
+        z: 160
+        w: 16
+        d: 20
+        roof_material: roof_2
+        wall_material: wall_1
+        parapet_height: 2
+      - type: chimney
+        x: 0
+        y: 4
+        z: 0
+        w: 2
+        d: 10
+        h: 182
+        material: wall_1
+        pot_material: wall_2
+      # Pipework
+      - type: line
+        x: 14,14
+        y: 40.5,40.5
+        z: 0,144
+        width: 3
+        material: metalwork
+      - type: line
+        x: 2,2,2
+        y: -0.5,-0.5,1
+        z: 0,160,160
+        width: 3
+        material: metalwork
+      - type: line
+        x: 14,14,10,10
+        y: -0.5,-0.5,-0.5,-0.5
+        z: 0,48,52,80
+        width: 3
+        material: metalwork
+      - type: line
+        x: 14,6
+        y: -0.5,-0.5
+        z: 20,26
+        width: 2
+        material: metalwork
+  - type: group
+    name: "middle wing"
+    x: 24
+    y: 16
+    z: 0
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 24
+        d: 40
+        h: 24
+        material: wall_1
+        windows: w,d,w;w,0,0,0,w,0;0,d,w;w,0,0,0,w,0
+        window_height: 0.7
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: storey
+        x: 0
+        y: 0
+        z: 24
+        w: 24
+        d: 40
+        h: 24
+        material: wall_1
+        windows: w,w,w;0,w,0,0,w,0;w,0,w;0,w,0,0,w,0
+        window_height: 0.7
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+        z_repeat_count: 5
+        z_repeat_distance: 24
+      # Roof
+      - type: pitched_roof
+        x: 0
+        y: 2
+        z: 144
+        w: 24
+        d: 38
+        pitch: 1.6
+        roof_material: roof_1
+        wall_material: wall_1
+        end1: parapet
+        end2: parapet
+      - type: storey
+        x: 0
+        y: 0
+        z: 144
+        w: 24
+        d: 20
+        h: 16
+        material: wall_1
+        windows: w,w,w;0,w,0,0,w,0;w,0,w;0,w,0,0,w,0
+        window_height: 0.7
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 160
+        w: 24
+        d: 20
+        roof_material: roof_1
+        wall_material: wall_1
+        orientation: "y"
+        end1: "parapet"
+        end2: "gable"
+      - type: chimney
+        x: 8
+        y: 0
+        z: 0
+        w: 8
+        d: 2
+        h: 182
+        material: wall_1
+        pot_material: wall_2
+      - type: chimney
+        x: 20
+        y: 24
+        z: 0
+        w: 2
+        d: 12
+        h: 182
+        material: wall_1
+        pot_material: wall_2
+      # Pipework
+      - type: line
+        x: 22,22
+        y: 40.5,40.5
+        z: 0,144
+        width: 3
+        material: metalwork
+  - type: group
+    name: "left wing"
+    x: 0
+    y: 16
+    z: 0
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 24
+        d: 40
+        h: 24
+        material: wall_1
+        windows: w,d;0,w,0,w,0,0;w;0,w,0,w,0,0
+        window_height: 0.6
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+        surround_material: wall_2
+      - type: storey
+        x: 0
+        y: 0
+        z: 24
+        w: 24
+        d: 40
+        h: 20
+        material: wall_1
+        windows: w;w,0,w,0,0,0;w;w,0,w,0,0,0
+        window_height: 0.6
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+        surround_material: wall_2
+        z_repeat_count: 6
+        z_repeat_distance: 20
+      # Roof
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 144
+        w: 24
+        d: 40
+        pitch: 1.6
+        roof_material: roof_1
+        wall_material: wall_1
+        end1: gable
+        end2: gable
+        overhang: 1
+      - type: storey
+        x: 8
+        y: 2
+        z: 146
+        w: 8
+        d: 20
+        h: 20
+        material: wall_1
+        windows: w;0
+        window_height: 0.6
+        window_width: 4
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: pitched_roof
+        x: 8
+        y: 2
+        z: 166
+        w: 8
+        d: 20
+        roof_material: roof_1
+        wall_material: wall_1
+        orientation: "y"
+        end1: "full_hip"
+        end2: "gable"
+      - type: storey
+        x: 8
+        y: 18
+        z: 146
+        w: 8
+        d: 20
+        h: 20
+        material: wall_1
+        windows: w;0
+        window_height: 0.6
+        window_width: 4
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: pitched_roof
+        x: 8
+        y: 18
+        z: 166
+        w: 8
+        d: 20
+        roof_material: roof_1
+        wall_material: wall_1
+        orientation: "y"
+        end1: "gable"
+        end2: "full_hip"
+      - type: chimney
+        x: 0
+        y: 8
+        z: 0
+        w: 2
+        d: 8
+        h: 178
+        material: wall_1
+        pot_material: wall_2
+        y_repeat_count: 2
+        y_repeat_distance: 16
+      # Pipework
+      - type: line
+        x: 22,22
+        y: 40.5,40.5
+        z: 0,144
+        width: 3
+        material: metalwork
+      - type: line
+        x: 2,2
+        y: -0.5,-0.5
+        z: 0,144
+        width: 3
+        material: metalwork
+      - type: line
+        x: 16,16,22,22
+        y: -0.5,-0.5,-0.5,-0.5
+        z: 0,20,26,152
+        width: 3
+        material: metalwork
+      - type: line
+        x: 16,22
+        y: -0.5,-0.5
+        z: 48,44
+        width: 2
+        material: metalwork
+        z_repeat_count: 5
+        z_repeat_distance: 20
+
+
+  # Garden & party walls
+  - type: wall
+    x: 0,0,63,63
+    y: 16,0,0,16
+    z: 0
+    h: 16
+    material: wall_1
+

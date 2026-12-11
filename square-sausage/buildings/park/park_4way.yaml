@@ -1,0 +1,133 @@
+# Park tile variant: 4-way crossroads (paths on all 4 sides, 0 benches)
+output_prefix: "park_4way"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: wood
+  roof_1: none
+
+ground:
+  # Transparent climate grass base
+  - type: rect
+    material: grass
+  # Central concrete square (20..44 x 20..44)
+  - type: rect
+    x: 20
+    y: 20
+    w: 24
+    d: 24
+    material: concrete
+    snow: false
+  # SW path to tile edge
+  - type: rect
+    x: 28
+    y: 44
+    w: 8
+    d: 20
+    material: concrete
+    snow: false
+  # SE path to tile edge
+  - type: rect
+    x: 44
+    y: 28
+    w: 20
+    d: 8
+    material: concrete
+    snow: false
+  # NW path to tile edge
+  - type: rect
+    x: 0
+    y: 28
+    w: 20
+    d: 8
+    material: concrete
+    snow: false
+  # NE path to tile edge
+  - type: rect
+    x: 28
+    y: 0
+    w: 8
+    d: 20
+    material: concrete
+    snow: false
+
+objects:
+  # Shrubs lining SW path
+  - type: sphere
+    x: 25
+    y: 47
+    z: 1.5
+    radius: 1.8
+    x_repeat_count: 2
+    x_repeat_distance: 14
+    y_repeat_count: 3
+    y_repeat_distance: 5
+    material: foliage_2
+  # Shrubs lining SE path
+  - type: sphere
+    x: 47
+    y: 25
+    z: 1.5
+    radius: 1.8
+    x_repeat_count: 3
+    x_repeat_distance: 5
+    y_repeat_count: 2
+    y_repeat_distance: 14
+    material: foliage_2
+  # Shrubs lining NW path
+  - type: sphere
+    x: 7
+    y: 25
+    z: 1.5
+    radius: 1.8
+    x_repeat_count: 3
+    x_repeat_distance: 5
+    y_repeat_count: 2
+    y_repeat_distance: 14
+    material: foliage_2
+  # Shrubs lining NE path
+  - type: sphere
+    x: 25
+    y: 7
+    z: 1.5
+    radius: 1.8
+    x_repeat_count: 2
+    x_repeat_distance: 14
+    y_repeat_count: 3
+    y_repeat_distance: 5
+    material: foliage_2
+  # Corner ornamental shrubs (well clear of perimeter hedges/railings)
+  - type: sphere
+    x: 12
+    y: 12
+    z: 2
+    radius: 2.2
+    material: foliage_3
+  - type: sphere
+    x: 52
+    y: 12
+    z: 2
+    radius: 2.2
+    material: foliage_4
+  - type: sphere
+    x: 12
+    y: 52
+    z: 2
+    radius: 2.2
+    material: foliage_4
+  - type: sphere
+    x: 52
+    y: 52
+    z: 2
+    radius: 2.2
+    material: foliage_3

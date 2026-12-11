@@ -1,0 +1,12 @@
+# Garden/park hedge - adjacent pair (SW + SE)
+output_prefix: "hedges_pair"
+canvas_height: 256
+
+objects:
+  - type: wall
+    x: 0,62,62
+    y: 62,62,0
+    z: 0
+    h: 12
+    thickness: 2
+    material: foliage_1

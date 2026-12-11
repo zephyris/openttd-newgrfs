@@ -1,0 +1,337 @@
+output_prefix: church_1
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: stone
+  wall_2: stone
+  roof_1: tiles
+  roof_2: tiles
+  woodwork: wood
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 32
+  y: 0
+  w: 8
+  d: 64
+  material: concrete
+  snow: false
+objects:
+- type: group
+  name: navel
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 16
+    z: 0
+    w: 64
+    d: 32
+    h: 44
+    material: wall_1
+    windows: w
+    window_width: 3;6
+    window_style: arched_window
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8;8
+    wall_thickness: 3
+  - type: parapet_pitched_roof
+    x: 0
+    y: 16
+    z: 44
+    w: 64
+    d: 32
+    pitch: 2
+    orientation: x
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: storey
+    x: -2
+    y: 24
+    z: 0
+    w: 68
+    d: 16
+    h: 64
+    material: wall_1
+    windows: 0;w
+    window_width: 3;12
+    window_style: arched_window
+    window_height: 0.8
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 16
+    wall_thickness: 3
+  - type: parapet_pitched_roof
+    x: -2
+    y: 24
+    z: 64
+    w: 68
+    d: 16
+    pitch: '2:1'
+    orientation: x
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: storey
+    x: 24
+    y: 8
+    z: 0
+    w: 24
+    d: 48
+    h: 44
+    material: wall_1
+    windows: w,d,w;w
+    window_width: 3,8,3;8
+    window_style: arched_window
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+    wall_thickness: 3
+  - type: parapet_pitched_roof
+    x: 24
+    y: 8
+    z: 44
+    w: 24
+    d: 48
+    pitch: '2:1'
+    orientation: y
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: fence
+    x: 0,24,24
+    y: 47,47,56
+    z: 48
+    post_spacing: 2
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: roof_2
+  - type: fence
+    x: 0,24,24
+    y: 16,16,8
+    z: 48
+    post_spacing: 2
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: roof_2
+  - type: fence
+    x: 48,48,64
+    y: 56,47,47
+    z: 48
+    post_spacing: 2
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: roof_2
+  - type: fence
+    x: 48,48,64
+    y: 8,16,16
+    z: 48
+    post_spacing: 2
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: roof_2
+  - type: group
+    name: butress
+    x: 7
+    y: 12
+    z: 0
+    x_repeat_count: 7
+    x_repeat_distance: 8
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      w: 2
+      d: 4
+      h: 28
+      material: wall_1
+    - type: single_slope_roof
+      x: 0
+      y: 0
+      z: 28
+      w: 2
+      d: 4
+      pitch: '1:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: roof_2
+      raised_edge: SW
+  - type: group
+    name: butress
+    x: 7
+    y: 48
+    z: 0
+    x_repeat_count: 7
+    x_repeat_distance: 8
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      w: 2
+      d: 4
+      h: 28
+      material: wall_1
+    - type: single_slope_roof
+      x: 0
+      y: 0
+      z: 28
+      w: 2
+      d: 4
+      pitch: '1:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: roof_2
+      raised_edge: NE
+- type: group
+  name: steeple
+  x: 44
+  y: 24
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 16
+    d: 16
+    h: 112
+    material: wall_1
+  - type: storey
+    x: 0
+    y: 0
+    z: 112
+    w: 16
+    d: 16
+    h: 24
+    windows: w
+    glass_material: woodwork
+    window_style: arched_window
+    window_height: 0.9
+    surround_material: wall_2
+    material: wall_1
+    feature_spacing: 5
+    window_width: 2
+  - type: block
+    x: 0
+    y: 0
+    z: 136
+    w: 16
+    d: 16
+    h: 8
+    material: wall_1
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 136
+    w: 16
+    d: 16
+    pitch: '2:1'
+    orientation: x
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 136
+    w: 16
+    d: 16
+    pitch: '2:1'
+    orientation: y
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: pitched_roof
+    x: 2
+    y: 2
+    z: 136
+    w: 12
+    d: 12
+    pitch: 18
+    orientation: y
+    roof_material: roof_1
+    wall_material: wall_1
+    end1: full_hip
+    end2: full_hip
+  - type: group
+    name: steeple_butress
+    x: -2
+    y: -2
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 16
+    y_repeat_count: 2
+    y_repeat_distance: 16
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      w: 4
+      d: 4
+      h: 100
+      material: wall_1
+    - type: pitched_roof
+      x: 0
+      y: 0
+      z: 100
+      w: 4
+      d: 4
+      pitch: '2:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 0
+      fascia: true
+      fascia_material: roof_2
+      raised_edge: NE
+      end1: full_hip
+      end2: full_hip
+  - type: group
+    x: 7.5
+    y: 7.5
+    z: 236
+    objects:
+    - type: line
+      x: 0,0
+      y: 0,0
+      z: 0,20
+      width: 4
+      material: roof_2
+    - type: line
+      x: -3,3
+      y: 0,0
+      z: 14,14
+      width: 3
+      material: roof_2
+    - type: line
+      x: 0,0
+      y: -3,3
+      z: 14,14
+      width: 3
+      material: roof_2

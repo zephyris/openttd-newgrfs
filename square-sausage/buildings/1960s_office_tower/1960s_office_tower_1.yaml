@@ -1,0 +1,201 @@
+output_prefix: 1960s_office_tower_1
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+objects:
+- type: group
+  name: 1960s office tower 1
+  x: 4
+  y: 4
+  z: 0
+  objects:
+  - type: open_storey
+    x: 0
+    y: 0
+    z: 0
+    w: 56
+    d: 56
+    h: 20
+    post_spacing: 14
+    post_width: 4
+    beam_height: 3
+    beam_width: 2.5
+    material: wall_2
+    beam_material: wall_2
+  - type: storey
+    x: 4
+    y: 4
+    z: 0
+    w: 48
+    d: 48
+    h: 20
+    material: wall_2
+    windows: w,w,d,w,w,w;w,w,d,w,w,w;w,w,w,w,w,w;w,w,w,w,w,w
+    window_width: 7
+    window_height: 13
+    door_width: 6
+    window_style: curtain_wall
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 0
+    y: 0
+    z: 20
+    w: 56
+    d: 56
+    h: 20
+    material: wall_1
+    windows: w,w,w,w,w,w,w;w,w,w,w,w,w,w;w,w,w,w,w,w,w;w,w,w,w,w,w,w
+    window_width: 6
+    window_height: 8
+    window_style: industrial
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: flat_parapet_roof
+    x: 0
+    y: 0
+    z: 40
+    w: 56
+    d: 56
+    parapet_height: 3
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: group
+    name: New group
+    x: 4
+    y: 8
+    z: 40
+    objects:
+    - type: storey
+      x: 0
+      y: 2
+      z: 0
+      w: 48
+      d: 36
+      h: 20
+      material: wall_1
+      windows: w,w,w,w,w;0,w,w,0;w,w,w,w,w;0,w,w,0
+      window_width: 7
+      window_height: 9
+      window_style: industrial
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: -1
+      y: 0
+      z: 0
+      w: 50
+      d: 40
+      h: 3
+      material: wall_2
+    - type: block
+      x: -1
+      y: 1
+      z: 0
+      w: 2
+      d: 2
+      h: 20
+      x_repeat_count: 7
+      x_repeat_distance: 8
+      material: wall_2
+      y_repeat_count: 2
+      y_repeat_distance: 36
+    - type: block
+      x: -2
+      y: 10
+      z: 0
+      w: 2
+      d: 20
+      h: 20
+      material: wall_2
+      x_repeat_count: 2
+      x_repeat_distance: 50
+    z_repeat_count: 10
+    z_repeat_distance: 20
+  - type: group
+    name: Roof
+    x: 4
+    y: 8
+    z: 240
+    objects:
+    - type: block
+      x: -2
+      y: -1
+      z: 0
+      w: 52
+      d: 42
+      h: 4
+      material: wall_2
+    - type: flat_parapet_roof
+      x: 0
+      y: 2
+      z: 4
+      w: 48
+      d: 36
+      parapet_height: 3
+      parapet_thickness: 2
+      roof_material: roof_1
+      wall_material: wall_1
+    - type: storey
+      x: 10
+      y: 11
+      z: 5
+      w: 28
+      d: 18
+      h: 20
+      material: wall_2
+      windows: w,d,w;0;w,w,w;0
+      door_width: 4
+      window_width: 6
+      window_height: 6
+      window_style: industrial
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: flat_parapet_roof
+      x: 10
+      y: 11
+      z: 25
+      w: 28
+      d: 18
+      parapet_height: 2
+      parapet_thickness: 1.5
+      roof_material: roof_1
+      wall_material: wall_2
+    - type: vertical_cylinder
+      x: 24
+      y: 20
+      z: 26
+      radius: 1
+      h: 22
+      material: metalwork
+    - type: vertical_cylinder
+      x: 5
+      y: 20
+      z: 5
+      radius: 1.6
+      h: 5
+      material: metalwork
+    - type: vertical_cylinder
+      x: 43
+      y: 20
+      z: 5
+      radius: 1.6
+      h: 5
+      material: metalwork

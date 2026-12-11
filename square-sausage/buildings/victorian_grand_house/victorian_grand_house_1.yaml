@@ -1,0 +1,564 @@
+output_prefix: victorian_grand_house_1
+canvas_height: 256
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: none
+  woodwork: wood
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 14
+  y: 42
+  w: 44
+  d: 14
+  material: gravel
+  snow: false
+- type: rect
+  x: 50
+  y: 14
+  w: 9
+  d: 42
+  material: gravel
+  snow: false
+- type: rect
+  x: 24
+  y: 40
+  w: 7
+  d: 24
+  material: gravel
+  snow: false
+- type: rect
+  x: 24
+  y: 36
+  w: 6
+  d: 7
+  material: patio
+  snow: false
+- type: rect
+  x: 16
+  y: 3
+  w: 32
+  d: 9
+  material: patio
+  snow: false
+definitions:
+  scots_pine:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 0.75
+    h: 7
+    material:
+      colour: 0x68..0x6F
+      texture: wood
+  - type: cone
+    x: 0
+    y: 0
+    z: 5
+    radius: 3.4
+    pitch: '2:1'
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_4
+  - type: cone
+    x: 0
+    y: 0
+    z: 10
+    radius: 2.8
+    pitch: '2:1'
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_4
+  - type: cone
+    x: 0
+    y: 0
+    z: 15
+    radius: 2.1
+    pitch: '2:1'
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_4
+objects:
+- type: group
+  name: Main lodge
+  x: 16
+  y: 12
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 40
+    d: 24
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 40
+    d: 24
+    h: 20
+    material: wall_1
+    windows: 0,d,0,0;0;w,w,w,w;w,0,w
+    window_width: 4
+    door_width: 4
+    window_style: ornamental_stonework
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 0
+    y: 0
+    z: 24
+    w: 40
+    d: 24
+    h: 2
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 26
+    w: 40
+    d: 24
+    h: 22
+    material: wall_1
+    windows: 0,w,0,0;w,0,w;w,w,w,w;w,0,w
+    window_width: 4
+    window_style: ornamental_stonework
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 0
+    y: 0
+    z: 48
+    w: 40
+    d: 24
+    pitch: 1.5
+    orientation: x
+    end1: gable
+    end2: gable
+    overhang: 1.0
+    thickness: 2
+    fascia: true
+    fascia_height: 2
+    fascia_material: woodwork
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: chimney
+    x: 32
+    y: 9
+    z: 56
+    w: 3
+    d: 6
+    h: 22
+    material: wall_1
+    pot_material: wall_2
+  - type: chimney
+    x: 4
+    y: 9
+    z: 56
+    w: 3
+    d: 6
+    h: 18
+    material: wall_1
+    pot_material: wall_2
+- type: group
+  name: Rear wing
+  x: 18
+  y: 4
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 16
+    d: 8
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 16
+    d: 8
+    h: 20
+    material: wall_1
+    windows: 0;w;w,d;w
+    window_width: 4
+    door_width: 4
+    window_style: ornamental_stonework
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 0
+    y: 0
+    z: 24
+    w: 16
+    d: 8
+    h: 2
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 26
+    w: 16
+    d: 8
+    h: 22
+    material: wall_1
+    windows: 0;w;w,w;w
+    window_width: 4
+    window_style: ornamental_stonework
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 0
+    y: 0
+    z: 48
+    w: 16
+    d: 18
+    pitch: 1.5
+    orientation: y
+    end1: gable
+    end2: gable
+    overhang: 1.0
+    thickness: 2
+    fascia: true
+    fascia_height: 2
+    fascia_material: woodwork
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+- type: group
+  name: Octagonal turret
+  x: 10
+  y: 28
+  z: 0
+  objects:
+  - type: group
+    name: Turret main storeys
+    x: 0
+    y: 0
+    z: 0
+    z_repeat_count: 2
+    z_repeat_distance: 24
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 14
+      d: 14
+      h: 2
+      chamfer: all
+      chamfer_size: 4
+      material: wall_2
+    - type: storey
+      x: 0
+      y: 0
+      z: 2
+      w: 14
+      d: 14
+      h: 22
+      chamfer: all
+      chamfer_size: 4
+      material: wall_1
+      windows:
+        sw: w
+        s: w
+        se: w
+        nw: w
+      window_width: 3
+      window_style: ornamental_stonework
+      surround_material: wall_2
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 6
+  - type: block
+    x: 0
+    y: 0
+    z: 48
+    w: 14
+    d: 14
+    h: 2
+    chamfer: all
+    chamfer_size: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 50
+    w: 14
+    d: 14
+    h: 20
+    chamfer: all
+    chamfer_size: 4
+    material: wall_1
+    windows:
+      sw: w
+      s: w
+      se: w
+      ne: w
+      nw: w
+    window_width: 3
+    window_height: 8
+    vertical_offset: 3
+    window_style: arched_window
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 6
+  - type: chamfered_roof
+    x: 0
+    y: 0
+    z: 72
+    w: 14
+    d: 14
+    chamfer: all
+    chamfer_size: 4
+    pitch: '2:1'
+    overhang: 1.0
+    thickness: 2
+    fascia: true
+    fascia_height: 2
+    fascia_material: woodwork
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+- type: group
+  name: SW bay window
+  x: 40
+  y: 35
+  z: 0
+  objects:
+  - type: group
+    name: Bay storeys
+    x: 0
+    y: 0
+    z: 0
+    z_repeat_count: 2
+    z_repeat_distance: 24
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 14
+      d: 7
+      h: 2
+      chamfer: S,W
+      chamfer_size: 4
+      material: wall_2
+    - type: storey
+      x: 0
+      y: 0
+      z: 2
+      w: 14
+      d: 7
+      h: 22
+      chamfer: S,W
+      chamfer_size: 4
+      material: wall_1
+      windows:
+        sw: w
+        s: w
+        w: w
+        se: 0
+      window_width: 3
+      window_style: ornamental_stonework
+      surround_material: wall_2
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 6
+  - type: chamfered_roof
+    x: 0
+    y: -10
+    z: 48
+    w: 14
+    d: 17
+    chamfer: S,W
+    chamfer_size: 4
+    gables: NE
+    pitch: 1.5
+    overhang: 1.0
+    thickness: 2
+    fascia: true
+    fascia_height: 2
+    fascia_material: woodwork
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+- type: group
+  name: SE bay window
+  x: 55
+  y: 18
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 7
+    d: 12
+    h: 4
+    chamfer: S,E
+    chamfer_size: 3
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 7
+    d: 12
+    h: 20
+    chamfer: S,E
+    chamfer_size: 3
+    material: wall_1
+    windows:
+      se: w
+      s: w
+      e: w
+      sw: 0
+    window_width: 3
+    window_style: ornamental_stonework
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 6
+  - type: chamfered_roof
+    x: -1
+    y: 0
+    z: 24
+    w: 8
+    d: 12
+    chamfer: S,E
+    chamfer_size: 3
+    gables: NW
+    pitch: '1:1'
+    overhang: 1.0
+    thickness: 2
+    fascia: true
+    fascia_height: 2
+    fascia_material: woodwork
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+- type: group
+  name: Front porch
+  x: 24
+  y: 36
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 6
+    d: 4
+    h: 2
+    material: wall_2
+  - type: post
+    x: 1
+    y: 3
+    z: 2
+    h: 18
+    width: 2
+    x_repeat_count: 2
+    x_repeat_distance: 4
+    material: woodwork
+  - type: pitched_roof
+    x: 0
+    y: -1
+    z: 20
+    w: 6
+    d: 5
+    pitch: '1:1'
+    orientation: y
+    end1: gable
+    end2: gable
+    overhang: 0.5
+    thickness: 1
+    fascia: true
+    fascia_material: woodwork
+    roof_material: roof_1
+    wall_material: wall_1
+- type: vertical_cylinder
+  x: 16
+  y: 11.5
+  z: 0
+  radius: 0.3
+  h: 47
+  x_repeat_count: 2
+  x_repeat_distance: 32
+  material: metalwork
+- type: line
+  x: 40,40
+  y: 11.5,11.5
+  z: 0,46
+  thickness: 2
+  material: metalwork
+- type: line
+  x: 44,40
+  y: 11.5,11.5
+  z: 24,20
+  thickness: 2
+  material: metalwork
+- type: line
+  x: 36,40
+  y: 11.5,11.5
+  z: 6,2
+  thickness: 2
+  material: metalwork
+- type: line
+  x: 15.5,15.5
+  y: 22,22
+  z: 0,44
+  thickness: 2
+  material: metalwork
+- type: line
+  x: 15.5,15.5
+  y: 16,22
+  z: 29,25
+  thickness: 2
+  material: metalwork
+- type: group
+  use: scots_pine
+  x: 6
+  y: 8
+  z: 0
+  x_repeat_count: 2
+  x_repeat_distance: 48
+- type: group
+  use: scots_pine
+  x: 8
+  y: 52
+  z: 0
+  x_repeat_count: 2
+  x_repeat_distance: 46

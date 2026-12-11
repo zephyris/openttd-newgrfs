@@ -1,0 +1,78 @@
+output_prefix: shopfront_d8_inner
+canvas_height: 256
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: none
+  roof_2: none
+objects:
+- type: block
+  x: 1
+  y: 56
+  z: 20
+  w: 7
+  d: 7
+  h: 1
+  material: roof_1
+- type: storey
+  x: 0
+  y: 56
+  z: 0
+  w: 8
+  d: 8
+  h: 20
+  material:
+    colour: 0x50..0x57
+    texture: none
+  windows: w;0;0;w
+  window_width: 5
+  window_style: us_domestic
+  frame_material:
+    colour: 0x07..0x0E
+    texture: none
+  glass_material: glass
+  feature_spacing: 8
+- type: block
+  x: 0
+  y: 63
+  z: 20
+  w: 8
+  d: 1
+  h: 6
+  material:
+    colour: 0x50..0x57
+    texture: none
+- type: block
+  x: 0
+  y: 56
+  z: 20
+  w: 1
+  d: 8
+  h: 6
+  material:
+    colour: 0x50..0x57
+    texture: none
+- type: line
+  x: 1.5,6.5
+  y: 64.2,64.2
+  z: 23,23
+  width: 1
+  material:
+    colour: 0x08..0x0F
+    texture: none
+- type: line
+  x: -0.2,-0.2
+  y: 57.5,62.5
+  z: 23,23
+  width: 1
+  material:
+    colour: 0x08..0x0F
+    texture: none

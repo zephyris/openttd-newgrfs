@@ -1,0 +1,33 @@
+# Park railings with stone pillars - single edge (SW)
+output_prefix: "railings_single"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  metalwork: 0x01..0x08
+
+textures:
+  wall_1: stone
+
+objects:
+  - type: fence
+    x: 0,63
+    y: 63,63
+    z: 0
+    h: 12
+    post_spacing: 8
+    post_width: 8
+    post_height: 14
+    material: wall_1
+    panel: false
+    rails: 0
+  - type: fence
+    x: 0,63
+    y: 63,63
+    z: 0
+    h: 12
+    post_spacing: 2
+    post_width: 2
+    material: metalwork
+    panel: false
+    rails: 2

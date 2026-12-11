@@ -1,0 +1,5 @@
+# Blank transparent alignment sprite (short: 64px at 1x, 256px at 4x)
+output_prefix: "blank_short"
+canvas_height: 256
+
+objects: []

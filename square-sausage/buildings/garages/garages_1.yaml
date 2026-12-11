@@ -1,0 +1,345 @@
+output_prefix: garages_1
+canvas_height: 256
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: corrugated_iron
+  roof_2: none
+  woodwork: wood
+objects:
+- type: wall
+  x: 0,63
+  y: 0,0
+  z: 0
+  h: 12
+  thickness: 1
+  material: wall_1
+  closed: false
+- type: wall
+  x: 0,63
+  y: 0,0
+  z: 12
+  h: 4
+  thickness: 1
+  material: wall_2
+  closed: false
+- type: group
+  name: NW garage row
+  x: 0
+  y: 2
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 18
+    d: 12
+    h: 24
+    material: wall_1
+    windows: 0;d;0;0
+    door_width: 10
+    window_style: industrial
+    frame_material: metalwork
+    door_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 0
+    y: 0
+    z: 24
+    w: 18
+    d: 12
+    overhang: 0.5
+    thickness: 1.5
+    fascia: true
+    fascia_height: 1.5
+    fascia_material: woodwork
+    roof_material: roof_1
+  - type: vertical_cylinder
+    x: 5
+    y: 5
+    z: 17
+    radius: 0.7
+    h: 6
+    material: metalwork
+    snow: false
+  - type: storey
+    x: 0
+    y: 12
+    z: 0
+    w: 18
+    d: 12
+    h: 24
+    material: wall_1
+    windows: 0;d;0;0
+    door_width: 10
+    window_style: industrial
+    frame_material: metalwork
+    door_material:
+      colour: 0x52..0x59
+      texture: none
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 0
+    y: 12
+    z: 24
+    w: 18
+    d: 12
+    overhang: 0.5
+    thickness: 1.5
+    fascia: true
+    fascia_height: 1.5
+    fascia_material: woodwork
+    roof_material: roof_1
+  - type: storey
+    x: 0
+    y: 24
+    z: 0
+    w: 18
+    d: 12
+    h: 24
+    material: wall_1
+    windows: 0;d;0;0
+    door_width: 10
+    window_style: industrial
+    frame_material: woodwork
+    door_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 0
+    y: 24
+    z: 24
+    w: 18
+    d: 12
+    overhang: 0.5
+    thickness: 1.5
+    fascia: true
+    fascia_height: 1.5
+    fascia_material: metalwork
+    roof_material: roof_2
+  - type: storey
+    x: 0
+    y: 36
+    z: 0
+    w: 18
+    d: 12
+    h: 24
+    material: wall_1
+    windows: 0;d;0;0
+    door_width: 10
+    window_style: industrial
+    frame_material: metalwork
+    door_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 0
+    y: 36
+    z: 24
+    w: 18
+    d: 12
+    overhang: 0.5
+    thickness: 1.5
+    fascia: true
+    fascia_height: 1.5
+    fascia_material: woodwork
+    roof_material:
+      colour: 0x68..0x6F
+      texture: wood
+  - type: storey
+    x: 0
+    y: 48
+    z: 0
+    w: 18
+    d: 12
+    h: 24
+    material: wall_1
+    windows: 0;d;0;0
+    door_width: 10
+    window_style: industrial
+    frame_material: metalwork
+    door_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 0
+    y: 48
+    z: 24
+    w: 18
+    d: 12
+    overhang: 0.5
+    thickness: 1.5
+    fascia: true
+    fascia_height: 1.5
+    fascia_material: woodwork
+    roof_material: roof_1
+  - type: vertical_cylinder
+    x: -0.35
+    y: 2
+    z: 0
+    radius: 0.35
+    h: 24
+    y_repeat_count: 3
+    y_repeat_distance: 28
+    material: metalwork
+- type: group
+  name: SE garage row
+  x: 46
+  y: 2
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 18
+    d: 12
+    h: 24
+    material: wall_1
+    windows: 0;0;0;d
+    door_width: 10
+    window_style: industrial
+    frame_material: metalwork
+    door_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 0
+    y: 0
+    z: 24
+    w: 18
+    d: 12
+    overhang: 0.5
+    thickness: 1.5
+    fascia: true
+    fascia_height: 1.5
+    fascia_material: woodwork
+    roof_material: roof_1
+  - type: storey
+    x: 0
+    y: 12
+    z: 0
+    w: 18
+    d: 12
+    h: 24
+    material: wall_1
+    windows: 0;0;0;d
+    door_width: 10
+    window_style: industrial
+    frame_material: metalwork
+    door_material:
+      colour: 0x94..0x9B
+      texture: none
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 0
+    y: 12
+    z: 24
+    w: 18
+    d: 12
+    overhang: 0.5
+    thickness: 1.5
+    fascia: true
+    fascia_height: 1.5
+    fascia_material: metalwork
+    roof_material: roof_2
+  - type: storey
+    x: 0
+    y: 24
+    z: 0
+    w: 18
+    d: 12
+    h: 24
+    material: wall_1
+    windows: 0;0;0;d
+    door_width: 10
+    window_style: industrial
+    frame_material: metalwork
+    door_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 0
+    y: 24
+    z: 24
+    w: 18
+    d: 12
+    overhang: 0.5
+    thickness: 1.5
+    fascia: true
+    fascia_height: 1.5
+    fascia_material: woodwork
+    roof_material: roof_1
+  - type: storey
+    x: 0
+    y: 36
+    z: 0
+    w: 18
+    d: 12
+    h: 17
+    material: wall_2
+    windows: 0;0;0;d
+    door_width: 10
+    window_style: industrial
+    frame_material: woodwork
+    door_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_parapet_roof
+    x: 0
+    y: 36
+    z: 17
+    w: 18
+    d: 12
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_2
+    wall_material: wall_2
+  - type: storey
+    x: 0
+    y: 48
+    z: 0
+    w: 18
+    d: 12
+    h: 24
+    material: wall_1
+    windows: 0;0;0;d
+    door_width: 10
+    window_style: industrial
+    frame_material: metalwork
+    door_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 0
+    y: 48
+    z: 24
+    w: 18
+    d: 12
+    overhang: 0.5
+    thickness: 1.5
+    fascia: true
+    fascia_height: 1.5
+    fascia_material: woodwork
+    roof_material: roof_1
+  - type: vertical_cylinder
+    x: 18.35
+    y: 2
+    z: 0
+    radius: 0.35
+    h: 24
+    y_repeat_count: 3
+    y_repeat_distance: 28
+    material: metalwork

@@ -1,0 +1,265 @@
+# Victorian terrace 2i (inner corner, mirrored/transposed layout vs 1i: long wing along X, short wing along Y)
+# Authored in the West corner (x=0..40, y=32..64, 8-unit front gap to road)
+# pixelbuilding views [0,1,2,3] = [W,N,E,S], reordered by template_pb ([192,0,64,128]) to [S,W,N,E]
+output_prefix: "victorian_terraces_2i"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: tiles
+  roof_2: tiles
+
+ground:
+  # Transparent grass base (OpenTTD climate grass shows through)
+  - type: rect
+    material: grass
+  # Front paving strips (8-unit gap along both street-facing sides)
+  - type: rect
+    x: 0
+    y: 56
+    w: 32
+    d: 8
+    material: concrete
+    snow: false
+  - type: rect
+    x: 0
+    y: 32
+    w: 8
+    d: 32
+    material: concrete
+    snow: false
+  # Rear yard paving near back doors
+  - type: rect
+    x: 16
+    y: 16
+    w: 24
+    d: 16
+    material: concrete
+    snow: false
+
+objects:
+  # Mirrored inner corner terrace: long wing along X (x=0..40, y=32..56), short wing along Y (x=8..32, y=56..64)
+  - type: group
+    name: "terrace_inner_corner_2"
+    x: 0
+    y: 0
+    z: 0
+    objects:
+      # Long Wing 1: runs along X (x=0..40, y=32..56), joins NW-neighbour straight terrace at x=0
+      - type: storey
+        x: 0
+        y: 32
+        z: 0
+        w: 40
+        d: 24
+        h: 24
+        material: wall_1
+        windows: d,w,0,w,w;w,0,0;w,0,d,w,w;w,0,0
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: storey
+        x: 0
+        y: 32
+        z: 24
+        w: 40
+        d: 24
+        h: 20
+        material: wall_1
+        windows: w,w,0,w,w;0,0,w;w,w,w,0,w;0,0,w
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: pitched_roof
+        x: 0
+        y: 32
+        z: 44
+        w: 40
+        d: 24
+        pitch: "1:1"
+        orientation: "x"
+        end1: "parapet"
+        end2: "parapet"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 0
+
+      # Short Wing 2: runs along Y (x=8..32, y=56..64), joins SW-neighbour straight terrace at y=64
+      - type: storey
+        x: 8
+        y: 56
+        z: 0
+        w: 24
+        d: 8
+        h: 24
+        material: wall_1
+        windows: 0;w;0;0
+        window_width: 4;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: storey
+        x: 8
+        y: 56
+        z: 24
+        w: 24
+        d: 8
+        h: 20
+        material: wall_1
+        windows: 0;w;0;w
+        window_width: 6;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: pitched_roof
+        x: 8
+        y: 44
+        z: 44
+        w: 24
+        d: 20
+        pitch: "1:1"
+        orientation: "y"
+        end1: "gable"
+        end2: "parapet"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 0
+
+      # Chimneys (matching victorian_terraces_2 style)
+      - type: chimney
+        x: 0
+        y: 41
+        z: 0
+        w: 2
+        d: 6
+        h: 64
+        material: wall_1
+        pot_material: wall_2
+      - type: chimney
+        x: 38
+        y: 41
+        z: 0
+        w: 2
+        d: 6
+        h: 64
+        material: wall_1
+        pot_material: wall_2
+      - type: chimney
+        x: 17
+        y: 62
+        z: 0
+        w: 6
+        d: 2
+        h: 64
+        material: wall_1
+        pot_material: wall_2
+
+      # Drainpipes
+      - type: line
+        x: 38,38
+        y: 31.5,31.5
+        z: 0,43
+        material: metalwork
+        width: 3
+      - type: line
+        x: 7.5,7.5
+        y: 56.5,56.5
+        z: 0,43
+        material: metalwork
+        width: 3
+
+  # Rear pitched-roof extension on North side of Wing 1 (distinct from 1i's East-side extension)
+  - type: group
+    name: "Rear pitched extension"
+    x: 14
+    y: 18
+    z: 0
+    objects:
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 16
+        d: 14
+        h: 24
+        material: wall_1
+        windows: w;d,w
+        window_width: 4,4
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8,8
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 24
+        w: 16
+        d: 14
+        roof_material: roof_1
+        wall_material: wall_1
+        orientation: "y"
+        overhang: 1
+        pitch: "1:1"
+        end1: "gable"
+        end2: "gable"
+
+  # Internal garden-garden separator (perimeter walls provided by standard fences)
+  - type: wall
+    x: 40,50,50
+    y: 44,44,63
+    z: 0
+    h: 12
+    material: wall_1
+
+  # Hedges and bushes (wall-adjacent hedges preserved)
+  - type: block
+    x: 2
+    y: 2
+    z: 0
+    w: 20
+    d: 2
+    h: 14
+    material: foliage_2
+  - type: sphere
+    x: 8
+    y: 12
+    z: 2
+    radius: 3
+    material: foliage_3
+  - type: block
+    x: 58
+    y: 4
+    z: 0
+    w: 2
+    d: 22
+    h: 14
+    material: foliage_4
+  - type: sphere
+    x: 44
+    y: 18
+    z: 2
+    radius: 3
+    material: foliage_1
+  - type: sphere
+    x: 56
+    y: 54
+    z: 2
+    radius: 3
+    material: foliage_3

@@ -1,0 +1,350 @@
+# Crofters cottage
+output_prefix: "georgian_tall_terrace_1"
+canvas_height: 512
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  foundation: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: tiles
+
+ground:
+  # Rear paving
+  - type: rect
+    x: 0
+    y: 0
+    w: 64
+    d: 32
+    material: paving
+
+objects:
+  # masking and negative z height shenanigans
+  - type: group
+    name: "masking"
+    x: 0
+    y: 0
+    z: 0
+    objects:
+    # retaining wall
+    - type: wall
+      x: 0,0,63,63
+      y: 52,63,63,32
+      z: -24
+      h: 24
+      material: wall_1
+    # Basement mask
+    - type: block
+      x: 0
+      y: 64
+      z: 0
+      w: 64
+      d: 16
+      h: 0
+      material: mask
+    - type: block
+      x: -16
+      y: 0
+      z: 0
+      w: 16
+      d: 64
+      h: 0
+      material: mask
+    - type: block
+      x: 64
+      y: 0
+      z: 0
+      w: 16
+      d: 64
+      h: 0
+      material: mask
+    - type: block
+      x: 0
+      y: 8
+      z: 0
+      w: 64
+      d: 16
+      h: 0
+      material: mask
+  # terrace
+  - type: group
+    name: "terrace"
+    x: 0
+    y: 16
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 32
+    objects:
+      # Basement
+      - type: storey
+        x: 0
+        y: 28
+        z: -24
+        w: 32
+        d: 8
+        h: 24
+        material: wall_1
+        windows: w;0
+        window_style: uk_domestic
+        window_width: 4
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # Door walkway
+      - type: block
+        x: 16
+        y: 36
+        z: -4
+        w: 8
+        d: 12
+        h: 4
+        material: wall_1
+      # Front railing
+      - type: fence
+        x: 0,16,16
+        y: 47,47,36
+        z: 0
+        h: 4
+        post_width: 4
+        post_height: 12
+        material: wall_1
+        post_spacing: 8
+      - type: fence
+        x: 0,16,16
+        y: 47,47,36
+        z: 4
+        h: 8
+        post_width: 1
+        post_height: 12
+        panel: false
+        rails: 1
+        material: metalwork
+        post_spacing: 2
+      - type: fence
+        x: 24,24,32
+        y: 36,47,47
+        z: 0
+        h: 4
+        post_width: 4
+        post_height: 12
+        material: wall_1
+      - type: fence
+        x: 24,24,32
+        y: 36,47,47
+        z: 4
+        h: 8
+        post_width: 1
+        post_height: 12
+        panel: false
+        rails: 1
+        material: metalwork
+        post_spacing: 2
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 32
+        d: 36
+        h: 24
+        material: wall_1
+        windows: w,w,d,w;0,w,0,0;w,w,d,0;0,0,w,0
+        window_width: 4;2;3,4,4,3;2
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # First floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 24
+        w: 32
+        d: 36
+        h: 24
+        material: wall_1
+        windows: w,w,w,w;0,w,0,0;w,w,w,0;0,0,w,0
+        window_width: 4;2;3;2
+        z_repeat_count: 3
+        z_repeat_distance: 24
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # External plumbing
+      - type: line
+        x: 16,8
+        y: -0.5,-0.5
+        z: 22,26
+        z_repeat_count: 3
+        z_repeat_distance: 24
+      - type: line
+        x: 16,20,20
+        y: -0.5,-0.5,-0.5
+        z: 22,24,28
+        z_repeat_count: 3
+        z_repeat_distance: 24
+      # Main pitched roof
+      - type: block
+        x: 0
+        y: 0
+        z: 96
+        w: 32
+        d: 36
+        h: 2
+        material: wall_1
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 98
+        w: 32
+        d: 36
+        pitch: "1:1"
+        orientation: "x"
+        end1: "parapet"
+        end2: "parapet"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 1
+
+      # Dormers
+      - type: storey
+        x: 4
+        y: 0
+        z: 96
+        w: 8
+        d: 36
+        h: 16
+        material: wall_1
+        windows: W;0
+        window_width: 4
+        window_style: uk_domestic
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # Bay roof
+      - type: pitched_roof
+        x: 4
+        y: 0
+        w: 8
+        d: 36
+        z: 112
+        roof_material: roof_1
+        wall_material: wall_1
+        orientation: "y"
+        pitch: "1:1"
+        end1: "gable"
+        end2: "full_hip"
+        overhang: 0
+
+      # Chimneys
+      - type: chimney
+        x: 0
+        y: 20
+        z: 0
+        w: 2
+        d: 8
+        h: 128
+        material: wall_1
+        pot_material: wall_2
+        x_repeat_count: 2
+        x_repeat_distance: 30
+      - type: chimney
+        x: 22
+        y: 0
+        z: 0
+        w: 8
+        d: 2
+        h: 128
+      - type: pitched_roof
+        x: 22
+        y: 2
+        z: 100
+        w: 8
+        d: 16
+        pitch: "2:1"
+        roof_material: roof_1
+        wall_material: wall_1
+        orientation: y
+        overhang: 0
+
+      # Drainpipes
+      - type: line
+        x: 16,16
+        y: -0.5,-0.5
+        z: 0,97
+        width: 3
+        material: metalwork
+      - type: line
+        x: 2,2
+        y: -0.5,-0.5
+        z: 0,97
+        width: 3
+        material: metalwork
+      - type: line
+        x: 30,30
+        y: 35.5,35.5
+        z: -24,97
+        width: 3
+        material: metalwork
+
+  # Courtyard & party walls
+  - type: wall
+    x: 0,0
+    y: 0,16
+    z: 0
+    h: 12
+    material: wall_1
+    x_repeat_count: 2
+    x_repeat_distance: 32
+  - type: wall
+    x: 63,63
+    y: 0,16
+    z: 0
+    h: 12
+    material: wall_1
+  - type: wall
+    x: 0,26
+    y: 0,0
+    z: 0
+    h: 12
+    material: wall_1
+  - type: wall
+    x: 38,63
+    y: 0,0
+    z: 0
+    h: 12
+    material: wall_1
+
+  # Courtyard detail
+  - type: shell_storey
+    x: 0
+    y: 0
+    z: 0
+    w: 8
+    d: 12
+    h: 20
+    windows: 0;0,d;0;0
+    feature_spacing: 4,6
+    window_width: 4,3
+  - type: single_slope_roof
+    x: 0
+    y: 0
+    z: 20
+    w: 8
+    d: 12
+    pitch: 0.5
+    roof_material: roof_1
+    wall_material: wall_1
+    raised_edge: SE
+    facia: false
+    overhang: 0

@@ -1,0 +1,313 @@
+output_prefix: office_tower_2
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+objects:
+- type: group
+  name: Office tower 2
+  x: 8
+  y: 8
+  z: 0
+  objects:
+  - type: open_storey
+    x: 0
+    y: 0
+    z: 0
+    w: 48
+    d: 28
+    h: 14
+    post_spacing: 8
+    post_width: 2
+    beam_height: 3
+    beam_width: 2
+    material: wall_2
+    beam_material: wall_2
+  - type: storey
+    x: 3
+    y: 3
+    z: 0
+    w: 42
+    d: 22
+    h: 14
+    material: wall_2
+    windows: 0;w,d,w;w,w,w,w,w;w,d,w
+    window_width: 6
+    window_height: 8
+    door_width: 5
+    window_style: curtain_wall
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: -4
+    y: 28
+    z: 0
+    w: 32
+    d: 24
+    h: 16
+    material: wall_2
+    windows: w,d,w,w;0;0;w,d,w
+    window_width: 6
+    window_height: 12
+    door_width: 5
+    window_style: curtain_wall
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: flat_parapet_roof
+    x: -4
+    y: 28
+    z: 16
+    w: 32
+    d: 24
+    parapet_height: 2
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: vertical_cylinder
+    x: 26
+    y: 26
+    z: 0
+    radius: 20
+    h: 14
+    material: glass
+  - type: group
+    name: Main 20 storeys
+    x: 0
+    y: 0
+    z: 14
+    z_repeat_count: 20
+    z_repeat_distance: 14
+    objects:
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 48
+      d: 28
+      h: 14
+      material: wall_1
+      windows: 0;w,w,w;w,w,w,w,w,w;w,w,w
+      window_width: 6
+      window_height: 8
+      window_style: curtain_wall
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: storey
+      x: 0
+      y: 28
+      z: 0
+      w: 28
+      d: 20
+      h: 14
+      material: wall_1
+      windows: w,w,w;0;0;w,w
+      window_width: 6
+      window_height: 8
+      window_style: curtain_wall
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: vertical_cylinder
+      x: 26
+      y: 26
+      z: 0
+      radius: 20
+      h: 6
+      material: wall_1
+    - type: vertical_cylinder
+      x: 26
+      y: 26
+      z: 6
+      radius: 20
+      h: 8
+      material: glass
+  - type: vertical_cylinder
+    x: 46
+    y: 28
+    z: 0
+    radius: 1.5
+    h: 298
+    material: wall_2
+  - type: vertical_cylinder
+    x: 44.5
+    y: 33.7
+    z: 0
+    radius: 0.9
+    h: 297
+    material: wall_2
+  - type: vertical_cylinder
+    x: 40.1
+    y: 40.1
+    z: 0
+    radius: 0.9
+    h: 297
+    material: wall_2
+  - type: vertical_cylinder
+    x: 33.7
+    y: 44.5
+    z: 0
+    radius: 0.9
+    h: 297
+    material: wall_2
+  - type: vertical_cylinder
+    x: 28
+    y: 46
+    z: 0
+    radius: 1.5
+    h: 298
+    material: wall_2
+  - type: vertical_cylinder
+    x: 26
+    y: 26
+    z: 294
+    radius: 20
+    h: 1
+    material: roof_1
+  - type: vertical_cylinder
+    x: 26
+    y: 26
+    z: 294
+    radius: 20
+    h: 4
+    open_ends: true
+    thickness: 1.5
+    material: wall_1
+  - type: storey
+    x: 0
+    y: 0
+    z: 294
+    w: 48
+    d: 28
+    h: 14
+    material: wall_1
+    windows: 0,0,0,w,d,w;w,w,w;w,w,w,w,w,w;w,w,w
+    window_width: 7
+    window_height: 8
+    door_width: 4
+    window_style: curtain_wall
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 0
+    y: 28
+    z: 294
+    w: 28
+    d: 20
+    h: 14
+    material: wall_1
+    windows: w,w,w;w,d;0;w,w
+    window_width: 6
+    window_height: 8
+    door_width: 4
+    window_style: curtain_wall
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: flat_parapet_roof
+    x: 0
+    y: 0
+    z: 308
+    w: 48
+    d: 28
+    parapet_height: 4
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: flat_parapet_roof
+    x: 0
+    y: 28
+    z: 308
+    w: 28
+    d: 20
+    parapet_height: 4
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: fence
+    x: 2,46,46,26,26,2,2
+    y: 2,2,26,26,46,46,2
+    z: 312
+    h: 4
+    post_spacing: 8
+    post_width: 1
+    panel: false
+    rails: 2
+    rail_height: 2
+    closed: true
+    material: metalwork
+  - type: storey
+    x: 6
+    y: 6
+    z: 309
+    w: 16
+    d: 10
+    h: 16
+    material: wall_2
+    windows: d,w;0;w,w;0
+    door_width: 4
+    window_width: 4
+    window_style: industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 6
+  - type: block
+    x: 6
+    y: 6
+    z: 325
+    w: 16
+    d: 10
+    h: 1
+    material: roof_1
+  - type: block
+    x: 28
+    y: 10
+    z: 309
+    w: 12
+    d: 8
+    h: 5
+    material: wall_2
+  - type: block
+    x: 30
+    y: 12
+    z: 314
+    w: 3
+    d: 4
+    h: 2
+    x_repeat_count: 2
+    x_repeat_distance: 5
+    material: roof_1
+  - type: block
+    x: 8
+    y: 30
+    z: 309
+    w: 12
+    d: 8
+    h: 5
+    material: wall_2
+  - type: line
+    x: 22,28
+    y: 13,13
+    z: 312,312
+    width: 2
+    material: metalwork
+  - type: line
+    x: 14,14
+    y: 16,30
+    z: 312,312
+    width: 2
+    material: metalwork

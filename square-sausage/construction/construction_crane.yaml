@@ -1,0 +1,282 @@
+output_prefix: construction_crane
+canvas_height: 384
+colours:
+  wall_1: 0x3F..0x46
+  wall_2: 0x05..0x0C
+  roof_1: 0x01..0x08
+  roof_2: 0x08..0x0F
+  metalwork: 0x03..0x0A
+  woodwork: 0x20..0x27
+  glass: 0x80..0x87
+textures:
+  wall_1: none
+  wall_2: stone
+  roof_1: none
+  roof_2: none
+  metalwork: none
+  woodwork: wood
+objects:
+- type: group
+  name: Skyscraper concrete core
+  x: 33
+  y: 33
+  z: 0
+  objects:
+  - type: block
+    x: -12
+    y: -4
+    z: 90
+    w: 40
+    d: 40
+    h: 4
+    material: wall_2
+  - type: block
+    x: -10
+    y: -2
+    z: 94
+    w: 4
+    d: 4
+    h: 14
+    material: wall_2
+  - type: block
+    x: 22
+    y: -2
+    z: 94
+    w: 4
+    d: 4
+    h: 14
+    material: wall_2
+  - type: block
+    x: 22
+    y: 30
+    z: 94
+    w: 4
+    d: 4
+    h: 14
+    material: wall_2
+  - type: line
+    x: -8,-8
+    y: 0,0
+    z: 108,116
+    thickness: 2
+    material: metalwork
+  - type: line
+    x: 24,24
+    y: 0,0
+    z: 108,116
+    thickness: 2
+    material: metalwork
+  - type: line
+    x: 24,24
+    y: 32,32
+    z: 108,116
+    thickness: 2
+    material: metalwork
+  - type: block
+    x: 0
+    y: 0
+    z: 24
+    w: 3
+    d: 22
+    h: 94
+    material: wall_2
+  - type: block
+    x: 0
+    y: 0
+    z: 24
+    w: 22
+    d: 3
+    h: 94
+    material: wall_2
+  - type: block
+    x: 0
+    y: 19
+    z: 24
+    w: 22
+    d: 3
+    h: 94
+    material: wall_2
+  - type: block
+    x: 19
+    y: 0
+    z: 24
+    w: 3
+    d: 22
+    h: 94
+    material: wall_2
+  - type: block
+    x: 10
+    y: 3
+    z: 24
+    w: 2
+    d: 16
+    h: 92
+    material: wall_2
+  - type: block
+    x: -1
+    y: -1
+    z: 112
+    w: 24
+    d: 1
+    h: 7
+    material: woodwork
+  - type: block
+    x: -1
+    y: 22
+    z: 112
+    w: 24
+    d: 1
+    h: 7
+    material: woodwork
+  - type: block
+    x: -1
+    y: -1
+    z: 112
+    w: 1
+    d: 24
+    h: 7
+    material: woodwork
+  - type: block
+    x: 22
+    y: -1
+    z: 112
+    w: 1
+    d: 24
+    h: 7
+    material: woodwork
+  - type: line
+    x: 1,1
+    y: 1,1
+    z: 118,125
+    thickness: 2
+    material: metalwork
+    x_repeat_count: 3
+    x_repeat_distance: 10
+  - type: line
+    x: 1,1
+    y: 20,20
+    z: 118,125
+    thickness: 2
+    material: metalwork
+    x_repeat_count: 3
+    x_repeat_distance: 10
+- type: group
+  name: Tower crane
+  x: 10
+  y: 40
+  z: 0
+  objects:
+  - type: gantry
+    x: 0
+    y: 0
+    z: 0
+    w: 8
+    d: 8
+    h: 164
+    orientation: z
+    cross_section: square
+    bracing: warren
+    bay_spacing: 14
+    chord_thickness: 4
+    brace_thickness: 3
+    material: wall_1
+  - type: block
+    x: -1
+    y: -1
+    z: 166
+    w: 10
+    d: 10
+    h: 4
+    material: roof_1
+  - type: block
+    x: 8
+    y: 0
+    z: 154
+    w: 7
+    d: 8
+    h: 16
+    material: roof_1
+  - type: block
+    x: 14
+    y: 1
+    z: 161
+    w: 2
+    d: 6
+    h: 5
+    material: glass
+  - type: gantry
+    x: 1
+    y: 1
+    z: 176
+    w: 6
+    d: 6
+    h: 36
+    orientation: z
+    cross_section: square
+    bracing: warren
+    bay_spacing: 11
+    chord_thickness: 2
+    brace_thickness: 3
+    material: wall_1
+  - type: gantry
+    x: -12
+    y: 1
+    z: 170
+    w: 64
+    d: 6
+    h: 12
+    orientation: x
+    cross_section: triangular
+    bracing: warren
+    bay_spacing: 8
+    chord_thickness: 3
+    brace_thickness: 3
+    material: wall_1
+  - type: block
+    x: -14
+    y: 0
+    z: 164
+    w: 6
+    d: 8
+    h: 20
+    material: roof_1
+  - type: line
+    x: 4,-11
+    y: 4,4
+    z: 212,184
+    thickness: 2
+    material: metalwork
+  - type: line
+    x: 4,32
+    y: 4,4
+    z: 212,184
+    thickness: 2
+    material: metalwork
+  - type: line
+    x: 4,48
+    y: 4,4
+    z: 212,184
+    thickness: 2
+    material: metalwork
+  - type: block
+    x: 37
+    y: 2
+    z: 167
+    w: 5
+    d: 4
+    h: 3
+    material: roof_1
+  - type: line
+    x: 39,39
+    y: 4,4
+    z: 94,167
+    thickness: 2
+    material: metalwork
+  - type: block
+    x: 38
+    y: 3
+    z: 90
+    w: 3
+    d: 2
+    h: 4
+    material: wall_1

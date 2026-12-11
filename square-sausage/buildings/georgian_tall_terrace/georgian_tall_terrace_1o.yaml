@@ -1,0 +1,536 @@
+output_prefix: georgian_tall_terrace_1o
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  foundation: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: tiles
+ground:
+- type: rect
+  x: 40
+  y: 0
+  w: 24
+  d: 24
+  material: paving
+objects:
+- type: group
+  name: masking
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: wall
+    x: 12,0,0,63,63
+    y: 0,0,63,63,52
+    z: -24
+    h: 24
+    material: wall_1
+  - type: block
+    x: 0
+    y: 64
+    z: 0
+    w: 64
+    d: 16
+    h: 0
+    material: mask
+  - type: block
+    x: -16
+    y: 0
+    z: 0
+    w: 16
+    d: 64
+    h: 0
+    material: mask
+  - type: block
+    x: 64
+    y: 0
+    z: 0
+    w: 16
+    d: 64
+    h: 0
+    material: mask
+  - type: block
+    x: 0
+    y: -16
+    z: 0
+    w: 64
+    d: 16
+    h: 0
+    material: mask
+  - type: block
+    x: 44
+    y: 0
+    z: 0
+    w: 20
+    d: 20
+    h: 0
+    material: mask
+- type: group
+  name: basement_and_railings
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: storey
+    x: 12
+    y: 44
+    z: -24
+    w: 52
+    d: 8
+    h: 24
+    material: wall_1
+    windows:
+      sw: w,w,w,w,w,w
+      se: '0'
+      ne: '0'
+      nw: w
+    window_style: uk_domestic
+    window_width: 4
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 12
+    y: 0
+    z: -24
+    w: 8
+    d: 44
+    h: 24
+    material: wall_1
+    windows:
+      sw: '0'
+      se: '0'
+      ne: '0'
+      nw: w,w,w,w,w
+    window_style: uk_domestic
+    window_width: 4
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 44
+    y: 52
+    z: -4
+    w: 8
+    d: 12
+    h: 4
+    material: wall_1
+  - type: block
+    x: 0
+    y: 12
+    z: -4
+    w: 12
+    d: 8
+    h: 4
+    material: wall_1
+  - type: fence
+    x: 0,0,12
+    y: 0,12,12
+    z: 0
+    h: 4
+    post_width: 4
+    post_height: 12
+    material: wall_1
+    post_spacing: 8
+  - type: fence
+    x: 0,0,12
+    y: 0,12,12
+    z: 4
+    h: 8
+    post_width: 1
+    post_height: 12
+    panel: false
+    rails: 1
+    material: metalwork
+    post_spacing: 2
+  - type: fence
+    x: 12,0,0,44,44
+    y: 20,20,63,63,52
+    z: 0
+    h: 4
+    post_width: 4
+    post_height: 12
+    material: wall_1
+    post_spacing: 8
+  - type: fence
+    x: 12,0,0,44,44
+    y: 20,20,63,63,52
+    z: 4
+    h: 8
+    post_width: 1
+    post_height: 12
+    panel: false
+    rails: 1
+    material: metalwork
+    post_spacing: 2
+  - type: fence
+    x: 52,52,63
+    y: 52,63,63
+    z: 0
+    h: 4
+    post_width: 4
+    post_height: 12
+    material: wall_1
+    post_spacing: 8
+  - type: fence
+    x: 52,52,63
+    y: 52,63,63
+    z: 4
+    h: 8
+    post_width: 1
+    post_height: 12
+    panel: false
+    rails: 1
+    material: metalwork
+    post_spacing: 2
+- type: group
+  name: ground_floor
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: storey
+    x: 12
+    y: 16
+    z: 0
+    w: 52
+    d: 36
+    h: 24
+    material: wall_1
+    windows: w,w,w,w,d,w;0,w,0,0;0,0,0,0,0,d;0,w,w,w
+    window_width: 4;2;3;4
+    door_width: 4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 12
+    y: 0
+    z: 0
+    w: 36
+    d: 16
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,0,0,0
+      se: w,d
+      ne: 0,0,w,0
+      nw: w,d
+    window_width: 4;3;2;4
+    door_width: 4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+- type: group
+  name: upper_storeys
+  x: 0
+  y: 0
+  z: 24
+  z_repeat_count: 3
+  z_repeat_distance: 24
+  objects:
+  - type: storey
+    x: 12
+    y: 16
+    z: 0
+    w: 52
+    d: 36
+    h: 24
+    material: wall_1
+    windows: w;0,w,0,0;0,0,0,0,0,w;0,w,w,w
+    window_width: 4;2;3;4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 12
+    y: 0
+    z: 0
+    w: 36
+    d: 16
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,0,0,0
+      se: w,w
+      ne: 0,w,0,0
+      nw: w,w
+    window_width: 4;3;2;4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: line
+    x: 60,56
+    y: 15.5,15.5
+    z: 22,26
+    material: metalwork
+  - type: line
+    x: 48.5,48.5
+    y: 6,10
+    z: -2,2
+    material: metalwork
+- type: block
+  x: 12
+  y: 16
+  z: 23
+  w: 52
+  d: 36
+  h: 1
+  material: wall_2
+- type: block
+  x: 12
+  y: 0
+  z: 23
+  w: 36
+  d: 16
+  h: 1
+  material: wall_2
+- type: group
+  name: roof_and_chimneys
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: block
+    x: 12
+    y: 16
+    z: 96
+    w: 52
+    d: 36
+    h: 2
+    material: wall_1
+  - type: block
+    x: 12
+    y: 0
+    z: 96
+    w: 36
+    d: 16
+    h: 2
+    material: wall_1
+  - type: pitched_roof
+    x: 32
+    y: 16
+    z: 98
+    w: 32
+    d: 36
+    pitch: '1:1'
+    orientation: x
+    end1: gable
+    end2: parapet
+    roof_material: roof_1
+    wall_material: wall_1
+    overhang: 1
+  - type: pitched_roof
+    x: 12
+    y: 0
+    z: 98
+    w: 36
+    d: 52
+    pitch: '1:1'
+    orientation: y
+    end1: parapet
+    end2: full_hip
+    roof_material: roof_1
+    wall_material: wall_1
+    overhang: 1
+  - type: storey
+    x: 30
+    y: 34
+    z: 96
+    w: 8
+    d: 18
+    h: 16
+    material: wall_1
+    windows:
+      sw: W
+      ne: '0'
+    window_width: 4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 30
+    y: 34
+    z: 112
+    w: 8
+    d: 18
+    roof_material: roof_1
+    wall_material: wall_1
+    orientation: y
+    pitch: '1:1'
+    end1: gable
+    end2: full_hip
+    overhang: 0
+  - type: storey
+    x: 50
+    y: 34
+    z: 96
+    w: 8
+    d: 18
+    h: 16
+    material: wall_1
+    windows:
+      sw: W
+      ne: '0'
+    window_width: 4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 50
+    y: 34
+    z: 112
+    w: 8
+    d: 18
+    roof_material: roof_1
+    wall_material: wall_1
+    orientation: y
+    pitch: '1:1'
+    end1: gable
+    end2: full_hip
+    overhang: 0
+  - type: storey
+    x: 12
+    y: 6
+    z: 96
+    w: 18
+    d: 8
+    h: 16
+    material: wall_1
+    windows:
+      nw: W
+      se: '0'
+    window_width: 4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 12
+    y: 6
+    z: 112
+    w: 18
+    d: 8
+    roof_material: roof_1
+    wall_material: wall_1
+    orientation: x
+    pitch: '1:1'
+    end1: full_hip
+    end2: gable
+    overhang: 0
+  - type: storey
+    x: 12
+    y: 26
+    z: 96
+    w: 18
+    d: 8
+    h: 16
+    material: wall_1
+    windows:
+      nw: W
+      se: '0'
+    window_width: 4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 12
+    y: 26
+    z: 112
+    w: 18
+    d: 8
+    roof_material: roof_1
+    wall_material: wall_1
+    orientation: x
+    pitch: '1:1'
+    end1: full_hip
+    end2: gable
+    overhang: 0
+  - type: chimney
+    x: 62
+    y: 36
+    z: 0
+    w: 2
+    d: 8
+    h: 128
+    material: wall_1
+    pot_material: wall_2
+  - type: chimney
+    x: 42
+    y: 36
+    z: 0
+    w: 2
+    d: 8
+    h: 128
+    material: wall_1
+    pot_material: wall_2
+  - type: chimney
+    x: 20
+    y: 0
+    z: 0
+    w: 8
+    d: 2
+    h: 128
+    material: wall_1
+    pot_material: wall_2
+  - type: chimney
+    x: 20
+    y: 20
+    z: 0
+    w: 8
+    d: 2
+    h: 128
+    material: wall_1
+    pot_material: wall_2
+- type: line
+  x: 36,36
+  y: 51.5,51.5
+  z: -24,97
+  width: 3
+  material: metalwork
+- type: line
+  x: 11.5,11.5
+  y: 28,28
+  z: -24,97
+  width: 3
+  material: metalwork
+- type: line
+  x: 62,62
+  y: 15.5,15.5
+  z: -2,95
+  width: 3
+  material: metalwork
+- type: line
+  x: 48.5,48.5
+  y: 6,6
+  z: -2,95
+  width: 3
+  material: metalwork
+- type: wall
+  x: 63,63
+  y: 0,16
+  z: 0
+  h: 12
+  material: wall_1
+- type: wall
+  x: 48,55
+  y: 0,0
+  z: 0
+  h: 12
+  material: wall_1

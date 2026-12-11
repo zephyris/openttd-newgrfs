@@ -1,0 +1,322 @@
+output_prefix: old_tall_tenements_1i
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: tiles
+ground:
+- type: rect
+  material: paving
+- type: rect
+  x: 0
+  y: 56
+  w: 8
+  d: 8
+  material: concrete
+  snow: false
+objects:
+- type: group
+  name: Inner corner main block
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 16
+    z: 0
+    w: 56
+    d: 40
+    h: 24
+    material: wall_1
+    windows:
+      sw: d,0,0,0,0,0
+      se: w,0,0,0,w
+      ne: w,d,0,w,0,w
+      nw: 0,w,0,0,0
+    window_height: 0.6
+    window_width: 4;4;4;2
+    door_width: 4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 8
+    y: 56
+    z: 0
+    w: 40
+    d: 8
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,0,0,0,0
+      se: w
+      ne: 0,w,0,0,0
+      nw: d
+    window_height: 0.6
+    window_width: 4
+    door_width: 4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 0
+    y: 16
+    z: 24
+    w: 56
+    d: 40
+    h: 24
+    z_repeat_count: 5
+    z_repeat_distance: 24
+    material: wall_1
+    windows:
+      sw: w,0,0,0,0,0
+      se: w,0,0,0,w
+      ne: w,w,0,w,0,w
+      nw: 0,0,0,0,0
+    window_height: 0.6
+    window_width: 4;4;4;2
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 8
+    y: 56
+    z: 24
+    w: 40
+    d: 8
+    h: 24
+    z_repeat_count: 5
+    z_repeat_distance: 24
+    material: wall_1
+    windows:
+      sw: 0,0,0,0,0
+      se: w
+      ne: 0,w,0,0,0
+      nw: w
+    window_height: 0.6
+    window_width: 4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 0
+    y: 16
+    z: 144
+    w: 56
+    d: 40
+    pitch: 1.5
+    orientation: x
+    end1: parapet
+    end2: parapet
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: pitched_roof
+    x: 8
+    y: 36
+    z: 144
+    w: 40
+    d: 28
+    pitch: '1:1'
+    orientation: y
+    end1: gable
+    end2: parapet
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: chimney
+    x: 0
+    y: 31
+    z: 0
+    w: 2
+    d: 10
+    h: 180
+    material: wall_1
+    pot_material: wall_2
+  - type: chimney
+    x: 54
+    y: 31
+    z: 0
+    w: 2
+    d: 10
+    h: 182
+    material: wall_1
+    pot_material: wall_2
+  - type: chimney
+    x: 22
+    y: 62
+    z: 0
+    w: 10
+    d: 2
+    h: 180
+    material: wall_1
+    pot_material: wall_2
+  - type: line
+    x: 7.5,7.5
+    y: 56.5,56.5
+    z: 0,144
+    width: 3
+    material: metalwork
+  - type: line
+    x: 48.5,48.5
+    y: 56.5,56.5
+    z: 0,144
+    width: 3
+    material: metalwork
+  - type: line
+    x: 23.5,23.5
+    y: 15.5,15.5
+    z: 0,144
+    width: 3
+    material: metalwork
+  - type: line
+    x: 12,12,18,18
+    y: 15.5,15.5,15.5,15.5
+    z: 0,20,26,144
+    width: 3
+    material: metalwork
+  - type: line
+    x: 12,18
+    y: 15.5,15.5
+    z: 48,44
+    width: 2
+    material: metalwork
+    z_repeat_count: 5
+    z_repeat_distance: 24
+  - type: line
+    x: 56.5,56.5,56.5,56.5
+    y: 36,36,32,32
+    z: 0,20,26,144
+    width: 3
+    material: metalwork
+  - type: line
+    x: 56.5,56.5
+    y: 26,32
+    z: 48,44
+    width: 2
+    material: metalwork
+    z_repeat_count: 5
+    z_repeat_distance: 24
+- type: group
+  name: Large rear wing
+  x: 24
+  y: 4
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 32
+    d: 16
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,0,0,0
+      se: w,0,w,0,w
+      ne: 0,w,0,0
+      nw: w,0,0,0,0
+    window_height: 0.6
+    window_width: 4;4;2;4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 0
+    y: 0
+    z: 24
+    w: 32
+    d: 16
+    h: 20
+    z_repeat_count: 6
+    z_repeat_distance: 20
+    material: wall_1
+    windows:
+      sw: 0,0,0,0
+      se: w,0,w,0,w
+      ne: 0,w,0,0
+      nw: w,0,0,0,0
+    window_height: 0.6
+    window_width: 4;4;2;4
+    window_style: uk_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 0
+    y: 0
+    z: 144
+    w: 32
+    d: 8
+    pitch: '1:1'
+    orientation: y
+    end1: gable
+    end2: gable
+    roof_material: roof_1
+    wall_material: wall_1
+    overhang: 1
+  - type: pitched_roof
+    x: 0
+    y: 8
+    z: 144
+    w: 32
+    d: 24
+    pitch: '1:1'
+    orientation: y
+    end1: gable
+    end2: gable
+    roof_material: roof_1
+    wall_material: wall_1
+    overhang: -1
+  - type: chimney
+    x: 13
+    y: 0
+    z: 0
+    w: 8
+    d: 2
+    h: 180
+    material: wall_1
+    pot_material: wall_2
+  - type: line
+    x: 32.5,32.5
+    y: 12,12
+    z: 0,144
+    width: 3
+    material: metalwork
+  - type: line
+    x: 2,2
+    y: -0.5,-0.5
+    z: 0,144
+    width: 3
+    material: metalwork
+  - type: line
+    x: -0.5,-0.5,-0.5,-0.5
+    y: 8,8,5,5
+    z: 0,48,54,96
+    width: 3
+    material: metalwork
+  - type: line
+    x: -0.5,-0.5
+    y: 8,2
+    z: 24,30
+    width: 2
+    material: metalwork
+- type: wall
+  x: 0,0,63,63
+  y: 16,0,0,63
+  z: 0
+  h: 16
+  material: wall_1

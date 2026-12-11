@@ -1,0 +1,371 @@
+output_prefix: 1960s_flats_2
+tiles:
+- 2
+- 1
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 4
+  y: 8
+  w: 120
+  d: 44
+  material: concrete
+  snow: false
+- type: rect
+  x: 0
+  y: 52
+  w: 128
+  d: 12
+  material: tarmac
+  snow: false
+- type: rect
+  x: 56
+  y: 44
+  w: 16
+  d: 20
+  material: paving
+  snow: false
+objects:
+- type: group
+  name: 1960s stepped precast slab block
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: group
+    name: Left 5-storey wing
+    x: 8
+    y: 16
+    z: 0
+    objects:
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 48
+      d: 32
+      h: 24
+      material: wall_2
+      windows: w,w,w,w,w,w;0;w,w,w,w,w,w;0,w,w,0
+      window_width: 5
+      window_height: 10
+      window_style: industrial
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: storey
+      x: 0
+      y: 0
+      z: 24
+      w: 48
+      d: 32
+      h: 24
+      z_repeat_count: 4
+      z_repeat_distance: 24
+      material: wall_1
+      windows: w,w,w,w,w,w;0;w,w,w,w,w,w;0,w,w,0
+      window_width: 6
+      window_height: 12
+      window_style: industrial
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: 0
+      y: 32
+      z: 0
+      w: 2
+      d: 2
+      h: 120
+      x_repeat_count: 6
+      x_repeat_distance: 8
+      material: wall_2
+    - type: block
+      x: 0
+      y: -2
+      z: 0
+      w: 2
+      d: 2
+      h: 120
+      x_repeat_count: 6
+      x_repeat_distance: 8
+      material: wall_2
+    - type: group
+      name: Left balconies
+      x: 4
+      y: 32
+      z: 24
+      z_repeat_count: 4
+      z_repeat_distance: 24
+      objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 16
+        d: 4
+        h: 2
+        material: wall_2
+      - type: fence
+        x: 0,0,16,16
+        y: 0,4,4,0
+        z: 2
+        h: 6
+        post_spacing: 4
+        post_width: 1
+        panel: false
+        rails: 2
+        rail_height: 2
+        closed: false
+        material: metalwork
+    - type: flat_parapet_roof
+      x: 0
+      y: 0
+      z: 120
+      w: 48
+      d: 32
+      parapet_height: 4
+      parapet_thickness: 2
+      roof_material: roof_1
+      wall_material: wall_1
+    - type: block
+      x: 12
+      y: 10
+      z: 122
+      w: 16
+      d: 12
+      h: 4
+      material: wall_2
+    - type: vertical_cylinder
+      x: 36
+      y: 16
+      z: 122
+      radius: 1.5
+      h: 4
+      material: metalwork
+  - type: group
+    name: Central stair and lift core
+    x: 56
+    y: 12
+    z: 0
+    objects:
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 16
+      d: 36
+      h: 24
+      material: wall_2
+      windows: d;0;d;0
+      door_width: 6
+      window_style: industrial
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 16
+    - type: block
+      x: -2
+      y: 36
+      z: 16
+      w: 20
+      d: 4
+      h: 2
+      material: wall_2
+    - type: block
+      x: -2
+      y: 36
+      z: 18
+      w: 20
+      d: 4
+      h: 2
+      material: roof_1
+    - type: storey
+      x: 0
+      y: 0
+      z: 24
+      w: 16
+      d: 36
+      h: 24
+      z_repeat_count: 5
+      z_repeat_distance: 24
+      material: wall_2
+      windows: w;0;w;0
+      window_width: 8
+      window_height: 16
+      window_style: curtain_wall
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 16
+    - type: block
+      x: 0
+      y: 8
+      z: 144
+      w: 16
+      d: 20
+      h: 16
+      material: wall_2
+    - type: flat_parapet_roof
+      x: 0
+      y: 8
+      z: 160
+      w: 16
+      d: 20
+      parapet_height: 2
+      parapet_thickness: 2
+      roof_material: roof_1
+      wall_material: wall_2
+    - type: vertical_cylinder
+      x: 8
+      y: 18
+      z: 162
+      radius: 0.35
+      h: 12
+      material: metalwork
+  - type: group
+    name: Right 6-storey wing
+    x: 72
+    y: 12
+    z: 0
+    objects:
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 48
+      d: 32
+      h: 24
+      material: wall_2
+      windows: w,w,w,w,w,w;0,w,w,0;w,w,w,w,w,w;0
+      window_width: 5
+      window_height: 10
+      window_style: industrial
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: storey
+      x: 0
+      y: 0
+      z: 24
+      w: 48
+      d: 32
+      h: 24
+      z_repeat_count: 5
+      z_repeat_distance: 24
+      material: wall_1
+      windows: w,w,w,w,w,w;0,w,w,0;w,w,w,w,w,w;0
+      window_width: 6
+      window_height: 12
+      window_style: industrial
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: 6
+      y: 32
+      z: 0
+      w: 2
+      d: 2
+      h: 144
+      x_repeat_count: 6
+      x_repeat_distance: 8
+      material: wall_2
+    - type: block
+      x: 6
+      y: -2
+      z: 0
+      w: 2
+      d: 2
+      h: 144
+      x_repeat_count: 6
+      x_repeat_distance: 8
+      material: wall_2
+    - type: group
+      name: Right balconies
+      x: 28
+      y: 32
+      z: 24
+      z_repeat_count: 5
+      z_repeat_distance: 24
+      objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 16
+        d: 4
+        h: 2
+        material: wall_2
+      - type: fence
+        x: 0,0,16,16
+        y: 0,4,4,0
+        z: 2
+        h: 6
+        post_spacing: 4
+        post_width: 1
+        panel: false
+        rails: 2
+        rail_height: 2
+        closed: false
+        material: metalwork
+    - type: flat_parapet_roof
+      x: 0
+      y: 0
+      z: 144
+      w: 48
+      d: 32
+      parapet_height: 4
+      parapet_thickness: 2
+      roof_material: roof_1
+      wall_material: wall_1
+    - type: block
+      x: 24
+      y: 10
+      z: 146
+      w: 16
+      d: 12
+      h: 4
+      material: wall_2
+    - type: vertical_cylinder
+      x: 12
+      y: 16
+      z: 146
+      radius: 1.5
+      h: 4
+      material: metalwork
+- type: sphere
+  x: 4
+  y: 4
+  z: 2
+  radius: 3
+  material: foliage_2
+- type: sphere
+  x: 124
+  y: 4
+  z: 2
+  radius: 3
+  material: foliage_3
+- type: block
+  x: 72
+  y: 48
+  z: 0
+  w: 48
+  d: 2
+  h: 4
+  material: foliage_1

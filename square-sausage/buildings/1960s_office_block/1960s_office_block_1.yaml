@@ -1,0 +1,203 @@
+output_prefix: 1960s_office_block_1
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+objects:
+- type: group
+  name: 1960s concrete office block 1
+  x: 4
+  y: 4
+  z: 0
+  objects:
+  - type: open_storey
+    x: 0
+    y: 0
+    z: 0
+    w: 56
+    d: 56
+    h: 24
+    post_spacing: 14
+    post_width: 8
+    material: wall_2
+    beam_width: 4
+  - type: storey
+    x: 6
+    y: 6
+    z: 0
+    w: 44
+    d: 44
+    h: 24
+    material: wall_2
+    windows: w,w,d,w,w;w,w,d,w,w;w,w,w,w,w;w,w,w,w,w
+    window_width: 7
+    window_height: 16
+    door_width: 6
+    window_style: curtain_wall
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 18
+    y: 56
+    z: 16
+    w: 20
+    d: 4
+    h: 4
+    material: wall_2
+  - type: block
+    x: 18
+    y: 56
+    z: 20
+    w: 20
+    d: 4
+    h: 2
+    material: roof_1
+  - type: group
+    name: Upper concrete grid storeys
+    x: 0
+    y: 0
+    z: 24
+    z_repeat_count: 4
+    z_repeat_distance: 20
+    objects:
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 56
+      d: 56
+      h: 20
+      material: wall_1
+      windows: w,w,w,w,w,w,w;w,w,w,w,w,w,w;w,w,w,w,w,w,w;w,w,w,w,w,w,w
+      window_width: 6
+      window_height: 10
+      window_style: industrial
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: -1
+      y: -1
+      z: 0
+      w: 58
+      d: 58
+      h: 3
+      material: wall_2
+  - type: block
+    x: 7
+    y: 56
+    z: 24
+    w: 2
+    d: 2
+    h: 82
+    x_repeat_count: 6
+    x_repeat_distance: 8
+    material: wall_2
+  - type: block
+    x: 7
+    y: -3
+    z: 24
+    w: 2
+    d: 2
+    h: 82
+    x_repeat_count: 6
+    x_repeat_distance: 8
+    material: wall_2
+  - type: block
+    x: 56
+    y: 7
+    z: 24
+    w: 2
+    d: 2
+    h: 82
+    y_repeat_count: 6
+    y_repeat_distance: 8
+    material: wall_2
+  - type: block
+    x: -3
+    y: 7
+    z: 24
+    w: 2
+    d: 2
+    h: 82
+    y_repeat_count: 6
+    y_repeat_distance: 8
+    material: wall_2
+  - type: group
+    name: Roof
+    x: 0
+    y: 0
+    z: 104
+    objects:
+    - type: block
+      x: -1.5
+      y: -1.5
+      z: 0
+      w: 59
+      d: 59
+      h: 4
+      material: wall_2
+    - type: flat_parapet_roof
+      x: 0
+      y: 0
+      z: 4
+      w: 56
+      d: 56
+      parapet_height: 3
+      parapet_thickness: 2
+      roof_material: roof_1
+      wall_material: wall_1
+    - type: storey
+      x: 16
+      y: 12
+      z: 4
+      w: 24
+      d: 18
+      h: 20
+      material: wall_2
+      windows: d,w,0;0,w;w,w,w;0,w
+      door_width: 4
+      window_width: 4
+      window_height: 5
+      window_style: industrial
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: flat_parapet_roof
+      x: 16
+      y: 12
+      z: 24
+      w: 24
+      d: 18
+      parapet_height: 2
+      parapet_thickness: 1
+      roof_material: roof_1
+      wall_material: wall_2
+    - type: vertical_cylinder
+      x: 10
+      y: 38
+      z: 4
+      radius: 2
+      h: 5
+      x_repeat_count: 2
+      x_repeat_distance: 10
+      material: metalwork
+    - type: vertical_cylinder
+      x: 34
+      y: 20
+      z: 24
+      radius: 0.4
+      h: 14
+      material: metalwork

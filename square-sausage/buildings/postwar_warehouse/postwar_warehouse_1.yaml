@@ -1,0 +1,146 @@
+output_prefix: postwar_warehouse_1
+canvas_height: 256
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: corrugated_iron
+  roof_2: none
+  woodwork: none
+objects:
+- type: group
+  name: Post-war warehouse
+  x: 8
+  y: 8
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 48
+    d: 48
+    h: 22
+    material: wall_1
+    windows: d,0,d;0,0,0;0,d,0;0,0,0
+    door_width: 12
+    window_style: industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 16
+  - type: block
+    x: 0
+    y: 0
+    z: 22
+    w: 48
+    d: 48
+    h: 2
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 24
+    w: 48
+    d: 48
+    h: 12
+    material: wall_1
+    windows: w,w,w,w
+    window_width: 8
+    window_height: 6
+    vertical_offset: 3
+    window_style: industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: pitched_roof
+    x: 0
+    y: 0
+    z: 36
+    w: 48
+    d: 24
+    y_repeat_count: 2
+    y_repeat_distance: 24
+    pitch: '1:1'
+    orientation: x
+    end1: gable
+    end2: gable
+    overhang: 1.0
+    thickness: 2
+    fascia: false
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: vertical_cylinder
+    x: -0.5
+    y: 24
+    z: 0
+    radius: 0.3
+    h: 35
+    x_repeat_count: 2
+    x_repeat_distance: 49
+    material: metalwork
+  - type: vertical_cylinder
+    x: -0.5
+    y: 1
+    z: 0
+    radius: 0.3
+    h: 35
+    x_repeat_count: 2
+    x_repeat_distance: 49
+    y_repeat_count: 2
+    y_repeat_distance: 46
+    material: metalwork
+- type: group
+  name: Metal flue 1
+  x: 16
+  y: 16
+  z: 36
+  snow: false
+  objects:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 1.3
+    h: 28
+    material: metalwork
+    open_ends: true
+    thickness: 0.4
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 18
+    radius: 1.7
+    h: 2
+    material: wall_2
+- type: group
+  name: Metal flue 2
+  x: 22
+  y: 16
+  z: 36
+  snow: false
+  objects:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 1.3
+    h: 22
+    material: metalwork
+    open_ends: true
+    thickness: 0.4
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 14
+    radius: 1.7
+    h: 2
+    material: wall_2

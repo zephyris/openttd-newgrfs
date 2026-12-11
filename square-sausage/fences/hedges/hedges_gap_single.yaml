@@ -1,0 +1,19 @@
+# Garden/park hedge - single edge with 16-unit opening (24-16-24)
+output_prefix: "hedges_gap_single"
+canvas_height: 256
+
+objects:
+  - type: wall
+    x: 0,24
+    y: 62,62
+    z: 0
+    h: 12
+    thickness: 2
+    material: foliage_1
+  - type: wall
+    x: 40,63
+    y: 62,62
+    z: 0
+    h: 12
+    thickness: 2
+    material: foliage_1

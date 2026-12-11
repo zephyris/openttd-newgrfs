@@ -1,0 +1,214 @@
+# Skyscraper variant 2: 35-storey gridded curtain-glazed skyscraper (h: 16, window_height: 9)
+# with 2-storey colonnaded entry vestibule, prominent vertical/horizontal wall grid & roof plant
+output_prefix: "skyscraper_2"
+canvas_height: 1024
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+
+objects:
+  - type: group
+    name: "Skyscraper 2"
+    x: 8
+    y: 8
+    z: 0
+    objects:
+      # 2-storey open colonnade + recessed double-height glazed lobby (z: 0..32)
+      - type: open_storey
+        x: 0
+        y: 0
+        z: 0
+        w: 48
+        d: 48
+        h: 32
+        post_spacing: 8
+        post_width: 3
+        beam_height: 4
+        beam_width: 3
+        material: wall_1
+        beam_material: wall_1
+      - type: storey
+        x: 4
+        y: 4
+        z: 0
+        w: 40
+        d: 40
+        h: 32
+        material: wall_2
+        windows: "w,w,d,w,w;w,w,d,w,w;w,w,w,w,w;w,w,w,w,w"
+        window_width: 7
+        window_height: 24
+        door_width: 6
+        window_style: curtain_wall
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 8
+      # Projecting 1-storey glazed entrance vestibule with flat parapet roof
+      - type: storey
+        x: 10
+        y: 48
+        z: 0
+        w: 28
+        d: 6
+        h: 16
+        material: wall_2
+        windows: "w,d,w;w;0;w"
+        window_width: 7
+        window_height: 12
+        door_width: 6
+        window_style: curtain_wall
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: flat_parapet_roof
+        x: 10
+        y: 48
+        z: 16
+        w: 28
+        d: 6
+        parapet_height: 2
+        parapet_thickness: 1
+        roof_material: roof_1
+        wall_material: wall_2
+
+      # 33 repeated storeys with prominent vertical (3px) & horizontal (7px) grid gaps (z: 32..560)
+      - type: storey
+        x: 0
+        y: 0
+        z: 32
+        w: 48
+        d: 48
+        h: 16
+        z_repeat_count: 33
+        z_repeat_distance: 16
+        material: wall_1
+        windows: "w,w,w,w,w,w;w,w,w,w,w,w;w,w,w,w,w,w;w,w,w,w,w,w"
+        window_width: 5
+        window_height: 9
+        window_style: curtain_wall
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+
+      # Flat parapet roof (z: 560) + perimeter 2-rail safety railings
+      - type: flat_parapet_roof
+        x: 0
+        y: 0
+        z: 560
+        w: 48
+        d: 48
+        parapet_height: 6
+        parapet_thickness: 2
+        roof_material: roof_1
+        wall_material: wall_2
+      - type: fence
+        x: 2,46,46,2,2
+        y: 2,2,46,46,2
+        z: 566
+        h: 4
+        post_spacing: 8
+        post_width: 1
+        panel: false
+        rails: 2
+        rail_height: 2
+        closed: true
+        material: metalwork
+
+      # Asymmetric roof-access plant room + chiller units + orthogonal HVAC pipes
+      - type: storey
+        x: 8
+        y: 8
+        z: 561
+        w: 16
+        d: 14
+        h: 12
+        material: wall_2
+        windows: "d,w;w,0;w,w;0"
+        door_width: 4
+        window_width: 4
+        window_style: industrial
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 6
+      - type: flat_parapet_roof
+        x: 8
+        y: 8
+        z: 573
+        w: 16
+        d: 14
+        parapet_height: 2
+        parapet_thickness: 1
+        roof_material: roof_1
+        wall_material: wall_2
+      # Chiller bank along right side
+      - type: block
+        x: 30
+        y: 8
+        z: 561
+        w: 10
+        d: 12
+        h: 6
+        y_repeat_count: 2
+        y_repeat_distance: 18
+        material: wall_2
+      - type: block
+        x: 32
+        y: 10
+        z: 567
+        w: 6
+        d: 8
+        h: 2
+        y_repeat_count: 2
+        y_repeat_distance: 18
+        material: roof_1
+      # Vent unit near front-left
+      - type: block
+        x: 10
+        y: 30
+        z: 561
+        w: 12
+        d: 8
+        h: 5
+        material: wall_2
+      - type: block
+        x: 12
+        y: 32
+        z: 566
+        w: 3
+        d: 4
+        h: 2
+        x_repeat_count: 2
+        x_repeat_distance: 5
+        material: roof_1
+      # Orthogonal HVAC pipes linking chillers and vent unit to plant room
+      - type: pipe
+        x: 24,30
+        y: 14,14
+        z: 565,565
+        radius: 1.0
+        material: metalwork
+      - type: pipe
+        x: 24,27,27,30
+        y: 18,18,32,32
+        z: 565,565,565,565
+        radius: 1.0
+        material: metalwork
+      - type: pipe
+        x: 16,16
+        y: 22,30
+        z: 565,565
+        radius: 1.0
+        material: metalwork

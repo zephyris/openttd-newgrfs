@@ -1,0 +1,245 @@
+//Empty sprite templates, for padding sprite sets to match in number
+template template_empty() {
+	[]
+}
+template template_empty_4view() { template_empty() template_empty() template_empty() template_empty() }
+template template_empty_8view() { template_empty_4view() template_empty_4view() }
+template template_empty_12view() { template_empty_8view() template_empty_4view() }
+template template_empty_16view() { template_empty_12view() template_empty_4view() }
+
+//House templates
+template template_house_single(x, y, z, h) {
+	[   1*z+x*z, 1*z+y*z, 64*z, h*z-1, -31*z, (32-h)*z, NOCROP ]
+}
+template template_house(x, y, z, h) {
+	template_house_single(  x+0, y, z, h)
+	template_house_single( x+65, y, z, h)
+	template_house_single(x+130, y, z, h)
+	template_house_single(x+195, y, z, h)
+}
+template template_house_tile(x, y, z) { template_house(x, y, z, 32) }
+template template_house_short(x, y, z) { template_house(x, y, z, 65) }
+template template_house_mid(x, y, z) { template_house(x, y, z, 129) }
+template template_house_tall(x, y, z) { template_house(x, y, z, 257) }
+template template_house_tile_single(x, y, z) { template_house_single(x, y, z, 32) template_empty() template_empty() template_empty() }
+template template_house_short_single(x, y, z) { template_house_single(x, y, z, 65) template_empty() template_empty() template_empty() }
+template template_house_mid_single(x, y, z) { template_house_single(x, y, z, 129) template_empty() template_empty() template_empty() }
+template template_house_tall_single(x, y, z) { template_house_single(x, y, z, 257) template_empty() template_empty() template_empty() }
+
+template template_houseoverlay_single(x, y, z, h) {
+	[   1*z+x*z, 1*z+y*z, 64*z, h*z-1, 0*z, 0*z, NOCROP ]
+}
+template template_houseoverlay(x, y, z, h) {
+	template_houseoverlay_single(  x+0, y, z, h)
+	template_houseoverlay_single( x+65, y, z, h)
+	template_houseoverlay_single(x+130, y, z, h)
+	template_houseoverlay_single(x+195, y, z, h)
+}
+template template_houseoverlay_tile(x, y, z) { template_houseoverlay(x, y, z, 32) }
+template template_houseoverlay_short(x, y, z) { template_houseoverlay(x, y, z, 65) }
+template template_houseoverlay_mid(x, y, z) { template_houseoverlay(x, y, z, 129) }
+template template_houseoverlay_tall(x, y, z) { template_houseoverlay(x, y, z, 257) }
+template template_houseoverlay_tile_single(x, y, z) { template_houseoverlay_single(x, y, z, 32) template_empty() template_empty() template_empty() }
+template template_houseoverlay_short_single(x, y, z) { template_houseoverlay_single(x, y, z, 65) template_empty() template_empty() template_empty() }
+template template_houseoverlay_mid_single(x, y, z) { template_houseoverlay_single(x, y, z, 129) template_empty() template_empty() template_empty() }
+template template_houseoverlay_tall_single(x, y, z) { template_houseoverlay_single(x, y, z, 257) template_empty() template_empty() template_empty() }
+
+//2x2 house templates
+template template_house2x2(x, y, z, h) {
+	template_house(  x+0, y, z, h)
+	template_house(x+260, y, z, h)
+	template_house(x+520, y, z, h)
+	template_house(x+780, y, z, h)
+}
+template template_house2x2_short(x, y, z) { template_house2x2(x, y, z, 81)}
+template template_house2x2_mid(x, y, z) { template_house2x2(x, y, z, 129)}
+template template_house2x2_tall(x, y, z) { template_house2x2(x, y, z, 257)}
+template template_house2x2_vtall(x, y, z) { template_house2x2(x, y, z, 385)}
+
+template template_houseoverlay2x2(x, y, z, h) {
+	template_houseoverlay(  x+0, y, z, h)
+	template_houseoverlay(x+260, y, z, h)
+	template_houseoverlay(x+520, y, z, h)
+	template_houseoverlay(x+780, y, z, h)
+}
+template template_houseoverlay2x2_short(x, y, z) { template_houseoverlay2x2(x, y, z, 81)}
+template template_houseoverlay2x2_mid(x, y, z) { template_houseoverlay2x2(x, y, z, 129)}
+template template_houseoverlay2x2_tall(x, y, z) { template_houseoverlay2x2(x, y, z, 257)}
+template template_houseoverlay2x2_vtall(x, y, z) { template_houseoverlay2x2(x, y, z, 385)}
+
+//Borderless house templates (for pixelbuilding 4-view spritesheets)
+//pixelbuilding views are ordered: 0=SW (x=0), 1=NW (x=64), 2=NE (x=128), 3=SE (x=192)
+//Reordered here to match switch_house_aminframe_4road: 0=SE, 1=SW, 2=NW, 3=NE
+template template_pb_single(x, y, z, h) {
+	[   x*z, y*z, 64*z, h*z, -31*z, (32-h)*z, NOCROP ]
+}
+template template_pb(x, y, z, h) {
+	template_pb_single(x+192, y, z, h)
+	template_pb_single(  x+0, y, z, h)
+	template_pb_single( x+64, y, z, h)
+	template_pb_single(x+128, y, z, h)
+}
+template template_pb_tile(x, y, z) { template_pb(x, y, z, 32) }
+template template_pb_short(x, y, z) { template_pb(x, y, z, 64) }
+template template_pb_mid(x, y, z) { template_pb(x, y, z, 128) }
+template template_pb_tall(x, y, z) { template_pb(x, y, z, 256) }
+
+template template_pb_overlay_single(x, y, z, h) {
+	[   x*z, y*z, 64*z, h*z, 0*z, (64-h)*z, NOCROP ]
+}
+template template_pb_overlay(x, y, z, h) {
+	template_pb_overlay_single(x+192, y, z, h)
+	template_pb_overlay_single(  x+0, y, z, h)
+	template_pb_overlay_single( x+64, y, z, h)
+	template_pb_overlay_single(x+128, y, z, h)
+}
+template template_pb_overlay_tile(x, y, z) { template_pb_overlay(x, y, z, 32) }
+template template_pb_overlay_short(x, y, z) { template_pb_overlay(x, y, z, 64) }
+template template_pb_overlay_mid(x, y, z) { template_pb_overlay(x, y, z, 128) }
+template template_pb_overlay_tall(x, y, z) { template_pb_overlay(x, y, z, 256) }
+
+template template_pb_single_file(x, y, z, h, filename) {
+	[   x*z, y*z, 64*z, h*z, -31*z, (32-h)*z, NOCROP, filename ]
+}
+template template_pb_file(x, y, z, h, filename) {
+	template_pb_single_file(x+192, y, z, h, filename)
+	template_pb_single_file(  x+0, y, z, h, filename)
+	template_pb_single_file( x+64, y, z, h, filename)
+	template_pb_single_file(x+128, y, z, h, filename)
+}
+template template_pb_tile_file(x, y, z, filename) { template_pb_file(x, y, z, 32, filename) }
+template template_pb_short_file(x, y, z, filename) { template_pb_file(x, y, z, 64, filename) }
+template template_pb_mid_file(x, y, z, filename) { template_pb_file(x, y, z, 128, filename) }
+template template_pb_tall_file(x, y, z, filename) { template_pb_file(x, y, z, 256, filename) }
+
+template template_pb_overlay_single_file(x, y, z, h, filename) {
+	[   x*z, y*z, 64*z, h*z, 0*z, (64-h)*z, NOCROP, filename ]
+}
+template template_pb_overlay_file(x, y, z, h, filename) {
+	template_pb_overlay_single_file(x+192, y, z, h, filename)
+	template_pb_overlay_single_file(  x+0, y, z, h, filename)
+	template_pb_overlay_single_file( x+64, y, z, h, filename)
+	template_pb_overlay_single_file(x+128, y, z, h, filename)
+}
+template template_pb_overlay_tile_file(x, y, z, filename) { template_pb_overlay_file(x, y, z, 32, filename) }
+template template_pb_overlay_short_file(x, y, z, filename) { template_pb_overlay_file(x, y, z, 64, filename) }
+template template_pb_overlay_mid_file(x, y, z, filename) { template_pb_overlay_file(x, y, z, 128, filename) }
+template template_pb_overlay_tall_file(x, y, z, filename) { template_pb_overlay_file(x, y, z, 256, filename) }
+
+//Borderless 2x2 sliced templates (for pixelbuilding tiles: [2, 2] _tiles_ spritesheets)
+//Each orientation has 4 sub-tiles ordered [0=N, 1=E, 2=W, 3=S] matching OpenTTD house_tile
+//4 orientations x 4 tiles = 16 sprites per file (1024px wide at 1x, 4096px wide at 4x)
+template template_pb_2x2_orient_file(x, y, z, h, filename) {
+	template_pb_single_file(  x+0, y, z, h, filename)
+	template_pb_single_file( x+64, y, z, h, filename)
+	template_pb_single_file(x+128, y, z, h, filename)
+	template_pb_single_file(x+192, y, z, h, filename)
+}
+template template_pb_2x2_file(x, y, z, h, filename) {
+	template_pb_2x2_orient_file(  x+0, y, z, h, filename)
+	template_pb_2x2_orient_file(x+256, y, z, h, filename)
+	template_pb_2x2_orient_file(x+512, y, z, h, filename)
+	template_pb_2x2_orient_file(x+768, y, z, h, filename)
+}
+template template_pb_2x2_tile_file(x, y, z, filename) { template_pb_2x2_file(x, y, z, 32, filename) }
+
+//Overlay 2x2 mid template (for childsprite on top of 128px-tall sprites_blankmid_16animframe)
+template template_pb_2x2_overlay_single_file(x, y, z, h, filename) {
+	[   x*z, y*z, 64*z, h*z, 0*z, 0*z, NOCROP, filename ]
+}
+template template_pb_2x2_overlay_orient_file(x, y, z, h, filename) {
+	template_pb_2x2_overlay_single_file(  x+0, y, z, h, filename)
+	template_pb_2x2_overlay_single_file( x+64, y, z, h, filename)
+	template_pb_2x2_overlay_single_file(x+128, y, z, h, filename)
+	template_pb_2x2_overlay_single_file(x+192, y, z, h, filename)
+}
+template template_pb_2x2_overlay_file(x, y, z, h, filename) {
+	template_pb_2x2_overlay_orient_file(  x+0, y, z, h, filename)
+	template_pb_2x2_overlay_orient_file(x+256, y, z, h, filename)
+	template_pb_2x2_overlay_orient_file(x+512, y, z, h, filename)
+	template_pb_2x2_overlay_orient_file(x+768, y, z, h, filename)
+}
+template template_pb_2x2_overlay_mid_file(x, y, z, filename) { template_pb_2x2_overlay_file(x, y, z, 128, filename) }
+
+//Borderless 1x2 and 2x1 sliced templates (for pixelbuilding tiles: [2, 1] _tiles_ spritesheets)
+//Views 0 & 2 have rot_tx=2, rot_ty=1 -> OpenTTD HOUSE_SIZE_1X2 (tiles: 0=N, 1=E)
+//Views 1 & 3 have rot_tx=1, rot_ty=2 -> OpenTTD HOUSE_SIZE_2X1 (tiles: 0=N, 2=W)
+template template_pb_1x2_from2x1_file(x, y, z, h, filename) {
+	template_pb_single_file(  x+0, y, z, h, filename)
+	template_pb_single_file( x+64, y, z, h, filename)
+	template_pb_single_file(x+256, y, z, h, filename)
+	template_pb_single_file(x+320, y, z, h, filename)
+}
+template template_pb_1x2_tile_file(x, y, z, filename) { template_pb_1x2_from2x1_file(x, y, z, 32, filename) }
+template template_pb_1x2_mid_file(x, y, z, filename) { template_pb_1x2_from2x1_file(x, y, z, 128, filename) }
+
+template template_pb_2x1_from2x1_file(x, y, z, h, filename) {
+	template_pb_single_file(x+128, y, z, h, filename)
+	template_pb_single_file(x+192, y, z, h, filename)
+	template_pb_single_file(x+384, y, z, h, filename)
+	template_pb_single_file(x+448, y, z, h, filename)
+}
+template template_pb_2x1_tile_file(x, y, z, filename) { template_pb_2x1_from2x1_file(x, y, z, 32, filename) }
+template template_pb_2x1_mid_file(x, y, z, filename) { template_pb_2x1_from2x1_file(x, y, z, 128, filename) }
+
+//Construction templates
+template template_construction4view_short(x, y, z) {
+	[   1*z+x*z, 1*z+y*z, 64*z, 65*z-1, -31*z, -33*z, NOCROP ]
+	template_empty()
+	template_empty()
+	template_empty()
+}
+template template_constructionoverlay4view_short(x, y, z) {
+	[   1*z+x*z, 1*z+y*z, 64*z, 65*z-1, 0*z, 0*z, NOCROP ]
+	template_empty()
+	template_empty()
+	template_empty()
+}
+template template_construction8view_short(x, y, z) {
+	[   1*z+x*z, 1*z+y*z, 64*z, 65*z-1, -31*z, -33*z, NOCROP ]
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+}
+template template_constructionoverlay8view_short(x, y, z) {
+	[   1*z+x*z, 1*z+y*z, 64*z, 65*z-1, 0*z, 0*z, NOCROP ]
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+}
+template template_construction12view_short(x, y, z) {
+	[   1*z+x*z, 1*z+y*z, 64*z, 65*z-1, -31*z, -33*z, NOCROP ]
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+}
+template template_constructionoverlay12view_short(x, y, z) {
+	[   1*z+x*z, 1*z+y*z, 64*z, 65*z-1, 0*z, 0*z, NOCROP ]
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+	template_empty()
+}

@@ -1,0 +1,300 @@
+# Pair of four-storey Victorian terraced townhouses with full-height bay windows,
+# twin parallel pitched roofs, large end chimneys, and rear exterior pipework
+output_prefix: "victorian_tall_terrace_1"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: none
+  woodwork: none
+
+ground:
+  # Rear garden lawns (transparent grass mask)
+  - type: rect
+    material: grass
+  # Paved rear yard strips
+  - type: rect
+    x: 1
+    y: 8
+    w: 62
+    d: 8
+    material: patio
+    snow: false
+  # Paved front forecourts (8-unit setback from front edge)
+  - type: rect
+    x: 0
+    y: 56
+    w: 64
+    d: 8
+    material: concrete
+    snow: false
+
+objects:
+  # Pair of 32-wide, 40-deep, 4-storey Victorian townhouses (y: 16..56)
+  - type: group
+    name: "Victorian townhouse"
+    x: 0
+    y: 16
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 32
+    objects:
+      # Ground floor (z: 0..24) + ground floor bay window
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 32
+        d: 40
+        h: 24
+        material: wall_1
+        windows:
+          sw: "0,0,w,d"
+          se: "0,w,0,0,0"
+          ne: "w,w,w,d"
+          nw: "0,0,0,w,0"
+        window_width: "4;2;3;2"
+        door_width: 4
+        window_style: uk_domestic
+        surround_material: wall_2
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+
+      - type: storey
+        x: 1
+        y: 39
+        z: 0
+        w: 14
+        d: 7
+        h: 24
+        chamfer: "S,W"
+        chamfer_size: 4
+        material: wall_1
+        windows:
+          sw: w
+          s: w
+          w: w
+          se: 0
+        window_width: 3
+        window_style: uk_domestic
+        surround_material: wall_2
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 6
+
+      # Upper storeys (1st, 2nd, 3rd floors: z = 24, 48, 72)
+      - type: group
+        name: "Upper storeys"
+        x: 0
+        y: 0
+        z: 24
+        z_repeat_count: 3
+        z_repeat_distance: 24
+        objects:
+          # Inter-floor string course
+          - type: block
+            x: 0
+            y: 0
+            z: 0
+            w: 32
+            d: 40
+            h: 2
+            material: wall_2
+
+          # Main storey
+          - type: storey
+            x: 0
+            y: 0
+            z: 2
+            w: 32
+            d: 40
+            h: 22
+            material: wall_1
+            windows:
+              sw: "0,0,w,w"
+              se: "0,0,0,w,0"
+              ne: "w,w,w,w"
+              nw: "0,w,0,0,0"
+            window_width: "4;2;3;2"
+            window_style: uk_domestic
+            surround_material: wall_2
+            frame_material: woodwork
+            glass_material: glass
+            feature_spacing: 8
+
+          # Bay window string course
+          - type: block
+            x: 1
+            y: 39
+            z: 0
+            w: 14
+            d: 7
+            h: 2
+            chamfer: "S,W"
+            chamfer_size: 4
+            material: wall_2
+
+          # Bay window storey
+          - type: storey
+            x: 1
+            y: 39
+            z: 2
+            w: 14
+            d: 7
+            h: 22
+            chamfer: "S,W"
+            chamfer_size: 4
+            material: wall_1
+            windows:
+              sw: w
+              s: w
+              w: w
+              se: 0
+            window_width: 3
+            window_style: uk_domestic
+            surround_material: wall_2
+            frame_material: woodwork
+            glass_material: glass
+            feature_spacing: 6
+
+          # Rear branch waste pipe feeding into central soil stack
+          - type: line
+            x: 22,16
+            y: -0.5,-0.5
+            z: 6,2
+            thickness: 2
+            material: metalwork
+
+      # Multi-hipped bay roof intersecting into the front pitched roof
+      - type: chamfered_roof
+        x: 1
+        y: 30
+        z: 96
+        w: 14
+        d: 16
+        chamfer: "S,W"
+        chamfer_size: 4
+        gables: "NE"
+        pitch: 1.2
+        overhang: 0
+        thickness: 2
+        fascia: false
+        roof_material: roof_1
+        wall_material: wall_1
+        ridge_material: roof_2
+        ridge_detail: true
+
+      # Front and rear drainpipes + rear soil stack
+      - type: vertical_cylinder
+        x: 31
+        y: 40
+        z: 0
+        radius: 0.3
+        h: 95
+        material: metalwork
+
+      - type: vertical_cylinder
+        x: 31
+        y: -0.5
+        z: 0
+        radius: 0.3
+        h: 95
+        material: metalwork
+
+      - type: line
+        x: 16,16
+        y: -0.5,-0.5
+        z: 0,92
+        thickness: 2
+        material: metalwork
+
+      # Low decorative front forecourt walls with entrance gap at front door
+      - type: wall
+        x: 0,0
+        y: 40,47
+        z: 0
+        h: 6
+        material: wall_1
+        closed: false
+
+      - type: wall
+        x: 0,24
+        y: 47,47
+        z: 0
+        h: 6
+        material: wall_1
+        closed: false
+
+  # Twin parallel pitched roofs (M-roof) and end chimneys spanning the full 64-unit terrace
+  - type: group
+    name: "Parallel terrace roofs and chimneys"
+    x: 0
+    y: 16
+    z: 96
+    objects:
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 0
+        w: 64
+        d: 20
+        y_repeat_count: 2
+        y_repeat_distance: 20
+        pitch: 1.2
+        orientation: x
+        end1: parapet
+        end2: parapet
+        overhang: 1.0
+        thickness: 2
+        fascia: false
+        roof_material: roof_1
+        wall_material: wall_1
+        parapet_material: wall_1
+        ridge_material: roof_2
+        ridge_detail: true
+
+      # Large 2x10 end chimneys at x = 0, 31, 62 along both ridges (y = 5, 25)
+      - type: chimney
+        x: 0
+        y: 5
+        z: 0
+        w: 2
+        d: 10
+        h: 24
+        x_repeat_count: 3
+        x_repeat_distance: 31
+        y_repeat_count: 2
+        y_repeat_distance: 20
+        material: wall_1
+        pot_material: wall_2
+
+  # Rear garden internal party wall (outer perimeter walls provided by standard fences)
+  - type: wall
+    x: 32,32
+    y: 0,16
+    z: 0
+    h: 12
+    material: wall_1
+    closed: false
+
+  # SE end cap for low front forecourt wall
+  - type: wall
+    x: 63,63
+    y: 56,63
+    z: 0
+    h: 6
+    material: wall_1
+    closed: false

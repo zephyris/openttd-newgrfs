@@ -1,0 +1,108 @@
+# Depth-0 tall terrace shopfront overlay (straight): 2 width-32 flat shopfront facades (dummy depth 2)
+# Sits flush at the front edge (y: 62..64) of straight tall Victorian terraces
+output_prefix: "shopfront_d0_straight"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: none
+  roof_2: none
+
+objects:
+  # --- Shop 1 (x: 0..32): Bright Blue (0xC6..0xCD) grand double-fronted shop ---
+  - type: storey
+    x: 0
+    y: 62
+    z: 0
+    w: 32
+    d: 2
+    h: 20
+    material: { colour: 0xC6..0xCD, texture: none }
+    windows: "w,d,w;0;0;0"
+    window_width: 10
+    door_width: 4
+    window_style: us_domestic
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 10
+  # Fascia sign (h: 6) + white 3D line lettering & cornice trim
+  - type: block
+    x: 0
+    y: 63
+    z: 20
+    w: 32
+    d: 1
+    h: 6
+    material: { colour: 0xC6..0xCD, texture: none }
+  - type: line
+    x: 4,28
+    y: 64.2,64.2
+    z: 23,23
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+  - type: line
+    x: 0.5,31.5
+    y: 64.2,64.2
+    z: 25.5,25.5
+    width: 1
+    material: { colour: 0x07..0x0E, texture: none }
+  - type: line
+    x: 0.5,31.5
+    y: 64.2,64.2
+    z: 20.5,20.5
+    width: 1
+    material: { colour: 0x07..0x0E, texture: none }
+
+  # --- Shop 2 (x: 32..64): Bright Green (0x50..0x57) grand shop ---
+  - type: storey
+    x: 32
+    y: 62
+    z: 0
+    w: 32
+    d: 2
+    h: 20
+    material: { colour: 0x50..0x57, texture: none }
+    windows: "d,w,w;0;0;0"
+    window_width: 10
+    door_width: 4
+    window_style: uk_domestic
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 10
+  # Fascia sign (h: 6) + gold/white 3D line lettering & cornice trim
+  - type: block
+    x: 32
+    y: 63
+    z: 20
+    w: 32
+    d: 1
+    h: 6
+    material: { colour: 0x50..0x57, texture: none }
+  - type: line
+    x: 36,60
+    y: 64.2,64.2
+    z: 23,23
+    width: 1
+    material: { colour: 0x3E..0x45, texture: none }
+  - type: line
+    x: 32.5,63.5
+    y: 64.2,64.2
+    z: 25.5,25.5
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+  - type: line
+    x: 32.5,63.5
+    y: 64.2,64.2
+    z: 20.5,20.5
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }

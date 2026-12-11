@@ -1,0 +1,431 @@
+# Semi-detached house pair (36x24 combined footprint, 2:1 fully hipped roof,
+# shared central 8x2 ridge chimney, twin two-storey chamfered front bay windows positioned
+# towards the centre with multi-hipped roofs, flanking front doors, and two 12x16 side garages
+# with corrugated iron roofs and industrial doors/windows)
+output_prefix: "semidetached_house_1"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: tiles
+  roof_2: corrugated_iron
+  woodwork: none
+
+ground:
+  # Transparent climate grass base
+  - type: rect
+    material: grass
+  # Concrete driveway along NW side leading to the left 12x16 garage
+  - type: rect
+    x: 1
+    y: 14
+    w: 13
+    d: 50
+    material: concrete
+    snow: false
+  # Concrete driveway along SE side leading to the right 12x16 garage
+  - type: rect
+    x: 50
+    y: 14
+    w: 13
+    d: 50
+    material: concrete
+    snow: false
+  # Paved path to the left front door (x: 14..20)
+  - type: rect
+    x: 14
+    y: 48
+    w: 6
+    d: 16
+    material: paving
+    snow: false
+  # Paved path to the right front door (x: 44..50)
+  - type: rect
+    x: 44
+    y: 48
+    w: 6
+    d: 16
+    material: paving
+    snow: false
+  # Left rear garden patio strip
+  - type: rect
+    x: 14
+    y: 18
+    w: 18
+    d: 6
+    material: patio
+    snow: false
+  # Right rear garden paved terrace + central garden path
+  - type: rect
+    x: 32
+    y: 16
+    w: 18
+    d: 8
+    material: paving
+    snow: false
+  - type: rect
+    x: 40
+    y: 4
+    w: 4
+    d: 12
+    material: paving
+    snow: false
+
+objects:
+  # Main semi-detached pair (36x24 combined footprint: x: 14..50, y: 24..48)
+  - type: group
+    name: "Semi-detached pair"
+    x: 14
+    y: 24
+    z: 0
+    objects:
+      # Ground floor (z: 0..20) - front doors on outer flanks, rear doors towards centre
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 36
+        d: 24
+        h: 20
+        material: wall_1
+        windows: "d,0,0,0,0,d;w,0,w;w,0,d,d,0,w;w,0,w"
+        window_width: "4;2;4;2"
+        door_width: 4
+        window_style: uk_domestic
+        surround_material: wall_2
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: "6;8;6;8"
+
+      # First floor (z: 20..40) - hall windows above outer front doors
+      - type: storey
+        x: 0
+        y: 0
+        z: 20
+        w: 36
+        d: 24
+        h: 20
+        material: wall_1
+        windows: "w,0,0,0,0,w;w,0,w;w,0,w,w,0,w;w,0,w"
+        window_width: "4;2;4;2"
+        window_style: uk_domestic
+        surround_material: wall_2
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: "6;8;6;8"
+
+      # Steep 2:1 fully hipped roof spanning both halves (z: 40, ridge at z: 64 along x: 12..24)
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 40
+        w: 36
+        d: 24
+        pitch: "2:1"
+        orientation: x
+        end1: full_hip
+        end2: full_hip
+        overhang: 1.0
+        thickness: 2
+        fascia: true
+        fascia_height: 2
+        fascia_material: woodwork
+        roof_material: roof_1
+        wall_material: wall_1
+        ridge_material: roof_2
+        ridge_detail: true
+
+      # Shared central 2x8 chimney centred in the building along the party wall
+      - type: chimney
+        x: 17
+        y: 8
+        z: 40
+        w: 2
+        d: 8
+        h: 40
+        material: wall_1
+        pot_material: wall_2
+
+      # Twin two-storey front bay windows positioned towards the centre (x: 6..17 and x: 19..30)
+      - type: group
+        name: "Front bay windows"
+        x: 6
+        y: 23
+        z: 0
+        x_repeat_count: 2
+        x_repeat_distance: 13
+        objects:
+          - type: storey
+            x: 0
+            y: 0
+            z: 0
+            w: 11
+            d: 6
+            h: 20
+            z_repeat_count: 2
+            z_repeat_distance: 20
+            chamfer: "S,W"
+            chamfer_size: 3
+            material: wall_2
+            windows:
+              sw: w
+              s: w
+              w: w
+              se: 0
+            window_width: 3
+            window_style: uk_domestic
+            frame_material: woodwork
+            glass_material: glass
+            feature_spacing: 4
+
+          - type: chamfered_roof
+            x: 0
+            y: -6
+            z: 40
+            w: 11
+            d: 12
+            chamfer: "S,W"
+            chamfer_size: 3
+            gables: "NE"
+            pitch: "1:1"
+            overhang: 0.5
+            thickness: 2
+            fascia: false
+            roof_material: roof_1
+            wall_material: wall_1
+            ridge_material: roof_2
+            ridge_detail: true
+
+      # Exterior drainpipes (offset 0.5 outside NW & SE walls)
+      - type: vertical_cylinder
+        x: -0.5
+        y: 1
+        z: 0
+        radius: 0.3
+        h: 39
+        x_repeat_count: 2
+        x_repeat_distance: 37
+        y_repeat_count: 2
+        y_repeat_distance: 22
+        material: metalwork
+
+  # Left (NW) detached 12x16 garage with corrugated iron roof & industrial door/window
+  - type: group
+    name: "Left garage"
+    x: 1
+    y: 14
+    z: 0
+    objects:
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 12
+        d: 16
+        h: 18
+        material: wall_1
+        windows: "d;w;0;0"
+        door_width: 8
+        window_width: 4
+        window_style: industrial
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: "12;8"
+
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 18
+        w: 12
+        d: 16
+        pitch: "1:1"
+        orientation: y
+        end1: gable
+        end2: gable
+        overhang: 0.5
+        thickness: 2
+        fascia: false
+        roof_material: roof_2
+        wall_material: wall_1
+        ridge_material: roof_2
+        ridge_detail: true
+
+  # Right (SE) detached 12x16 garage with corrugated iron roof & industrial door/window
+  - type: group
+    name: "Right garage"
+    x: 51
+    y: 14
+    z: 0
+    objects:
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 12
+        d: 16
+        h: 18
+        material: wall_1
+        windows: "d;0;0;w"
+        door_width: 8
+        window_width: 4
+        window_style: industrial
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: "12;8"
+
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 18
+        w: 12
+        d: 16
+        pitch: "1:1"
+        orientation: y
+        end1: gable
+        end2: gable
+        overhang: 0.5
+        thickness: 2
+        fascia: false
+        roof_material: roof_2
+        wall_material: wall_1
+        ridge_material: roof_2
+        ridge_detail: true
+
+  # Internal party walls dividing the two gardens (rear runs right up to house at y=24)
+  - type: wall
+    x: 32,32
+    y: 1,24
+    z: 0
+    h: 10
+    material: wall_1
+    closed: false
+
+  - type: wall
+    x: 32,32
+    y: 48,62
+    z: 0
+    h: 6
+    material: wall_1
+    closed: false
+
+  # --- Left half garden (structured hedges & lawn) ---
+  # Front trimmed hedge & corner shrub
+  - type: block
+    x: 21
+    y: 59
+    z: 0
+    w: 9
+    d: 2
+    h: 5
+    material: foliage_1
+  - type: sphere
+    x: 29
+    y: 55
+    z: 1.5
+    radius: 1.8
+    material: foliage_3
+
+  # Rear clipped boundary hedge & party-wall hedge
+  - type: block
+    x: 14
+    y: 1
+    z: 0
+    w: 17
+    d: 2
+    h: 11
+    material: foliage_2
+  - type: block
+    x: 29
+    y: 3
+    z: 0
+    w: 2
+    d: 13
+    h: 8
+    material: foliage_1
+  # Short row of 3 ornamental shrubs along NW side of left lawn
+  - type: sphere
+    x: 16
+    y: 6
+    z: 1.5
+    radius: 1.8
+    material: foliage_3
+    y_repeat_count: 3
+    y_repeat_distance: 4
+  # Shrub cluster behind left garage
+  - type: sphere
+    x: 7
+    y: 6
+    z: 3
+    radius: 3
+    material: foliage_2
+  - type: sphere
+    x: 4
+    y: 10
+    z: 2
+    radius: 2
+    material: foliage_1
+
+  # --- Right half garden (informal shrub borders & paved terrace) ---
+  # Front row of 3 neat round shrubs
+  - type: sphere
+    x: 35
+    y: 60
+    z: 1.5
+    radius: 1.6
+    material: foliage_2
+    x_repeat_count: 3
+    x_repeat_distance: 3.5
+
+  # Rear row of 3 shrubs along party wall
+  - type: sphere
+    x: 35
+    y: 5
+    z: 2
+    radius: 2.0
+    material: foliage_1
+    y_repeat_count: 3
+    y_repeat_distance: 4.5
+  # Low side hedge along SE side of right garden
+  - type: block
+    x: 47
+    y: 3
+    z: 0
+    w: 2
+    d: 12
+    h: 7
+    material: foliage_4
+  # Corner tall bush at rear-right
+  - type: block
+    x: 44
+    y: 1
+    z: 0
+    w: 5
+    d: 3
+    h: 10
+    material: foliage_3
+  # Rear hedge & shrub behind right garage
+  - type: block
+    x: 52
+    y: 1
+    z: 0
+    w: 10
+    d: 2
+    h: 9
+    material: foliage_3
+  - type: sphere
+    x: 57
+    y: 8
+    z: 2
+    radius: 2.2
+    material: foliage_2

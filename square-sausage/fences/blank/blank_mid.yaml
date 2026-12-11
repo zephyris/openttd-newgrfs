@@ -1,0 +1,5 @@
+# Blank transparent alignment sprite (mid: 128px at 1x, 512px at 4x)
+output_prefix: "blank_mid"
+canvas_height: 512
+
+objects: []

@@ -1,0 +1,274 @@
+
+
+# 2020s terrace
+output_prefix: "2020s_terrace_1"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: tiles
+  roof_2: none
+  woodwork: wood
+
+ground:
+  # Rear garden lawns
+  - type: rect
+    material: grass
+  # Front concrete walkways to each front door
+  - type: rect
+    x: 2
+    y: 52
+    w: 4
+    d: 12
+    material: concrete
+    snow: false
+    x_repeat_count: 4
+    x_repeat_distance: 16
+  # Front paved parking bays
+  - type: rect
+    x: 8
+    y: 52
+    w: 8
+    d: 12
+    material: paving
+    x_repeat_count: 4
+    x_repeat_distance: 16
+  # Rear concrete patios
+  - type: rect
+    x: 0
+    y: 12
+    w: 16
+    d: 8
+    material: concrete
+    snow: false
+    x_repeat_count: 4
+    x_repeat_distance: 16
+
+objects:
+  # terrace
+  - type: group
+    name: "terrace"
+    x: 0
+    y: 20
+    z: 0
+    x_repeat_count: 4
+    x_repeat_distance: 16
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 16
+        d: 32
+        h: 24
+        material: wall_1
+        windows: d,w;w,0,0,0
+        window_width: 4;2
+        window_style: us_domestic
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 8
+      # First floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 24
+        w: 16
+        d: 32
+        h: 24
+        material: wall_1
+        windows: w;0,w,0,0
+        window_width: 4;2
+        window_style: us_domestic
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 8
+      # Main pitched roof
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 48
+        w: 16
+        d: 32
+        pitch: "1:1"
+        orientation: "x"
+        end1: "gable"
+        end2: "gable"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 1
+        fascia: true
+        fascia_material: metalwork
+      # Solar panels, only visible when south-facing
+      - type: solar_panel
+        x: 2
+        y: 0
+        z: 48
+        w: 13
+        d: 16
+        pitch: "1:1"
+        facing: NE
+        z_offset: 3
+        panel_material: glass_2
+        frame_material: metalwork
+        panel_width: 6
+        panel_length: 8
+        hide_views: [0, 3]
+      - type: solar_panel
+        x: 2
+        y: 16
+        z: 48
+        w: 13
+        d: 16
+        pitch: "1:1"
+        facing: SW
+        z_offset: 3
+        panel_material: glass_2
+        frame_material: metalwork
+        panel_width: 6
+        panel_length: 8
+        hide_views: [1, 2]
+
+      # Drainpipes
+      - type: vertical_cylinder
+        x: 1
+        y: -1
+        z: 0
+        radius: 0.3
+        h: 43
+        material: metalwork
+      - type: vertical_cylinder
+        x: 1
+        y: 32
+        z: 0
+        radius: 0.3
+        h: 43
+        material: metalwork
+
+      # Vents
+      - type: vertical_cylinder
+        x: 15
+        y: 28
+        z: 48
+        h: 8
+        radius: 0.3
+        material: metalwork
+      - type: vertical_cylinder
+        x: 15
+        y: 28
+        z: 56
+        h: 2
+        radius: 0.6
+        material: metalwork
+
+  # Garden & party walls
+  - type: fence
+    x: 0,0
+    y: 0,20
+    z: 0
+    h: 12
+    post_width: 6
+    post_spacing: 6
+    panel_material: woodwork
+    post_material: wall_2
+    x_repeat_count: 4
+    x_repeat_distance: 16
+  - type: fence
+    x: 63,63
+    y: 0,20
+    z: 0
+    h: 12
+    post_width: 6
+    post_spacing: 6
+    panel_material: woodwork
+    post_material: wall_2
+  - type: fence
+    x: 0,63
+    y: 0,0
+    z: 0
+    h: 12
+    post_width: 6
+    post_spacing: 8
+    panel_material: woodwork
+    post_material: wall_2
+
+  # Garden plants and hedges
+  # Garden 1 (x: 0-16) — rear grass at y: 0-12
+  - type: block
+    x: 2
+    y: 2
+    z: 0
+    w: 12
+    d: 2
+    h: 10
+    material: foliage_2
+  - type: sphere
+    x: 12
+    y: 6
+    z: 2
+    radius: 2
+    material: foliage_4
+
+  # Garden 2 (x: 16-32) — rear grass at y: 0-12
+  - type: sphere
+    x: 18
+    y: 4
+    z: 2
+    radius: 2
+    x_repeat_count: 2
+    x_repeat_distance: 5
+    material: foliage_1
+  - type: block
+    x: 26
+    y: 2
+    z: 0
+    w: 2
+    d: 8
+    h: 12
+    material: foliage_3
+
+  # Garden 3 (x: 32-48) — rear grass at y: 0-12
+  - type: block
+    x: 34
+    y: 2
+    z: 0
+    w: 10
+    d: 2
+    h: 14
+    material: foliage_1
+  - type: sphere
+    x: 44
+    y: 6
+    z: 2
+    radius: 2
+    material: foliage_2
+
+  # Garden 4 (x: 48-64) — rear grass at y: 0-12
+  - type: sphere
+    x: 50
+    y: 4
+    z: 2
+    radius: 2
+    x_repeat_count: 2
+    x_repeat_distance: 5
+    material: foliage_3
+  - type: block
+    x: 58
+    y: 2
+    z: 0
+    w: 2
+    d: 8
+    h: 10
+    material: foliage_4

@@ -1,0 +1,28 @@
+# Car-park bollards - single edge with 16-unit opening (24-16-24)
+output_prefix: "bollards_gap_single"
+canvas_height: 256
+
+colours:
+  metalwork: 0x01..0x08
+
+objects:
+  - type: fence
+    x: 0,24
+    y: 63,63
+    z: 0
+    h: 10
+    post_spacing: 8
+    post_width: 6
+    material: metalwork
+    panel: false
+    rails: 0
+  - type: fence
+    x: 40,63
+    y: 63,63
+    z: 0
+    h: 10
+    post_spacing: 8
+    post_width: 6
+    material: metalwork
+    panel: false
+    rails: 0

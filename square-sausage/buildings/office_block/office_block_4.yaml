@@ -1,0 +1,258 @@
+# Mid-rise 1960s-1980s office block variant 4: square 5-storey office block with contrasting
+# corner stairwell shaft, large gridded curtain windows, roof railings, and twin plant housings
+output_prefix: "office_block_4"
+canvas_height: 512
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+
+objects:
+  - type: group
+    name: "Office block 4"
+    x: 4
+    y: 4
+    z: 0
+    objects:
+      # Ground floor glazed frontage (z: 0..24)
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 56
+        d: 56
+        h: 24
+        material: wall_2
+        windows: "w,w,d,w,w,0,0;0,0,w,w,d,w,w;w,w,w,d,w,w,w;w,w,w,d,w,w,w"
+        window_width: 6
+        door_width: 6
+        window_style: industrial
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 8
+
+      # 4 upper office storeys with wide gridded glazing (z: 24, 48, 72, 96 -> top at z: 120)
+      - type: storey
+        x: 0
+        y: 0
+        z: 24
+        w: 56
+        d: 56
+        h: 24
+        z_repeat_count: 4
+        z_repeat_distance: 24
+        material: wall_1
+        windows: "w,w,w,w,w,0,0;0,0,w,w,w,w,w;w,w,w,w,w,w,w;w,w,w,w,w,w,w"
+        window_width: 7
+        window_style: industrial
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+
+      # Contrasting full-height corner stairwell / service shaft (SE-SW corner x: 42..56, y: 42..56)
+      - type: block
+        x: 43
+        y: 43
+        z: 0
+        w: 14
+        d: 14
+        h: 123
+        material: wall_2
+
+      # Roof assembly (z: 120)
+      - type: group
+        name: "Roof"
+        x: 0
+        y: 0
+        z: 120
+        objects:
+          # Flat parapet roof + perimeter safety railings
+          - type: flat_parapet_roof
+            x: 0
+            y: 0
+            z: 0
+            w: 56
+            d: 56
+            parapet_height: 3
+            parapet_thickness: 2
+            roof_material: roof_1
+            wall_material: wall_1
+          - type: fence
+            x: 1,55,55,1,1
+            y: 1,1,55,55,1
+            z: 3
+            h: 4
+            post_spacing: 8
+            post_width: 1
+            panel: false
+            rails: 2
+            rail_height: 2
+            closed: true
+            material: metalwork
+
+          # Roof-access penthouse atop the corner stairwell shaft (door opening onto roof)
+          - type: storey
+            x: 43
+            y: 43
+            z: 1
+            w: 13
+            d: 13
+            h: 12
+            material: wall_2
+            windows: "0;0;w;d"
+            door_width: 4
+            window_width: 4
+            window_style: industrial
+            frame_material: metalwork
+            glass_material: glass
+            feature_spacing: 6
+          - type: flat_parapet_roof
+            x: 43
+            y: 43
+            z: 13
+            w: 13
+            d: 13
+            parapet_height: 2
+            parapet_thickness: 1
+            roof_material: roof_1
+            wall_material: wall_2
+
+          # Primary mechanical plant room (storey with door, industrial windows & flat roof + 3 vents)
+          - type: storey
+            x: 8
+            y: 8
+            z: 1
+            w: 24
+            d: 12
+            h: 11
+            material: wall_2
+            windows: "w,d,w;0;w,w,w;0"
+            door_width: 4
+            window_width: 4
+            window_style: industrial
+            frame_material: metalwork
+            glass_material: glass
+            feature_spacing: 7
+          - type: flat_parapet_roof
+            x: 8
+            y: 8
+            z: 12
+            w: 24
+            d: 12
+            parapet_height: 2
+            parapet_thickness: 1
+            roof_material: roof_1
+            wall_material: wall_2
+          - type: block
+            x: 11
+            y: 12
+            z: 13
+            w: 4
+            d: 4
+            h: 3
+            x_repeat_count: 3
+            x_repeat_distance: 7
+            material: roof_1
+
+          # Secondary chiller housing + HVAC duct piping routed to 3 roof extraction points
+          - type: block
+            x: 10
+            y: 30
+            z: 1
+            w: 20
+            d: 10
+            h: 7
+            material: wall_2
+          - type: block
+            x: 13
+            y: 33
+            z: 8
+            w: 4
+            d: 4
+            h: 3
+            x_repeat_count: 3
+            x_repeat_distance: 6
+            material: roof_1
+          - type: line
+            x: 32,46,46
+            y: 14,14,14
+            z: 5,5,1
+            width: 2
+            material: metalwork
+          - type: line
+            x: 20,20
+            y: 20,30
+            z: 5,5
+            width: 2
+            material: metalwork
+          - type: line
+            x: 16,16,16
+            y: 40,48,48
+            z: 5,5,1
+            width: 2
+            material: metalwork
+          - type: line
+            x: 30,40,40
+            y: 34,34,26
+            z: 5,5,5
+            width: 2
+            material: metalwork
+          - type: line
+            x: 40,40
+            y: 26,26
+            z: 5,1
+            width: 2
+            material: metalwork
+          # Rooftop vent curbs at the 3 duct termination points
+          - type: block
+            x: 44
+            y: 12
+            z: 1
+            w: 4
+            d: 4
+            h: 3
+            material: roof_1
+          - type: block
+            x: 14
+            y: 46
+            z: 1
+            w: 4
+            d: 4
+            h: 3
+            material: roof_1
+          - type: block
+            x: 38
+            y: 24
+            z: 1
+            w: 4
+            d: 4
+            h: 3
+            material: roof_1
+
+      # Exterior drainpipes
+      - type: vertical_cylinder
+        x: 42.5
+        y: 56.5
+        z: 0
+        radius: 0.4
+        h: 121
+        material: metalwork
+      - type: vertical_cylinder
+        x: -0.5
+        y: 3
+        z: 0
+        radius: 0.4
+        h: 121
+        material: metalwork

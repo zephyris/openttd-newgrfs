@@ -1,0 +1,266 @@
+output_prefix: futuristic_skyscraper_1
+canvas_height: 1024
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+objects:
+- type: group
+  name: Futuristic Skyscraper 1
+  x: 8
+  y: 8
+  z: 0
+  objects:
+  - type: open_storey
+    x: 0
+    y: 0
+    z: 0
+    w: 48
+    d: 48
+    h: 32
+    post_spacing: 12
+    post_width: 4
+    beam_height: 4
+    beam_width: 2
+    material: wall_1
+    beam_material: wall_1
+  - type: storey
+    x: 4
+    y: 4
+    z: 0
+    w: 40
+    d: 40
+    h: 32
+    material: wall_2
+    windows: w,w,d,w,w;w,w,d,w,w;w,w,w,w,w;w,w,w,w,w
+    window_width: 7
+    window_height: 24
+    door_width: 6
+    window_style: curtain_wall
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 12
+    y: 48
+    z: 16
+    w: 24
+    d: 6
+    h: 2
+    material: wall_2
+  - type: vertical_cylinder
+    x: 13
+    y: 53
+    z: 0
+    radius: 0.6
+    h: 16
+    material: metalwork
+  - type: vertical_cylinder
+    x: 35
+    y: 53
+    z: 0
+    radius: 0.6
+    h: 16
+    material: metalwork
+  - type: block
+    x: 2
+    y: 50
+    z: 0
+    w: 8
+    d: 4
+    h: 4
+    material: wall_2
+  - type: block
+    x: 38
+    y: 50
+    z: 0
+    w: 8
+    d: 4
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 32
+    w: 48
+    d: 48
+    h: 16
+    z_repeat_count: 28
+    z_repeat_distance: 16
+    material: wall_1
+    windows: w,w,w,0;w,w,w,0;0,w,w,w;0,w,w,w
+    window_width: 10
+    window_height: 11
+    window_style: us_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: storey
+    x: 0
+    y: 0
+    z: 480
+    w: 48
+    d: 48
+    h: 16
+    z_repeat_count: 2
+    z_repeat_distance: 16
+    material: wall_1
+    windows: 0;w,w,w,0;0,w,w,w;0
+    window_width: 10
+    window_height: 11
+    window_style: us_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: storey
+    x: 0
+    y: 0
+    z: 512
+    w: 48
+    d: 48
+    h: 16
+    z_repeat_count: 6
+    z_repeat_distance: 16
+    material: wall_1
+    windows: 0,w,w,w;w,w,w,w;w,w,w,w;w,w,w,0
+    window_width: 10
+    window_height: 11
+    window_style: us_domestic
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: storey
+    x: 0
+    y: 0
+    z: 608
+    w: 48
+    d: 48
+    h: 16
+    z_repeat_count: 1
+    z_repeat_distance: 16
+    material: wall_1
+    windows: '0'
+    window_width: 10
+    window_height: 11
+    window_style: curtain_wall
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_parapet_roof
+    x: 0
+    y: 0
+    z: 624
+    w: 48
+    d: 48
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_height: 16
+    parapet_thickness: 2
+  - type: group
+    name: Roof plant and spire
+    x: 0
+    y: 0
+    z: 624
+    objects:
+    - type: fence
+      x: 2,46,46,2,2
+      y: 2,2,46,46,2
+      z: 15
+      h: 4
+      post_spacing: 8
+      post_width: 1
+      panel: false
+      rails: 2
+      rail_height: 2
+      closed: true
+      material: metalwork
+    - type: storey
+      x: 14
+      y: 14
+      z: 0
+      w: 20
+      d: 20
+      h: 18
+      material: wall_2
+      windows: w,d;w,w;w,w;w,w
+      door_width: 4
+      window_width: 4
+      window_height: 10
+      window_style: industrial
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: flat_parapet_roof
+      x: 14
+      y: 14
+      z: 18
+      w: 20
+      d: 20
+      parapet_height: 3
+      parapet_thickness: 1
+      roof_material: roof_1
+      wall_material: wall_2
+    - type: block
+      x: 21
+      y: 21
+      z: 19
+      w: 6
+      d: 6
+      h: 5
+      material: wall_2
+    - type: vertical_cylinder
+      x: 24
+      y: 24
+      z: 24
+      radius: 1.1
+      h: 36
+      material: metalwork
+    - type: vertical_cylinder
+      x: 24
+      y: 24
+      z: 60
+      radius: 0.5
+      h: 24
+      material: metalwork
+    - type: block
+      x: 5
+      y: 17
+      z: 0
+      w: 6
+      d: 14
+      h: 6
+      x_repeat_count: 2
+      x_repeat_distance: 32
+      material: wall_2
+    - type: block
+      x: 6
+      y: 18
+      z: 6
+      w: 4
+      d: 12
+      h: 2
+      x_repeat_count: 2
+      x_repeat_distance: 32
+      material: roof_1
+    - type: pipe
+      x: 11,14
+      y: 24,24
+      z: 5,5
+      radius: 1.0
+      material: metalwork
+    - type: pipe
+      x: 34,37
+      y: 24,24
+      z: 5,5
+      radius: 1.0
+      material: metalwork
