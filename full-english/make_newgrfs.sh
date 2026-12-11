@@ -3,14 +3,16 @@
 # If given an argument, copies the grfs to that path once complete
 # eg. /my/install/of/openttd/newgrf/
 
-cd newgrf
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-#Download scripts from OpenGFX2 repo
-#Commit 5e079a0 from Jan 2024
-wget -q -O nml_preprocessor.py https://raw.githubusercontent.com/zephyris/opengfx2/e5b86a25c28ac36e6be08dc949b75f8724dbf1eb/templates/nml_preprocessor.py
+# Use local scripts from scripts directory
+SCRIPTS_DIR="$SCRIPT_DIR/scripts"
+
+cd "$SCRIPT_DIR/newgrf"
 
 function buildnewgrf() {
-	python3 nml_preprocessor.py ${1} 32ez
+	python3 $SCRIPTS_DIR/nml_preprocessor.py ${1} 32ez
 	mv ${1}_32ez.nml ${1}.nml
 	nmlc ${1}.nml --quiet -c -l lang/${1}
 	cp ../README.md readme.txt

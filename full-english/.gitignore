@@ -1,6 +1,3 @@
-# python scripts (all fetched from opengfx2)
-*.py
-
 # python optimised files
 __pycache__/
 *.py[cod]
