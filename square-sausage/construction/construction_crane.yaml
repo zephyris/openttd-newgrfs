@@ -1,9 +1,9 @@
 output_prefix: construction_crane
 canvas_height: 384
 colours:
-  wall_1: 0x3F..0x46
+  wall_1: 0x3E..0x45
   wall_2: 0x05..0x0C
-  roof_1: 0x01..0x08
+  roof_1: 0x05..0x0C
   roof_2: 0x08..0x0F
   metalwork: 0x03..0x0A
   woodwork: 0x20..0x27
@@ -18,99 +18,99 @@ textures:
 objects:
 - type: group
   name: Skyscraper concrete core
-  x: 33
-  y: 33
+  x: 21
+  y: 21
   z: 0
   objects:
   - type: block
-    x: -12
-    y: -4
+    x: -9
+    y: -9
     z: 90
     w: 40
     d: 40
     h: 4
     material: wall_2
   - type: block
-    x: -10
-    y: -2
+    x: -7
+    y: -7
     z: 94
     w: 4
     d: 4
     h: 14
     material: wall_2
   - type: block
-    x: 22
-    y: -2
+    x: 25
+    y: -7
     z: 94
     w: 4
     d: 4
     h: 14
     material: wall_2
   - type: block
-    x: 22
-    y: 30
+    x: 25
+    y: 25
     z: 94
     w: 4
     d: 4
     h: 14
     material: wall_2
   - type: line
-    x: -8,-8
-    y: 0,0
+    x: -5,-5
+    y: -5,-5
     z: 108,116
     thickness: 2
     material: metalwork
   - type: line
-    x: 24,24
-    y: 0,0
+    x: 27,27
+    y: -5,-5
     z: 108,116
     thickness: 2
     material: metalwork
   - type: line
-    x: 24,24
-    y: 32,32
+    x: 27,27
+    y: 27,27
     z: 108,116
     thickness: 2
     material: metalwork
   - type: block
     x: 0
     y: 0
-    z: 24
-    w: 3
+    z: 0
+    w: 2
     d: 22
-    h: 94
+    h: 118
     material: wall_2
   - type: block
     x: 0
     y: 0
-    z: 24
+    z: 0
     w: 22
-    d: 3
-    h: 94
+    d: 2
+    h: 118
     material: wall_2
   - type: block
     x: 0
-    y: 19
-    z: 24
+    y: 20
+    z: 0
     w: 22
-    d: 3
-    h: 94
+    d: 2
+    h: 118
     material: wall_2
   - type: block
-    x: 19
+    x: 20
     y: 0
-    z: 24
-    w: 3
+    z: 0
+    w: 2
     d: 22
-    h: 94
+    h: 118
     material: wall_2
   - type: block
     x: 10
-    y: 3
-    z: 24
+    y: 2
+    z: 0
     w: 2
     d: 16
-    h: 92
+    h: 116
     material: wall_2
   - type: block
     x: -1
@@ -162,8 +162,8 @@ objects:
     x_repeat_distance: 10
 - type: group
   name: Tower crane
-  x: 10
-  y: 40
+  x: 4
+  y: 28
   z: 0
   objects:
   - type: gantry
@@ -188,22 +188,24 @@ objects:
     d: 10
     h: 4
     material: roof_1
-  - type: block
+  - type: storey
     x: 8
     y: 0
-    z: 154
-    w: 7
+    z: 152
+    w: 8
     d: 8
-    h: 16
+    h: 20
+    material: wall_1
+    windows: w;w
+    window_style: us_domestic
+    feature_spacing: 8
+  - type: flat_roof
+    x: 8
+    y: 0
+    z: 172
+    w: 8
+    d: 8
     material: roof_1
-  - type: block
-    x: 14
-    y: 1
-    z: 161
-    w: 2
-    d: 6
-    h: 5
-    material: glass
   - type: gantry
     x: 1
     y: 1
@@ -259,21 +261,21 @@ objects:
     thickness: 2
     material: metalwork
   - type: block
-    x: 37
+    x: 28
     y: 2
-    z: 167
-    w: 5
+    z: 165
+    w: 6
     d: 4
-    h: 3
+    h: 5
     material: roof_1
   - type: line
-    x: 39,39
+    x: 30,30
     y: 4,4
     z: 94,167
     thickness: 2
     material: metalwork
   - type: block
-    x: 38
+    x: 29
     y: 3
     z: 90
     w: 3

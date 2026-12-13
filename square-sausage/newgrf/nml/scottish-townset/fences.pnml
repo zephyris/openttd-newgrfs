@@ -295,6 +295,20 @@ alternative_sprites(sprites_wallsgaps_bitmask_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_
 spriteset (sprites_wallsgaps_bitmask_front) { template_pb_fences_bitmask_gaps_front(1, "../fences/walls/walls_gap_single_8bpp.1x.png", "../fences/walls/walls_gap_pair_8bpp.1x.png") }
 alternative_sprites(sprites_wallsgaps_bitmask_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_front(4, "../fences/walls/walls_gap_single_8bpp.4x.png", "../fences/walls/walls_gap_pair_8bpp.4x.png") }
 
+//Old/repaired walls (pixelbuilding)
+spriteset (sprites_oldwalls_4animframe_back) { template_pb_fences_4view_back(1, "../fences/oldwalls/oldwalls_single_8bpp.1x.png", "../fences/oldwalls/oldwalls_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldwalls_4animframe_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_4view_back(4, "../fences/oldwalls/oldwalls_single_8bpp.4x.png", "../fences/oldwalls/oldwalls_pair_8bpp.4x.png") }
+spriteset (sprites_oldwalls_4animframe_front) { template_pb_fences_4view_front(1, "../fences/oldwalls/oldwalls_single_8bpp.1x.png", "../fences/oldwalls/oldwalls_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldwalls_4animframe_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_4view_front(4, "../fences/oldwalls/oldwalls_single_8bpp.4x.png", "../fences/oldwalls/oldwalls_pair_8bpp.4x.png") }
+spriteset (sprites_oldwalls_bitmask_back) { template_pb_fences_bitmask_back(1, "../fences/oldwalls/oldwalls_single_8bpp.1x.png", "../fences/oldwalls/oldwalls_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldwalls_bitmask_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_back(4, "../fences/oldwalls/oldwalls_single_8bpp.4x.png", "../fences/oldwalls/oldwalls_pair_8bpp.4x.png") }
+spriteset (sprites_oldwalls_bitmask_front) { template_pb_fences_bitmask_front(1, "../fences/oldwalls/oldwalls_single_8bpp.1x.png", "../fences/oldwalls/oldwalls_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldwalls_bitmask_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_front(4, "../fences/oldwalls/oldwalls_single_8bpp.4x.png", "../fences/oldwalls/oldwalls_pair_8bpp.4x.png") }
+spriteset (sprites_oldwallsgaps_bitmask_back) { template_pb_fences_bitmask_gaps_back(1, "../fences/oldwalls/oldwalls_gap_single_8bpp.1x.png", "../fences/oldwalls/oldwalls_gap_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldwallsgaps_bitmask_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_back(4, "../fences/oldwalls/oldwalls_gap_single_8bpp.4x.png", "../fences/oldwalls/oldwalls_gap_pair_8bpp.4x.png") }
+spriteset (sprites_oldwallsgaps_bitmask_front) { template_pb_fences_bitmask_gaps_front(1, "../fences/oldwalls/oldwalls_gap_single_8bpp.1x.png", "../fences/oldwalls/oldwalls_gap_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldwallsgaps_bitmask_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_front(4, "../fences/oldwalls/oldwalls_gap_single_8bpp.4x.png", "../fences/oldwalls/oldwalls_gap_pair_8bpp.4x.png") }
+
 //Hedges (pixelbuilding)
 spriteset (sprites_hedges_4animframe_back) { template_pb_fences_4view_back(1, "../fences/hedges/hedges_single_8bpp.1x.png", "../fences/hedges/hedges_pair_8bpp.1x.png") }
 alternative_sprites(sprites_hedges_4animframe_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_4view_back(4, "../fences/hedges/hedges_single_8bpp.4x.png", "../fences/hedges/hedges_pair_8bpp.4x.png") }
@@ -360,6 +374,43 @@ alternative_sprites(sprites_hedgesgaps_bitmask_back_16_snow, ZOOM_LEVEL_IN_4X, B
 spriteset (sprites_hedgesgaps_bitmask_front_16_snow) { template_pb_fences_bitmask_gaps_front(1, "../fences/hedges/hedges_gap_single_snow_8bpp.1x.png", "../fences/hedges/hedges_gap_pair_snow_8bpp.1x.png") template_empty_12view() }
 alternative_sprites(sprites_hedgesgaps_bitmask_front_16_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_front(4, "../fences/hedges/hedges_gap_single_snow_8bpp.4x.png", "../fences/hedges/hedges_gap_pair_snow_8bpp.4x.png") template_empty_12view() }
 
+//Old/overgrown hedges (pixelbuilding)
+spriteset (sprites_oldhedges_bitmask_back) { template_pb_fences_bitmask_back(1, "../fences/oldhedges/oldhedges_single_8bpp.1x.png", "../fences/oldhedges/oldhedges_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldhedges_bitmask_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_back(4, "../fences/oldhedges/oldhedges_single_8bpp.4x.png", "../fences/oldhedges/oldhedges_pair_8bpp.4x.png") }
+spriteset (sprites_oldhedges_bitmask_backover) { template_pb_fences_bitmask_backover(1, "../fences/oldhedges/oldhedges_single_8bpp.1x.png", "../fences/oldhedges/oldhedges_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldhedges_bitmask_backover, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_backover(4, "../fences/oldhedges/oldhedges_single_8bpp.4x.png", "../fences/oldhedges/oldhedges_pair_8bpp.4x.png") }
+spriteset (sprites_oldhedges_bitmask_front) { template_pb_fences_bitmask_front(1, "../fences/oldhedges/oldhedges_single_8bpp.1x.png", "../fences/oldhedges/oldhedges_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldhedges_bitmask_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_front(4, "../fences/oldhedges/oldhedges_single_8bpp.4x.png", "../fences/oldhedges/oldhedges_pair_8bpp.4x.png") }
+spriteset (sprites_oldhedgesgaps_bitmask_back) { template_pb_fences_bitmask_gaps_back(1, "../fences/oldhedges/oldhedges_gap_single_8bpp.1x.png", "../fences/oldhedges/oldhedges_gap_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldhedgesgaps_bitmask_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_back(4, "../fences/oldhedges/oldhedges_gap_single_8bpp.4x.png", "../fences/oldhedges/oldhedges_gap_pair_8bpp.4x.png") }
+spriteset (sprites_oldhedgesgaps_bitmask_front) { template_pb_fences_bitmask_gaps_front(1, "../fences/oldhedges/oldhedges_gap_single_8bpp.1x.png", "../fences/oldhedges/oldhedges_gap_pair_8bpp.1x.png") }
+alternative_sprites(sprites_oldhedgesgaps_bitmask_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_front(4, "../fences/oldhedges/oldhedges_gap_single_8bpp.4x.png", "../fences/oldhedges/oldhedges_gap_pair_8bpp.4x.png") }
+spriteset (sprites_oldhedges_bitmask_back_16) { template_pb_fences_bitmask_back(1, "../fences/oldhedges/oldhedges_single_8bpp.1x.png", "../fences/oldhedges/oldhedges_pair_8bpp.1x.png") template_empty_12view() }
+alternative_sprites(sprites_oldhedges_bitmask_back_16, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_back(4, "../fences/oldhedges/oldhedges_single_8bpp.4x.png", "../fences/oldhedges/oldhedges_pair_8bpp.4x.png") template_empty_12view() }
+spriteset (sprites_oldhedges_bitmask_front_16) { template_pb_fences_bitmask_front(1, "../fences/oldhedges/oldhedges_single_8bpp.1x.png", "../fences/oldhedges/oldhedges_pair_8bpp.1x.png") template_empty_12view() }
+alternative_sprites(sprites_oldhedges_bitmask_front_16, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_front(4, "../fences/oldhedges/oldhedges_single_8bpp.4x.png", "../fences/oldhedges/oldhedges_pair_8bpp.4x.png") template_empty_12view() }
+spriteset (sprites_oldhedgesgaps_bitmask_back_16) { template_pb_fences_bitmask_gaps_back(1, "../fences/oldhedges/oldhedges_gap_single_8bpp.1x.png", "../fences/oldhedges/oldhedges_gap_pair_8bpp.1x.png") template_empty_12view() }
+alternative_sprites(sprites_oldhedgesgaps_bitmask_back_16, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_back(4, "../fences/oldhedges/oldhedges_gap_single_8bpp.4x.png", "../fences/oldhedges/oldhedges_gap_pair_8bpp.4x.png") template_empty_12view() }
+spriteset (sprites_oldhedgesgaps_bitmask_front_16) { template_pb_fences_bitmask_gaps_front(1, "../fences/oldhedges/oldhedges_gap_single_8bpp.1x.png", "../fences/oldhedges/oldhedges_gap_pair_8bpp.1x.png") template_empty_12view() }
+alternative_sprites(sprites_oldhedgesgaps_bitmask_front_16, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_front(4, "../fences/oldhedges/oldhedges_gap_single_8bpp.4x.png", "../fences/oldhedges/oldhedges_gap_pair_8bpp.4x.png") template_empty_12view() }
+
+spriteset (sprites_oldhedges_bitmask_back_snow) { template_pb_fences_bitmask_backover(1, "../fences/oldhedges/oldhedges_single_snow_8bpp.1x.png", "../fences/oldhedges/oldhedges_pair_snow_8bpp.1x.png") }
+alternative_sprites(sprites_oldhedges_bitmask_back_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_backover(4, "../fences/oldhedges/oldhedges_single_snow_8bpp.4x.png", "../fences/oldhedges/oldhedges_pair_snow_8bpp.4x.png") }
+spriteset (sprites_oldhedges_bitmask_front_snow) { template_pb_fences_bitmask_front(1, "../fences/oldhedges/oldhedges_single_snow_8bpp.1x.png", "../fences/oldhedges/oldhedges_pair_snow_8bpp.1x.png") }
+alternative_sprites(sprites_oldhedges_bitmask_front_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_front(4, "../fences/oldhedges/oldhedges_single_snow_8bpp.4x.png", "../fences/oldhedges/oldhedges_pair_snow_8bpp.4x.png") }
+spriteset (sprites_oldhedgesgaps_bitmask_back_snow) { template_pb_fences_bitmask_gaps_back(1, "../fences/oldhedges/oldhedges_gap_single_snow_8bpp.1x.png", "../fences/oldhedges/oldhedges_gap_pair_snow_8bpp.1x.png") }
+alternative_sprites(sprites_oldhedgesgaps_bitmask_back_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_back(4, "../fences/oldhedges/oldhedges_gap_single_snow_8bpp.4x.png", "../fences/oldhedges/oldhedges_gap_pair_snow_8bpp.4x.png") }
+spriteset (sprites_oldhedgesgaps_bitmask_front_snow) { template_pb_fences_bitmask_gaps_front(1, "../fences/oldhedges/oldhedges_gap_single_snow_8bpp.1x.png", "../fences/oldhedges/oldhedges_gap_pair_snow_8bpp.1x.png") }
+alternative_sprites(sprites_oldhedgesgaps_bitmask_front_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_front(4, "../fences/oldhedges/oldhedges_gap_single_snow_8bpp.4x.png", "../fences/oldhedges/oldhedges_gap_pair_snow_8bpp.4x.png") }
+spriteset (sprites_oldhedges_bitmask_back_16_snow) { template_pb_fences_bitmask_backover(1, "../fences/oldhedges/oldhedges_single_snow_8bpp.1x.png", "../fences/oldhedges/oldhedges_pair_snow_8bpp.1x.png") template_empty_12view() }
+alternative_sprites(sprites_oldhedges_bitmask_back_16_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_backover(4, "../fences/oldhedges/oldhedges_single_snow_8bpp.4x.png", "../fences/oldhedges/oldhedges_pair_snow_8bpp.4x.png") template_empty_12view() }
+spriteset (sprites_oldhedges_bitmask_front_16_snow) { template_pb_fences_bitmask_front(1, "../fences/oldhedges/oldhedges_single_snow_8bpp.1x.png", "../fences/oldhedges/oldhedges_pair_snow_8bpp.1x.png") template_empty_12view() }
+alternative_sprites(sprites_oldhedges_bitmask_front_16_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_front(4, "../fences/oldhedges/oldhedges_single_snow_8bpp.4x.png", "../fences/oldhedges/oldhedges_pair_snow_8bpp.4x.png") template_empty_12view() }
+spriteset (sprites_oldhedgesgaps_bitmask_back_16_snow) { template_pb_fences_bitmask_gaps_back(1, "../fences/oldhedges/oldhedges_gap_single_snow_8bpp.1x.png", "../fences/oldhedges/oldhedges_gap_pair_snow_8bpp.1x.png") template_empty_12view() }
+alternative_sprites(sprites_oldhedgesgaps_bitmask_back_16_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_back(4, "../fences/oldhedges/oldhedges_gap_single_snow_8bpp.4x.png", "../fences/oldhedges/oldhedges_gap_pair_snow_8bpp.4x.png") template_empty_12view() }
+spriteset (sprites_oldhedgesgaps_bitmask_front_16_snow) { template_pb_fences_bitmask_gaps_front(1, "../fences/oldhedges/oldhedges_gap_single_snow_8bpp.1x.png", "../fences/oldhedges/oldhedges_gap_pair_snow_8bpp.1x.png") template_empty_12view() }
+alternative_sprites(sprites_oldhedgesgaps_bitmask_front_16_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_gaps_front(4, "../fences/oldhedges/oldhedges_gap_single_snow_8bpp.4x.png", "../fences/oldhedges/oldhedges_gap_pair_snow_8bpp.4x.png") template_empty_12view() }
+
 //Wooden fence (solid, pixelbuilding)
 spriteset (sprites_woodfences_4animframe_back) { template_pb_fences_4view_back(1, "../fences/woodfences/woodfences_single_8bpp.1x.png", "../fences/woodfences/woodfences_pair_8bpp.1x.png") }
 alternative_sprites(sprites_woodfences_4animframe_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_4view_back(4, "../fences/woodfences/woodfences_single_8bpp.4x.png", "../fences/woodfences/woodfences_pair_8bpp.4x.png") }
@@ -374,6 +425,11 @@ spriteset (sprites_woodfences_8animframe_back) { template_pb_fences_8view_back(1
 alternative_sprites(sprites_woodfences_8animframe_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_8view_back(4, "../fences/woodfences/woodfences_single_8bpp.4x.png", "../fences/woodfences/woodfences_pair_8bpp.4x.png") }
 spriteset (sprites_woodfences_8animframe_front) { template_pb_fences_8view_front(1, "../fences/woodfences/woodfences_single_8bpp.1x.png", "../fences/woodfences/woodfences_pair_8bpp.1x.png") }
 alternative_sprites(sprites_woodfences_8animframe_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_8view_front(4, "../fences/woodfences/woodfences_single_8bpp.4x.png", "../fences/woodfences/woodfences_pair_8bpp.4x.png") }
+
+spriteset (sprites_woodfences_12animframe_back) { template_pb_fences_12view_back(1, "../fences/woodfences/woodfences_single_8bpp.1x.png", "../fences/woodfences/woodfences_pair_8bpp.1x.png") }
+alternative_sprites(sprites_woodfences_12animframe_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_12view_back(4, "../fences/woodfences/woodfences_single_8bpp.4x.png", "../fences/woodfences/woodfences_pair_8bpp.4x.png") }
+spriteset (sprites_woodfences_12animframe_front) { template_pb_fences_12view_front(1, "../fences/woodfences/woodfences_single_8bpp.1x.png", "../fences/woodfences/woodfences_pair_8bpp.1x.png") }
+alternative_sprites(sprites_woodfences_12animframe_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_12view_front(4, "../fences/woodfences/woodfences_single_8bpp.4x.png", "../fences/woodfences/woodfences_pair_8bpp.4x.png") }
 
 spriteset (sprites_woodfences_bitmask_back) { template_pb_fences_bitmask_back(1, "../fences/woodfences/woodfences_single_8bpp.1x.png", "../fences/woodfences/woodfences_pair_8bpp.1x.png") }
 alternative_sprites(sprites_woodfences_bitmask_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_back(4, "../fences/woodfences/woodfences_single_8bpp.4x.png", "../fences/woodfences/woodfences_pair_8bpp.4x.png") }
@@ -423,6 +479,8 @@ alternative_sprites(sprites_chainfencesgaps_bitmask_front_16, ZOOM_LEVEL_IN_4X, 
 //Railings (pixelbuilding)
 spriteset (sprites_railings_bitmask_back) { template_pb_fences_bitmask_back(1, "../fences/railings/railings_single_8bpp.1x.png", "../fences/railings/railings_pair_8bpp.1x.png") }
 alternative_sprites(sprites_railings_bitmask_back, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_back(4, "../fences/railings/railings_single_8bpp.4x.png", "../fences/railings/railings_pair_8bpp.4x.png") }
+spriteset (sprites_railings_bitmask_backover) { template_pb_fences_bitmask_backover(1, "../fences/railings/railings_single_8bpp.1x.png", "../fences/railings/railings_pair_8bpp.1x.png") }
+alternative_sprites(sprites_railings_bitmask_backover, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_backover(4, "../fences/railings/railings_single_8bpp.4x.png", "../fences/railings/railings_pair_8bpp.4x.png") }
 spriteset (sprites_railings_bitmask_front) { template_pb_fences_bitmask_front(1, "../fences/railings/railings_single_8bpp.1x.png", "../fences/railings/railings_pair_8bpp.1x.png") }
 alternative_sprites(sprites_railings_bitmask_front, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_fences_bitmask_front(4, "../fences/railings/railings_single_8bpp.4x.png", "../fences/railings/railings_pair_8bpp.4x.png") }
 spriteset (sprites_railingsgaps_bitmask_back) { template_pb_fences_bitmask_gaps_back(1, "../fences/railings/railings_gap_single_8bpp.1x.png", "../fences/railings/railings_gap_pair_8bpp.1x.png") }

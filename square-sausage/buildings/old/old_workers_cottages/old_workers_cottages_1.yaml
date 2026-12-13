@@ -1,0 +1,226 @@
+# Old workers' cottages (row of 4 single-storey stone terraced cottages)
+output_prefix: "old_workers_cottages_1"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: stone
+  wall_2: wood
+  roof_1: tiles
+  roof_2: corrugated_iron
+
+ground:
+  # Rear garden lawns
+  - type: rect
+    material: grass
+  # Paved by street
+  - type: rect
+    x: 0
+    y: 60
+    w: 64
+    d: 4
+    material: concrete
+    snow: false
+  - type: rect
+    x: 0
+    y: 31
+    w: 64
+    d: 5
+    material: concrete
+    snow: false
+
+objects:
+  # terrace
+  - type: group
+    name: "terrace"
+    x: 0
+    y: 36
+    z: 0
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 64
+        d: 24
+        h: 20
+        material: wall_1
+        windows: w,d;w,0,0
+        window_width: 5,6;4
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # Main pitched roof
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 20
+        w: 64
+        d: 24
+        pitch: "1:1"
+        orientation: "x"
+        end1: "parapet"
+        end2: "parapet"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 1
+
+      # Chimneys
+      - type: chimney
+        x: 0
+        y: 11
+        z: 0
+        w: 2
+        d: 2
+        h: 40
+        material: wall_1
+        pot_material: wall_2
+      - type: chimney
+        x: 32
+        y: 10
+        z: 0
+        w: 2
+        d: 4
+        h: 40
+        material: wall_1
+        pot_material: wall_2
+      - type: chimney
+        x: 62
+        y: 11
+        z: 0
+        w: 2
+        d: 2
+        h: 40
+        material: wall_1
+        pot_material: wall_2
+
+      # Drainpipes
+      - type: vertical_cylinder
+        x: 16
+        y: -1
+        z: 0
+        radius: 0.3
+        h: 19
+        material: metalwork
+        x_repeat_count: 3
+        x_repeat_distance: 16
+      - type: vertical_cylinder
+        x: 16
+        y: 24
+        z: 0
+        radius: 0.3
+        h: 19
+        material: metalwork
+        x_repeat_count: 3
+        x_repeat_distance: 16
+
+  # shed
+  - type: group
+    name: "shed"
+    x: 18
+    y: 2
+    z: 0
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 12
+        d: 8
+        h: 16
+        material: wall_2
+        windows: w,d;0;0;0
+        window_width: 4,5;5
+        window_style: uk_georgian_sash
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 6
+      # Main pitched roof
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 16
+        w: 12
+        d: 8
+        pitch: "1:1"
+        orientation: "x"
+        end1: "gable"
+        end2: "gable"
+        roof_material: roof_2
+        wall_material: wall_2
+        overhang: 0
+        fascia: false
+
+  # Internal garden-garden party walls (outer perimeter walls provided by standard fences)
+  - type: wall
+    x: 16,16
+    y: 0,30
+    z: 0
+    h: 12
+    material: wall_1
+    x_repeat_count: 3
+    x_repeat_distance: 16
+
+  # Hedges and bushes
+  - type: block
+    x: 1
+    y: 1
+    z: 0
+    w: 14
+    d: 2
+    h: 16
+    material: foliage_2
+  - type: sphere
+    x: 3
+    y: 12
+    z: 2
+    radius: 2
+    material: foliage_1
+    y_repeat_count: 3
+    y_repeat_distance: 6
+  - type: block
+    x: 17
+    y: 1
+    z: 0
+    w: 2
+    d: 18
+    h: 12
+    material: foliage_1
+  - type: block
+    x: 33
+    y: 1
+    z: 0
+    w: 14
+    d: 2
+    h: 14
+    material: foliage_2
+  - type: block
+    x: 60
+    y: 1
+    z: 0
+    w: 3
+    d: 14
+    h: 16
+    material: foliage_4
+  - type: block
+    x: 49
+    y: 8
+    z: 0
+    w: 3
+    d: 3
+    h: 3
+    material: foliage_2
+    y_repeat_count: 4
+    y_repeat_distance: 6

@@ -34,7 +34,7 @@ objects:
     texture: none
   windows: w;0;0;w
   window_width: 5
-  window_style: us_domestic
+  window_style: uk_aluminium
   frame_material:
     colour: 0x07..0x0E
     texture: none

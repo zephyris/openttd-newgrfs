@@ -1,0 +1,1322 @@
+output_prefix: cathedral_1
+tiles:
+- 2
+- 2
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: stone
+  wall_2: stone
+  roof_1: tiles
+  roof_2: tiles
+  woodwork: wood
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 0
+  y: 54
+  w: 20
+  d: 20
+  material: paving
+  snow: false
+- type: rect
+  x: 64
+  y: 0
+  w: 16
+  d: 16
+  y_repeat_count: 2
+  y_repeat_distance: 112
+  material: paving
+  snow: false
+definitions:
+  yew_tree:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 0.9
+    h: 7
+    material:
+      colour: 0x68..0x6F
+      texture: wood
+  - type: cone
+    x: 0
+    y: 0
+    z: 5
+    radius: 3.6
+    pitch: '2:1'
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_4
+  - type: cone
+    x: 0
+    y: 0
+    z: 11
+    radius: 2.9
+    pitch: '2:1'
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_4
+  - type: cone
+    x: 0
+    y: 0
+    z: 16
+    radius: 2.0
+    pitch: '2:1'
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_4
+  pinnacle_cap:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 4
+    d: 4
+    h: 8
+    chamfer: all
+    chamfer_size: 1
+    material: wall_1
+  - type: chamfered_roof
+    x: 0
+    y: 0
+    z: 8
+    w: 4
+    d: 4
+    chamfer: all
+    chamfer_size: 1
+    pitch: 3.5
+    overhang: 0
+    roof_material: wall_2
+    wall_material: wall_1
+  flying_buttress_north:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 2
+    d: 4
+    h: 36
+    material: wall_1
+  - type: single_slope_roof
+    x: 0
+    y: 0
+    z: 36
+    w: 2
+    d: 4
+    pitch: '1:1'
+    raised_edge: SW
+    overhang: 0.5
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: block
+    x: 0
+    y: 2
+    z: 38
+    w: 2
+    d: 2
+    h: 12
+    material: wall_1
+  - type: line
+    x: 1,1
+    y: 3,16
+    z: 48,64
+    thickness: 3
+    material: wall_1
+  flying_buttress_south:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 2
+    d: 4
+    h: 36
+    material: wall_1
+  - type: single_slope_roof
+    x: 0
+    y: 0
+    z: 36
+    w: 2
+    d: 4
+    pitch: '1:1'
+    raised_edge: NE
+    overhang: 0.5
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: block
+    x: 0
+    y: 0
+    z: 38
+    w: 2
+    d: 2
+    h: 12
+    material: wall_1
+  - type: line
+    x: 1,1
+    y: 1,-12
+    z: 48,64
+    thickness: 3
+    material: wall_1
+objects:
+- type: group
+  name: Nave and choir aisles
+  x: 16
+  y: 40
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 96
+    d: 48
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 96
+    d: 48
+    h: 34
+    material: wall_1
+    windows:
+      sw: w
+      ne: w
+      se: 0
+      nw: 0
+    window_width: 5
+    window_style: uk_church
+    window_height: 0.72
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: single_slope_roof
+    x: 0
+    y: 0
+    z: 38
+    w: 96
+    d: 13
+    pitch: '1:1'
+    raised_edge: SW
+    overhang: 0.5
+    thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: single_slope_roof
+    x: 0
+    y: 35
+    z: 38
+    w: 96
+    d: 13
+    pitch: '1:1'
+    raised_edge: NE
+    overhang: 0.5
+    thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: fence
+    x: 0,44
+    y: 0,0
+    z: 38
+    h: 4
+    y_repeat_count: 2
+    y_repeat_distance: 47
+    post_spacing: 3
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: wall_2
+  - type: fence
+    x: 68,96
+    y: 0,0
+    z: 38
+    h: 4
+    y_repeat_count: 2
+    y_repeat_distance: 47
+    post_spacing: 3
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: wall_2
+- type: group
+  name: Central nave and choir
+  x: 14
+  y: 52
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 100
+    d: 24
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 100
+    d: 24
+    h: 42
+    material: wall_1
+    windows:
+      sw: 0
+      ne: 0
+      se: w
+      nw: w
+    window_width: 14
+    window_style: uk_church
+    window_height: 0.78
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 24
+  - type: block
+    x: 0
+    y: 0
+    z: 46
+    w: 100
+    d: 24
+    h: 3
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 49
+    w: 100
+    d: 24
+    h: 27
+    material: wall_1
+    windows:
+      sw: w
+      ne: w
+      se: w
+      nw: w
+    window_width: 5;12;5;12
+    window_style: uk_church
+    window_height: 0.78
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8;24;8;24
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 76
+    w: 100
+    d: 24
+    pitch: '2:1'
+    orientation: x
+    parapet_height: 4
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: fence
+    x: 14,44
+    y: 0,0
+    z: 79
+    h: 4
+    y_repeat_count: 2
+    y_repeat_distance: 23
+    post_spacing: 3
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: wall_2
+  - type: fence
+    x: 72,99
+    y: 0,0
+    z: 79
+    h: 4
+    y_repeat_count: 2
+    y_repeat_distance: 23
+    post_spacing: 3
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: wall_2
+- type: group
+  name: East apse
+  x: 114
+  y: 52
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 12
+    d: 24
+    h: 4
+    chamfer: S,E
+    chamfer_size: 6
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 12
+    d: 24
+    h: 34
+    chamfer: S,E
+    chamfer_size: 6
+    material: wall_1
+    windows:
+      se: w
+      s: w
+      e: w
+    window_width: 5
+    window_style: uk_church
+    window_height: 0.75
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 0
+    y: 0
+    z: 38
+    w: 12
+    d: 24
+    h: 3
+    chamfer: S,E
+    chamfer_size: 6
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 41
+    w: 12
+    d: 24
+    h: 21
+    chamfer: S,E
+    chamfer_size: 6
+    material: wall_1
+    windows:
+      se: w
+      s: w
+      e: w
+    window_width: 5
+    window_style: uk_church
+    window_height: 0.75
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: chamfered_roof
+    x: 0
+    y: 0
+    z: 62
+    w: 12
+    d: 24
+    chamfer: S,E
+    chamfer_size: 6
+    gables: NW
+    pitch: '2:1'
+    overhang: 0.5
+    thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+- type: group
+  name: Octagonal chapter house
+  x: 92
+  y: 12
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 24
+    d: 24
+    h: 4
+    chamfer: all
+    chamfer_size: 6
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 24
+    d: 24
+    h: 34
+    chamfer: all
+    chamfer_size: 6
+    material: wall_1
+    windows:
+      n: w
+      ne: w
+      e: w
+      se: w
+      s: w
+      nw: w
+      w: w
+    window_width: 5
+    window_style: uk_church
+    window_height: 0.75
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 0
+    y: 0
+    z: 38
+    w: 24
+    d: 24
+    h: 3
+    chamfer: all
+    chamfer_size: 6
+    material: wall_2
+  - type: chamfered_roof
+    x: 0
+    y: 0
+    z: 41
+    w: 24
+    d: 24
+    chamfer: all
+    chamfer_size: 6
+    pitch: '2:1'
+    overhang: 0.5
+    thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: line
+    x: 12,12
+    y: 12,12
+    z: 63,74
+    thickness: 2
+    material: roof_2
+  - type: group
+    name: Cloister passage
+    x: 8
+    y: 22
+    z: 0
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 8
+      d: 8
+      h: 20
+      material: wall_1
+    - type: pitched_roof
+      x: 0
+      y: 0
+      z: 20
+      w: 8
+      d: 8
+      pitch: '1:1'
+      orientation: y
+      end1: gable
+      end2: gable
+      overhang: 0
+      roof_material: roof_1
+      wall_material: wall_1
+- type: group
+  name: Transepts
+  x: 60
+  y: 16
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 24
+    d: 96
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 24
+    d: 96
+    h: 42
+    material: wall_1
+    windows:
+      sw: 0,d,0
+      se: w
+      ne: 0,d,0
+      nw: w
+    window_width: 5,6,5;5
+    door_width: 6
+    window_style: uk_church
+    window_height: 0.72
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 0
+    y: 0
+    z: 46
+    w: 24
+    d: 96
+    h: 3
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 49
+    w: 24
+    d: 96
+    h: 27
+    material: wall_1
+    windows:
+      sw: w
+      ne: w
+      se: w
+      nw: w
+    window_width: 14;5;14;5
+    window_style: uk_church
+    window_height: 0.8
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 24;8;24;8
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 76
+    w: 24
+    d: 96
+    pitch: '2:1'
+    orientation: y
+    parapet_height: 4
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: fence
+    x: 0,0
+    y: 0,34
+    z: 79
+    h: 4
+    x_repeat_count: 2
+    x_repeat_distance: 23
+    post_spacing: 3
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: wall_2
+  - type: fence
+    x: 0,0
+    y: 62,95
+    z: 79
+    h: 4
+    x_repeat_count: 2
+    x_repeat_distance: 23
+    post_spacing: 3
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: wall_2
+  - type: group
+    name: Transept corner buttresses
+    x: -2
+    y: -2
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 24
+    y_repeat_count: 2
+    y_repeat_distance: 96
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 4
+      d: 4
+      h: 4
+      chamfer: all
+      chamfer_size: 1
+      material: wall_2
+    - type: block
+      x: 0
+      y: 0
+      z: 4
+      w: 4
+      d: 4
+      h: 42
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: block
+      x: 0
+      y: 0
+      z: 46
+      w: 4
+      d: 4
+      h: 3
+      chamfer: all
+      chamfer_size: 1
+      material: wall_2
+    - type: block
+      x: 0
+      y: 0
+      z: 49
+      w: 4
+      d: 4
+      h: 27
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: group
+      use: pinnacle_cap
+      x: 0
+      y: 0
+      z: 76
+- type: group
+  name: South transept porch
+  x: 66
+  y: 112
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 12
+    d: 8
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 12
+    d: 8
+    h: 32
+    material: wall_1
+    windows:
+      sw: d
+      se: 0
+      ne: 0
+      nw: 0
+    door_width: 6
+    window_style: uk_church
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: parapet_pitched_roof
+    x: 0
+    y: -2
+    z: 36
+    w: 12
+    d: 10
+    pitch: '2:1'
+    orientation: y
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+- type: group
+  name: West entrance porch
+  x: 6
+  y: 56
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 10
+    d: 16
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 10
+    d: 16
+    h: 32
+    material: wall_1
+    windows:
+      nw: d
+      sw: 0
+      se: 0
+      ne: 0
+    door_width: 7
+    window_style: uk_church
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 16
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 32
+    w: 12
+    d: 16
+    pitch: '2:1'
+    orientation: x
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+    h: 4
+- type: group
+  name: West twin towers
+  x: 12
+  y: 36
+  z: 0
+  y_repeat_count: 2
+  y_repeat_distance: 40
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 16
+    d: 16
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 16
+    d: 16
+    h: 42
+    material: wall_1
+    windows: w
+    window_width: 5
+    window_style: uk_church
+    window_height: 0.65
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 16
+  - type: block
+    x: 0
+    y: 0
+    z: 46
+    w: 16
+    d: 16
+    h: 3
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 49
+    w: 16
+    d: 16
+    h: 35
+    material: wall_1
+    windows: w,w
+    window_width: 4
+    window_style: uk_church
+    window_height: 0.72
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 6
+  - type: block
+    x: 0
+    y: 0
+    z: 84
+    w: 16
+    d: 16
+    h: 3
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 87
+    w: 16
+    d: 16
+    h: 25
+    material: wall_1
+    windows: w,w
+    window_width: 4
+    window_style: uk_church
+    window_height: 0.82
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: woodwork
+    feature_spacing: 6
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 112
+    w: 16
+    d: 16
+    pitch: '2:1'
+    orientation: x
+    parapet_height: 4
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 112
+    w: 16
+    d: 16
+    pitch: '2:1'
+    orientation: y
+    parapet_height: 4
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+  - type: chamfered_roof
+    x: 2
+    y: 2
+    z: 114
+    w: 12
+    d: 12
+    chamfer: all
+    chamfer_size: 3
+    pitch: 12
+    overhang: 0
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: group
+    name: West tower corner buttresses
+    x: -2
+    y: -2
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 16
+    y_repeat_count: 2
+    y_repeat_distance: 16
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 4
+      d: 4
+      h: 4
+      chamfer: all
+      chamfer_size: 1
+      material: wall_2
+    - type: block
+      x: 0
+      y: 0
+      z: 4
+      w: 4
+      d: 4
+      h: 42
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: block
+      x: 0
+      y: 0
+      z: 46
+      w: 4
+      d: 4
+      h: 3
+      chamfer: all
+      chamfer_size: 1
+      material: wall_2
+    - type: block
+      x: 0
+      y: 0
+      z: 49
+      w: 4
+      d: 4
+      h: 35
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: block
+      x: 0
+      y: 0
+      z: 84
+      w: 4
+      d: 4
+      h: 3
+      chamfer: all
+      chamfer_size: 1
+      material: wall_2
+    - type: block
+      x: 0
+      y: 0
+      z: 87
+      w: 4
+      d: 4
+      h: 25
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: group
+      use: pinnacle_cap
+      x: 0
+      y: 0
+      z: 112
+- type: group
+  name: Central crossing tower
+  x: 58
+  y: 50
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 28
+    d: 28
+    h: 104
+    material: wall_1
+  - type: block
+    x: 0
+    y: 0
+    z: 104
+    w: 28
+    d: 28
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 108
+    w: 28
+    d: 28
+    h: 36
+    material: wall_1
+    windows: 0,w,w,0
+    window_width: 5
+    window_style: uk_church
+    window_height: 0.82
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 7
+  - type: block
+    x: 0
+    y: 0
+    z: 144
+    w: 28
+    d: 28
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 148
+    w: 28
+    d: 28
+    h: 40
+    material: wall_1
+    windows: 0,w,w,0
+    window_width: 5
+    window_style: uk_church
+    window_height: 0.85
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: woodwork
+    feature_spacing: 7
+  - type: block
+    x: 0
+    y: 0
+    z: 188
+    w: 28
+    d: 28
+    h: 4
+    material: wall_2
+  - type: flat_parapet_roof
+    x: 0
+    y: 0
+    z: 192
+    w: 28
+    d: 28
+    parapet_height: 8
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: pitched_roof
+    x: 2
+    y: 2
+    z: 192
+    w: 24
+    d: 24
+    pitch: 0.65
+    orientation: x
+    end1: full_hip
+    end2: full_hip
+    overhang: 0
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: fence
+    x: 0,27,27,0,0
+    y: 0,0,27,27,0
+    z: 200
+    h: 6
+    post_spacing: 3
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: wall_2
+  - type: group
+    name: Crossing corner turrets
+    x: -2
+    y: -2
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 28
+    y_repeat_count: 2
+    y_repeat_distance: 28
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 4
+      d: 4
+      h: 104
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: block
+      x: 0
+      y: 0
+      z: 104
+      w: 4
+      d: 4
+      h: 4
+      chamfer: all
+      chamfer_size: 1
+      material: wall_2
+    - type: block
+      x: 0
+      y: 0
+      z: 108
+      w: 4
+      d: 4
+      h: 36
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: block
+      x: 0
+      y: 0
+      z: 144
+      w: 4
+      d: 4
+      h: 4
+      chamfer: all
+      chamfer_size: 1
+      material: wall_2
+    - type: block
+      x: 0
+      y: 0
+      z: 148
+      w: 4
+      d: 4
+      h: 40
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: block
+      x: 0
+      y: 0
+      z: 188
+      w: 4
+      d: 4
+      h: 4
+      chamfer: all
+      chamfer_size: 1
+      material: wall_2
+    - type: block
+      x: 0
+      y: 0
+      z: 192
+      w: 4
+      d: 4
+      h: 24
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: chamfered_roof
+      x: 0
+      y: 0
+      z: 216
+      w: 4
+      d: 4
+      chamfer: all
+      chamfer_size: 1
+      pitch: 6
+      overhang: 0
+      roof_material: wall_2
+      wall_material: wall_1
+  - type: group
+    name: Mid-wall pinnacles NS
+    x: 12.5
+    y: -1.5
+    z: 192
+    y_repeat_count: 2
+    y_repeat_distance: 28
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 3
+      d: 3
+      h: 16
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: chamfered_roof
+      x: 0
+      y: 0
+      z: 16
+      w: 3
+      d: 3
+      chamfer: all
+      chamfer_size: 1
+      pitch: 5
+      overhang: 0
+      roof_material: wall_2
+      wall_material: wall_1
+  - type: group
+    name: Mid-wall pinnacles EW
+    x: -1.5
+    y: 12.5
+    z: 192
+    x_repeat_count: 2
+    x_repeat_distance: 28
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 3
+      d: 3
+      h: 16
+      chamfer: all
+      chamfer_size: 1
+      material: wall_1
+    - type: chamfered_roof
+      x: 0
+      y: 0
+      z: 16
+      w: 3
+      d: 3
+      chamfer: all
+      chamfer_size: 1
+      pitch: 5
+      overhang: 0
+      roof_material: wall_2
+      wall_material: wall_1
+- type: group
+  name: Aisle flying buttresses
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: group
+    name: Nave north buttresses
+    use: flying_buttress_north
+    x: 31
+    y: 36
+    z: 0
+    x_repeat_count: 4
+    x_repeat_distance: 8
+  - type: group
+    name: Nave south buttresses
+    use: flying_buttress_south
+    x: 31
+    y: 88
+    z: 0
+    x_repeat_count: 4
+    x_repeat_distance: 8
+  - type: group
+    name: Choir south buttresses
+    use: flying_buttress_south
+    x: 87
+    y: 88
+    z: 0
+    x_repeat_count: 3
+    x_repeat_distance: 8
+  - type: group
+    name: Choir north buttress
+    use: flying_buttress_north
+    x: 87
+    y: 36
+    z: 0
+    x_repeat_count: 3
+    x_repeat_distance: 8
+- type: group
+  name: Cathedral close trees
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: group
+    use: yew_tree
+    x: 12
+    y: 16
+    z: 0
+    y_repeat_count: 2
+    y_repeat_distance: 96
+  - type: group
+    use: yew_tree
+    x: 24
+    y: 12
+    z: 0
+    y_repeat_count: 2
+    y_repeat_distance: 104
+  - type: group
+    use: yew_tree
+    x: 112
+    y: 108
+    z: 0
+  - type: group
+    use: yew_tree
+    x: 118
+    y: 96
+    z: 0

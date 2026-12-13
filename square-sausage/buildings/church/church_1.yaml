@@ -41,8 +41,8 @@ objects:
     h: 44
     material: wall_1
     windows: w
-    window_width: 3;6
-    window_style: arched_window
+    window_width: 5;6
+    window_style: uk_church
     surround_material: wall_2
     frame_material: woodwork
     glass_material: glass
@@ -67,8 +67,8 @@ objects:
     h: 64
     material: wall_1
     windows: 0;w
-    window_width: 3;12
-    window_style: arched_window
+    window_width: 5;12
+    window_style: uk_church
     window_height: 0.8
     surround_material: wall_2
     frame_material: woodwork
@@ -94,8 +94,8 @@ objects:
     h: 44
     material: wall_1
     windows: w,d,w;w
-    window_width: 3,8,3;8
-    window_style: arched_window
+    window_width: 5,8,5;8
+    window_style: uk_church
     surround_material: wall_2
     frame_material: woodwork
     glass_material: glass
@@ -234,12 +234,12 @@ objects:
     h: 24
     windows: w
     glass_material: woodwork
-    window_style: arched_window
+    window_style: uk_church
     window_height: 0.9
     surround_material: wall_2
     material: wall_1
     feature_spacing: 5
-    window_width: 2
+    window_width: 4
   - type: block
     x: 0
     y: 0

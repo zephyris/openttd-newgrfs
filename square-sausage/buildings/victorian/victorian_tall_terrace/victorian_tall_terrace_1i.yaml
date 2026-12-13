@@ -1,0 +1,399 @@
+output_prefix: victorian_tall_terrace_1i
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: none
+  woodwork: none
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 24
+  y: 10
+  w: 10
+  d: 6
+  material: patio
+  snow: false
+- type: rect
+  x: 48
+  y: 40
+  w: 6
+  d: 10
+  material: patio
+  snow: false
+- type: rect
+  x: 0
+  y: 56
+  w: 8
+  d: 8
+  material: concrete
+  snow: false
+objects:
+- type: group
+  name: Inner corner ground floor
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 16
+    z: 0
+    w: 48
+    d: 40
+    h: 4
+    material: wall_2
+  - type: block
+    x: 8
+    y: 56
+    z: 0
+    w: 40
+    d: 8
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 16
+    z: 4
+    w: 48
+    d: 40
+    h: 24
+    material: wall_1
+    windows:
+      sw: w,0,0,0,0,0
+      se: w,w,w,d,w
+      ne: w,w,w,d,w,w
+      nw: 0,0,0,w,0
+    window_width: 6;5;5;4
+    door_width: 5
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 8
+    y: 56
+    z: 4
+    w: 40
+    d: 8
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,w,0,0,0
+      se: w
+      ne: 0,0,0,0,0
+      nw: d
+    window_width: 4;5;5;6
+    door_width: 5
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+- type: group
+  name: Inner corner upper storeys
+  x: 0
+  y: 0
+  z: 28
+  z_repeat_count: 3
+  z_repeat_distance: 28
+  objects:
+  - type: block
+    x: 0
+    y: 16
+    z: 0
+    w: 48
+    d: 40
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 16
+    z: 4
+    w: 48
+    d: 40
+    h: 24
+    material: wall_1
+    windows:
+      sw: w,0,0,0,0,0
+      se: w,w,0,w,w
+      ne: w,w,0,w,w,0
+      nw: 0,w,0,0,0
+    window_width: 6;5;5;4
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 8
+    y: 56
+    z: 0
+    w: 40
+    d: 8
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 8
+    y: 56
+    z: 4
+    w: 40
+    d: 8
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,0,0,w,0
+      se: w
+      ne: 0,0,0,0,0
+      nw: w
+    window_width: 4;5;5;6
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: line
+    x: 26,20
+    y: 15.5,15.5
+    z: 6,2
+    thickness: 2
+    material: metalwork
+  - type: line
+    x: 48.5,48.5
+    y: 42,36
+    z: 6,2
+    thickness: 2
+    material: metalwork
+- type: group
+  name: Bartizan
+  x: 8
+  y: 56
+  z: 96
+  objects:
+  - type: sphere
+    x: 0
+    y: 0
+    z: 0
+    radius: 4
+    material: wall_1
+  - type: round_storey
+    x: 0
+    y: 0
+    z: 4
+    radius: 4
+    h: 24
+    material: wall_1
+    window_width: 2
+    window_style: uk_victorian_sash
+    rotate_45: true
+  - type: round_storey
+    x: 0
+    y: 0
+    z: 0
+    radius: 4
+    h: 4
+    material: wall_2
+    window_width: 2
+    window_style: uk_victorian_sash
+    windows: false
+  - type: conical_roof
+    x: 0
+    y: 0
+    z: 28
+    radius: 4
+    h: 16
+    material: roof_1
+    pitch: 3
+- type: group
+  name: Inner corner twin M-roof and chimneys
+  x: 0
+  y: 0
+  z: 112
+  objects:
+  - type: pitched_roof
+    x: 0
+    y: 36
+    z: 0
+    w: 18
+    d: 20
+    pitch: '1:1'
+    orientation: x
+    end1: parapet
+    end2: gable
+    overhang: 0
+    thickness: 2
+    fascia: false
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: pitched_roof
+    x: 8
+    y: 36
+    z: 0
+    w: 20
+    d: 28
+    pitch: '1:1'
+    orientation: y
+    end1: full_hip
+    end2: parapet
+    overhang: 0
+    thickness: 2
+    fascia: false
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: pitched_roof
+    x: 0
+    y: 16
+    z: 0
+    w: 38
+    d: 20
+    pitch: '1:1'
+    orientation: x
+    end1: parapet
+    end2: gable
+    overhang: 0
+    thickness: 2
+    fascia: false
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: pitched_roof
+    x: 28
+    y: 16
+    z: 0
+    w: 20
+    d: 48
+    pitch: '1:1'
+    orientation: y
+    end1: full_hip
+    end2: parapet
+    overhang: 0
+    thickness: 2
+    fascia: false
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: chimney
+    x: 0
+    y: 21
+    z: 0
+    w: 2
+    d: 10
+    h: 24
+    y_repeat_count: 2
+    y_repeat_distance: 20
+    material: wall_1
+    pot_material: wall_2
+  - type: chimney
+    x: 13
+    y: 62
+    z: 0
+    w: 10
+    d: 2
+    h: 24
+    x_repeat_count: 2
+    x_repeat_distance: 20
+    material: wall_1
+    pot_material: wall_2
+- type: vertical_cylinder
+  x: 7.5
+  y: 56.5
+  z: 0
+  radius: 0.3
+  h: 107
+  material: metalwork
+- type: line
+  x: 20,20
+  y: 15.5,15.5
+  z: 0,107
+  thickness: 2
+  material: metalwork
+- type: line
+  x: 48.5,48.5
+  y: 36,36
+  z: 0,107
+  thickness: 2
+  material: metalwork
+- type: block
+  x: 4
+  y: 2
+  z: 0
+  w: 16
+  d: 2
+  h: 4
+  material:
+    colour: 0x50..0x57
+    texture: foliage_2
+- type: block
+  x: 59
+  y: 4
+  z: 0
+  w: 2
+  d: 16
+  h: 4
+  material:
+    colour: 0x58..0x5F
+    texture: foliage_2
+- type: block
+  x: 59
+  y: 46
+  z: 0
+  w: 2
+  d: 12
+  h: 4
+  material:
+    colour: 0x50..0x57
+    texture: foliage_2
+- type: sphere
+  x: 12
+  y: 11
+  z: 2.2
+  radius: 2.4
+  material:
+    colour: 0x58..0x5F
+    texture: foliage_1
+- type: sphere
+  x: 44
+  y: 7
+  z: 2.5
+  radius: 2.8
+  material:
+    colour: 0x50..0x57
+    texture: foliage_1
+- type: sphere
+  x: 54
+  y: 26
+  z: 2.2
+  radius: 2.4
+  material:
+    colour: 0x50..0x57
+    texture: foliage_3
+- type: sphere
+  x: 54
+  y: 56
+  z: 2
+  radius: 2.2
+  material:
+    colour: 0x58..0x5F
+    texture: foliage_1

@@ -33,15 +33,15 @@ objects:
         z: 0
         w: 4
         d: 1
-        h: 10
+        h: 8
         material: wall_1
-      - type: block
-        x: 1
-        y: 0
-        z: 10
-        w: 2
-        d: 1
-        h: 2
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 8
+        radius: 2
+        length: 1
+        axis: y
         material: wall_1
 
   - type: group
@@ -58,15 +58,15 @@ objects:
         z: 0
         w: 4
         d: 1
-        h: 11
+        h: 9
         material: concrete
-      - type: block
-        x: 1
-        y: 0
-        z: 11
-        w: 2
-        d: 1
-        h: 2
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 9
+        radius: 2
+        length: 1
+        axis: y
         material: concrete
 
   # Front-left columns along y (x: 12 and x: 26)
@@ -84,15 +84,15 @@ objects:
         z: 0
         w: 1
         d: 4
-        h: 10
+        h: 8
         material: wall_2
-      - type: block
-        x: 0
-        y: 1
-        z: 10
-        w: 1
-        d: 2
-        h: 2
+      - type: horizontal_cylinder
+        x: -0.5
+        y: 1.5
+        z: 8
+        radius: 2
+        length: 1
+        axis: x
         material: wall_2
 
   - type: group
@@ -109,15 +109,15 @@ objects:
         z: 0
         w: 1
         d: 4
-        h: 9
+        h: 7
         material: concrete
-      - type: block
-        x: 0
-        y: 1
-        z: 9
-        w: 1
-        d: 2
-        h: 2
+      - type: horizontal_cylinder
+        x: -0.5
+        y: 1.5
+        z: 7
+        radius: 2
+        length: 1
+        axis: x
         material: concrete
 
   # Front-right columns along y (x: 40 and x: 52)
@@ -135,15 +135,15 @@ objects:
         z: 0
         w: 1
         d: 4
-        h: 11
+        h: 9
         material: wall_1
-      - type: block
-        x: 0
-        y: 1
-        z: 11
-        w: 1
-        d: 2
-        h: 2
+      - type: horizontal_cylinder
+        x: -0.5
+        y: 1.5
+        z: 9
+        radius: 2
+        length: 1
+        axis: x
         material: wall_1
 
   - type: group
@@ -160,13 +160,13 @@ objects:
         z: 0
         w: 1
         d: 4
-        h: 10
+        h: 8
         material: wall_2
-      - type: block
-        x: 0
-        y: 1
-        z: 10
-        w: 1
-        d: 2
-        h: 2
+      - type: horizontal_cylinder
+        x: -0.5
+        y: 1.5
+        z: 8
+        radius: 2
+        length: 1
+        axis: x
         material: wall_2

@@ -88,16 +88,16 @@ rebuild_if_needed() {
     if [ "$needs_build" -eq 1 ]; then
         echo "Rendering: $yaml"
         if [ "$include_ground" = "true" ]; then
-            "$PYTHON" -m pixelbuilding "$yaml"
+            "$PYTHON" -m pixelbuilding "$yaml" < /dev/null
         else
-            "$PYTHON" -m pixelbuilding "$yaml" --ground false
+            "$PYTHON" -m pixelbuilding "$yaml" --ground false < /dev/null
         fi
     fi
 }
 
 rebuild_superstore_brands() {
-    local src_dir="buildings/superstore/brands"
-    local out_dir="buildings/superstore"
+    local src_dir="buildings/modern/superstore/brands"
+    local out_dir="buildings/modern/superstore"
     local tmp_dir=""
 
     for scale in 1 4; do

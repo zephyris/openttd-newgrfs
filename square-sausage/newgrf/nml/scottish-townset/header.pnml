@@ -28,14 +28,6 @@ grf {
 			};
 		}
 	}
-	param 3 {
-		param_futuristicprevalence {
-			type: bool;
-			name: string(STR_PARAM_FUTURISTICPREVALENCE_NAME);
-			desc: string(STR_PARAM_FUTURISTICPREVALENCE_DESC);
-			def_value: 1;
-		}
-	}
 }
 
 //Cargoes

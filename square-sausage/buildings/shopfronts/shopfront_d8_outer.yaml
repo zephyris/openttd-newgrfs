@@ -1,0 +1,218 @@
+# Depth-8 terrace shopfront overlay (outer corner): single-storey flat-roof shop extensions
+# Wraps around the 8-unit SW (y: 56..64) and NW (x: 0..8) setback of outer-corner old tall tenements
+output_prefix: "shopfront_d8_outer"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: none
+  roof_2: none
+
+objects:
+  # Flat roof slabs spanning SW strip + corner (x: 0..64, y: 56..64) and NW strip (x: 0..8, y: 0..56)
+  - type: block
+    x: 0
+    y: 56
+    z: 20
+    w: 64
+    d: 8
+    h: 1
+    material: roof_1
+  - type: block
+    x: 0
+    y: 0
+    z: 20
+    w: 8
+    d: 56
+    h: 1
+    material: roof_1
+
+  # --- Corner shop unit (x: 0..8, y: 56..64): Bright Teal (0x9A..0xA1) ---
+  - type: storey
+    x: 0
+    y: 56
+    z: 0
+    w: 8
+    d: 8
+    h: 20
+    material: { colour: 0x9A..0xA1, texture: none }
+    windows: "w;0;0;w"
+    window_width: 5
+    window_style: uk_aluminium
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 0
+    y: 63
+    z: 20
+    w: 8
+    d: 1
+    h: 6
+    material: { colour: 0x9A..0xA1, texture: none }
+  - type: block
+    x: 0
+    y: 56
+    z: 20
+    w: 1
+    d: 8
+    h: 6
+    material: { colour: 0x9A..0xA1, texture: none }
+  - type: line
+    x: 1.5,6.5
+    y: 64.2,64.2
+    z: 23,23
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+  - type: line
+    x: -0.2,-0.2
+    y: 57.5,62.5
+    z: 23,23
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+
+  # --- SW Shop 1 (x: 8..32, y: 56..64): Bright Red (0xA2..0xA9) ---
+  - type: storey
+    x: 8
+    y: 56
+    z: 0
+    w: 24
+    d: 8
+    h: 20
+    material: { colour: 0xA2..0xA9, texture: none }
+    windows: "w,d,w;0;0;0"
+    window_width: 8
+    door_width: 5
+    window_style: uk_aluminium
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 8
+    y: 63
+    z: 20
+    w: 24
+    d: 1
+    h: 6
+    material: { colour: 0xA2..0xA9, texture: none }
+  - type: line
+    x: 10,30
+    y: 64.2,64.2
+    z: 23,23
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+  - type: line
+    x: 8.5,31.5
+    y: 64.2,64.2
+    z: 25.5,25.5
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+
+  # --- SW Shop 2 (x: 32..64, y: 56..64): Bright Blue (0xC6..0xCD) ---
+  - type: storey
+    x: 32
+    y: 56
+    z: 0
+    w: 32
+    d: 8
+    h: 20
+    material: { colour: 0xC6..0xCD, texture: none }
+    windows: "w,d,w;0;0;0"
+    window_width: 10
+    door_width: 5
+    window_style: uk_victorian_sash
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 10
+  - type: block
+    x: 32
+    y: 63
+    z: 20
+    w: 32
+    d: 1
+    h: 6
+    material: { colour: 0xC6..0xCD, texture: none }
+  - type: line
+    x: 35,61
+    y: 64.2,64.2
+    z: 23,23
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+
+  # --- NW Shop 1 (x: 0..8, y: 24..56): Bright Green (0x50..0x57) ---
+  - type: storey
+    x: 0
+    y: 24
+    z: 0
+    w: 8
+    d: 32
+    h: 20
+    material: { colour: 0x50..0x57, texture: none }
+    windows: "0;0;0;w,d,w"
+    window_width: 10
+    door_width: 5
+    window_style: uk_aluminium
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 10
+  - type: block
+    x: 0
+    y: 24
+    z: 20
+    w: 1
+    d: 32
+    h: 6
+    material: { colour: 0x50..0x57, texture: none }
+  - type: line
+    x: -0.2,-0.2
+    y: 27,53
+    z: 23,23
+    width: 1
+    material: { colour: 0x3E..0x45, texture: none }
+  - type: line
+    x: -0.2,-0.2
+    y: 24.5,55.5
+    z: 25.5,25.5
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+
+  # --- NW Shop 2 (x: 0..8, y: 0..24): Bright Blue (0xC6..0xCD) ---
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 8
+    d: 24
+    h: 20
+    material: { colour: 0xC6..0xCD, texture: none }
+    windows: "0;0;0;d,w"
+    window_width: 8
+    door_width: 5
+    window_style: uk_victorian_sash
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 9
+  - type: block
+    x: 0
+    y: 0
+    z: 20
+    w: 1
+    d: 24
+    h: 6
+    material: { colour: 0xC6..0xCD, texture: none }
+  - type: line
+    x: -0.2,-0.2
+    y: 3,21
+    z: 23,23
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }

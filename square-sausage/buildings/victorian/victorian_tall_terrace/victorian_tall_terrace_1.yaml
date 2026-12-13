@@ -1,0 +1,474 @@
+output_prefix: victorian_tall_terrace_1
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: none
+  woodwork: none
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 22
+  y: 10
+  w: 10
+  d: 6
+  material: patio
+  snow: false
+- type: rect
+  x: 54
+  y: 10
+  w: 9
+  d: 6
+  material: patio
+  snow: false
+- type: rect
+  x: 0
+  y: 56
+  w: 64
+  d: 8
+  material: concrete
+  snow: false
+objects:
+- type: group
+  name: Victorian townhouse
+  x: 0
+  y: 16
+  z: 0
+  x_repeat_count: 2
+  x_repeat_distance: 32
+  objects:
+  - type: pitched_roof
+    x: 25
+    y: 21
+    z: 24
+    w: 6
+    d: 20
+    pitch: '1:1'
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+    end1: gable
+    orientation: y
+    end2: parapet
+    h: 0
+  - type: block
+    x: 26
+    y: 39
+    z: 68
+    w: 4
+    d: 2
+    h: 8
+    material: wall_2
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 32
+    d: 40
+    h: 4
+    material: wall_2
+  - type: block
+    x: 2
+    y: 38
+    z: 0
+    w: 14
+    d: 8
+    h: 4
+    chamfer: S,W
+    chamfer_size: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 32
+    d: 40
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,0,w,d
+      se: 0,w,0,0,0
+      ne: w,w,w,d
+      nw: 0,0,0,w,0
+    window_width: 6;4;5;4
+    door_width: 5
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 2
+    y: 38
+    z: 4
+    w: 14
+    d: 8
+    h: 24
+    chamfer: S,W
+    chamfer_size: 4
+    material: wall_1
+    windows:
+      sw: w
+      s: w
+      w: w
+      se: 0
+    window_width: 4
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 6
+  - type: group
+    name: Upper storeys
+    x: 0
+    y: 0
+    z: 28
+    z_repeat_count: 3
+    z_repeat_distance: 28
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 32
+      d: 40
+      h: 4
+      material: wall_2
+    - type: storey
+      x: 0
+      y: 0
+      z: 4
+      w: 32
+      d: 40
+      h: 24
+      material: wall_1
+      windows:
+        sw: 0,0,w,0
+        se: 0,0,0,w,0
+        ne: w,w,0,w
+        nw: 0,w,0,0,0
+      window_width: 6;4;5;4
+      window_style: uk_victorian_sash
+      surround_material: wall_2
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: 2
+      y: 38
+      z: 0
+      w: 14
+      d: 8
+      h: 4
+      chamfer: S,W
+      chamfer_size: 4
+      material: wall_2
+    - type: storey
+      x: 2
+      y: 38
+      z: 4
+      w: 14
+      d: 8
+      h: 24
+      chamfer: S,W
+      chamfer_size: 4
+      material: wall_1
+      windows:
+        sw: w
+        s: w
+        w: w
+        se: 0
+      window_width: 4
+      window_style: uk_victorian_sash
+      surround_material: wall_2
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 6
+    - type: line
+      x: 22,16
+      y: -0.5,-0.5
+      z: 6,2
+      thickness: 2
+      material: metalwork
+  - type: chamfered_roof
+    x: 2
+    y: 30
+    z: 112
+    w: 14
+    d: 16
+    chamfer: S,W
+    chamfer_size: 4
+    gables: NE
+    pitch: '1:1'
+    overhang: 0
+    thickness: 2
+    fascia: false
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: line
+    x: 9,9
+    y: 39,39
+    z: 118,126
+    thickness: 2
+    material: roof_2
+  - type: line
+    x: 20,20
+    y: 40,40
+    z: 118,126
+    thickness: 2
+    material: roof_2
+  - type: pitched_roof
+    x: 17
+    y: 29
+    z: 110
+    w: 6
+    d: 12
+    pitch: '2:1'
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+    end1: gable
+    orientation: y
+    end2: parapet
+    h: 0
+  - type: vertical_cylinder
+    x: 31
+    y: 40
+    z: 0
+    radius: 0.3
+    h: 107
+    material: metalwork
+  - type: vertical_cylinder
+    x: 31
+    y: -0.5
+    z: 0
+    radius: 0.3
+    h: 107
+    material: metalwork
+  - type: line
+    x: 16,16
+    y: -0.5,-0.5
+    z: 0,107
+    thickness: 2
+    material: metalwork
+  - type: stairs
+    x: 24
+    y: 40
+    z: 0
+    w: 8
+    d: 4
+    h: 4
+    material: wall_1
+  - type: wall
+    x: 0,0
+    y: 40,47
+    z: 0
+    h: 6
+    material: wall_1
+    closed: false
+  - type: wall
+    x: 0,24
+    y: 47,47
+    z: 0
+    h: 6
+    material: wall_1
+    closed: false
+  - type: fence
+    x: 0,24
+    y: 47,47
+    z: 6
+    h: 10
+    material: wall_1
+    closed: false
+    panel: false
+    post_width: 4
+  - type: fence
+    x: 0,24
+    y: 47,47
+    z: 6
+    h: 8
+    material: metalwork
+    closed: false
+    panel: false
+    post_width: 1
+    post_spacing: 2
+    rails: 1
+    post_height: 10
+  - type: group
+    name: Bartizan
+    x: 28
+    y: 40
+    z: 96
+    objects:
+    - type: sphere
+      x: 0
+      y: 0
+      z: 0
+      radius: 4
+      material: wall_1
+    - type: round_storey
+      x: 0
+      y: 0
+      z: 4
+      radius: 4
+      h: 24
+      material: wall_1
+      window_width: 2
+      window_style: uk_victorian_sash
+      rotate_45: true
+    - type: round_storey
+      x: 0
+      y: 0
+      z: 0
+      radius: 4
+      h: 4
+      material: wall_2
+      window_width: 2
+      window_style: uk_victorian_sash
+      windows: false
+    - type: conical_roof
+      x: 0
+      y: 0
+      z: 28
+      radius: 4
+      h: 16
+      material: roof_1
+      pitch: 3
+- type: group
+  name: Parallel terrace roofs and chimneys
+  x: 0
+  y: 16
+  z: 108
+  objects:
+  - type: pitched_roof
+    x: 0
+    y: 0
+    z: 4
+    w: 64
+    d: 20
+    y_repeat_count: 2
+    y_repeat_distance: 20
+    pitch: '1:1'
+    orientation: x
+    end1: parapet
+    end2: parapet
+    overhang: 0
+    thickness: 2
+    fascia: false
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: pitched_roof
+    x: 8
+    y: 9
+    z: 4
+    w: 16
+    d: 18
+    pitch: '1:1'
+    orientation: y
+    end1: gable
+    end2: gable
+    overhang: 1.0
+    thickness: 2
+    fascia: false
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: chimney
+    x: 0
+    y: 5
+    z: 4
+    w: 2
+    d: 10
+    h: 24
+    x_repeat_count: 3
+    x_repeat_distance: 31
+    y_repeat_count: 2
+    y_repeat_distance: 20
+    material: wall_1
+    pot_material: wall_2
+- type: wall
+  x: 32,32
+  y: 0,16
+  z: 0
+  h: 12
+  material: wall_1
+  closed: false
+- type: wall
+  x: 63,63
+  y: 56,63
+  z: 0
+  h: 6
+  material: wall_1
+  closed: false
+- type: block
+  x: 3
+  y: 2
+  z: 0
+  w: 14
+  d: 2
+  h: 4
+  material:
+    colour: 0x50..0x57
+    texture: foliage_2
+- type: sphere
+  x: 6
+  y: 10
+  z: 2
+  radius: 2.4
+  material:
+    colour: 0x58..0x5F
+    texture: foliage_1
+- type: sphere
+  x: 16
+  y: 12
+  z: 1.8
+  radius: 2.0
+  material:
+    colour: 0x50..0x57
+    texture: foliage_3
+- type: block
+  x: 35
+  y: 2
+  z: 0
+  w: 12
+  d: 2
+  h: 4
+  material:
+    colour: 0x58..0x5F
+    texture: foliage_2
+- type: sphere
+  x: 42
+  y: 11
+  z: 2.2
+  radius: 2.5
+  material:
+    colour: 0x50..0x57
+    texture: foliage_1
+- type: sphere
+  x: 52
+  y: 5
+  z: 1.8
+  radius: 2.0
+  material:
+    colour: 0x58..0x5F
+    texture: foliage_2

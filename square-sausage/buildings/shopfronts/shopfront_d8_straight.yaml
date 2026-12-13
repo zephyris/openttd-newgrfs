@@ -40,8 +40,8 @@ objects:
     material: { colour: 0xC6..0xCD, texture: none }
     windows: "w,d;0;0;0"
     window_width: 8
-    door_width: 4
-    window_style: us_domestic
+    door_width: 5
+    window_style: uk_aluminium
     frame_material: { colour: 0x07..0x0E, texture: none }
     glass_material: glass
     feature_spacing: 8
@@ -77,9 +77,9 @@ objects:
     h: 20
     material: { colour: 0x50..0x57, texture: none }
     windows: "w,d,w;0;0;0"
-    window_width: 4
-    door_width: 4
-    window_style: uk_domestic
+    window_width: 6
+    door_width: 5
+    window_style: uk_victorian_sash
     frame_material: { colour: 0x07..0x0E, texture: none }
     glass_material: glass
     feature_spacing: 5
@@ -116,8 +116,8 @@ objects:
     material: { colour: 0xA2..0xA9, texture: none }
     windows: "d,w;0;0;0"
     window_width: 8
-    door_width: 4
-    window_style: us_domestic
+    door_width: 5
+    window_style: uk_aluminium
     frame_material: { colour: 0x07..0x0E, texture: none }
     glass_material: glass
     feature_spacing: 8
@@ -154,8 +154,8 @@ objects:
     material: { colour: 0x9A..0xA1, texture: none }
     windows: "w,d;0;0;0"
     window_width: 7
-    door_width: 4
-    window_style: industrial
+    door_width: 5
+    window_style: uk_victorian_industrial
     frame_material: { colour: 0x01..0x08, texture: none }
     glass_material: glass
     feature_spacing: 7

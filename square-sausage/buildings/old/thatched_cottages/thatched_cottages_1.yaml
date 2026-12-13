@@ -1,0 +1,137 @@
+output_prefix: thatched_cottages_1
+canvas_height: 256
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x35..0x3B,0x79
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: none
+  roof_2: corrugated_iron
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 28
+  y: 44
+  w: 6
+  d: 20
+  material: paving
+  snow: false
+- type: rect
+  x: 18
+  y: 16
+  w: 20
+  d: 6
+  material: soil
+  snow: false
+objects:
+- type: group
+  name: thatched_cottage
+  x: 16
+  y: 22
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 32
+    d: 22
+    h: 24
+    material: wall_1
+    windows: w,d,w;0;w,d,w;0
+    window_width: 5;5;5;5
+    door_width: 5
+    window_style: uk_georgian_sash
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 9
+  - type: pitched_roof
+    x: 0
+    y: 0
+    z: 24
+    w: 32
+    d: 22
+    pitch: '1:1'
+    orientation: x
+    end1: full_hip
+    end2: full_hip
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_1
+    overhang: 1
+    thickness: 6
+    fascia: false
+  - type: pitched_roof
+    x: 8
+    y: 8
+    z: 36
+    w: 16
+    d: 6
+    pitch: '1:1'
+    orientation: x
+    end1: full_hip
+    end2: full_hip
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_1
+    overhang: 0.5
+    thickness: 6
+    fascia: false
+  - type: chimney
+    x: 4
+    y: 10
+    z: 0
+    w: 3
+    d: 3
+    h: 46
+    material: wall_1
+    pot_material: wall_2
+  - type: chimney
+    x: 25
+    y: 10
+    z: 0
+    w: 3
+    d: 3
+    h: 46
+    material: wall_1
+    pot_material: wall_2
+- type: wall
+  x: 4,4,16
+  y: 52,26,26
+  z: 0
+  h: 10
+  thickness: 1
+  material: wall_1
+- type: wall
+  x: 48,58,58
+  y: 26,26,52
+  z: 0
+  h: 10
+  thickness: 1
+  material: wall_1
+- type: sphere
+  x: 12
+  y: 48
+  z: 2
+  radius: 3
+  material: foliage_1
+- type: sphere
+  x: 50
+  y: 44
+  z: 2
+  radius: 3.5
+  material: foliage_2
+- type: sphere
+  x: 46
+  y: 16
+  z: 2
+  radius: 3
+  material: foliage_3

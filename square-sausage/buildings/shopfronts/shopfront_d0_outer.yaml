@@ -1,8 +1,5 @@
-# Depth-0 tall terrace shopfront overlay (outer corner): flat wrap-around shopfronts (dummy depth 2)
-# Sits flush at the SW (y: 62..64) and NW (x: 0..2) front edges of tall Victorian outer-corner terraces
-output_prefix: "shopfront_d0_outer"
+output_prefix: shopfront_d0_outer
 canvas_height: 256
-
 colours:
   wall_1: 0x20..0x27;0x10..0x17
   wall_2: 0x70..0x77
@@ -11,146 +8,203 @@ colours:
   woodwork: 0xC6..0xCD
   metalwork: 0x28..0x2F
   glass: 0x80..0x87
-
 textures:
   wall_1: stone
   wall_2: none
   roof_1: none
   roof_2: none
-
 objects:
-  # SW-facing shopfront (x: 16..48, y: 62..64): Bright Red (0xA2..0xA9) corner shop
-  - type: storey
-    x: 16
-    y: 62
-    z: 0
-    w: 32
-    d: 2
-    h: 20
-    material: { colour: 0xA2..0xA9, texture: none }
-    windows: "w,d,w;0;0;0"
-    window_width: 10
-    door_width: 4
-    window_style: us_domestic
-    frame_material: { colour: 0x07..0x0E, texture: none }
-    glass_material: glass
-    feature_spacing: 10
-  - type: block
-    x: 16
-    y: 63
-    z: 20
-    w: 32
-    d: 1
-    h: 6
-    material: { colour: 0xA2..0xA9, texture: none }
-  - type: line
-    x: 20,44
-    y: 64.2,64.2
-    z: 23,23
-    width: 1
-    material: { colour: 0x08..0x0F, texture: none }
-  - type: line
-    x: 16.5,47.5
-    y: 64.2,64.2
-    z: 25.5,25.5
-    width: 1
-    material: { colour: 0x08..0x0F, texture: none }
-
-  # SW-facing eastern shopfront (x: 48..64, y: 62..64): Bright Blue (0xC6..0xCD)
-  - type: storey
-    x: 48
-    y: 62
-    z: 0
-    w: 16
-    d: 2
-    h: 20
-    material: { colour: 0xC6..0xCD, texture: none }
-    windows: "w,d;0;0;0"
-    window_width: 7
-    door_width: 4
-    window_style: uk_domestic
-    frame_material: { colour: 0x07..0x0E, texture: none }
-    glass_material: glass
-    feature_spacing: 8
-  - type: block
-    x: 48
-    y: 63
-    z: 20
-    w: 16
-    d: 1
-    h: 6
-    material: { colour: 0xC6..0xCD, texture: none }
-  - type: line
-    x: 50,62
-    y: 64.2,64.2
-    z: 23,23
-    width: 1
-    material: { colour: 0x08..0x0F, texture: none }
-
-  # NW-facing shopfront (x: 0..2, y: 16..48): Bright Green (0x50..0x57)
-  - type: storey
-    x: 0
-    y: 16
-    z: 0
-    w: 2
-    d: 32
-    h: 20
-    material: { colour: 0x50..0x57, texture: none }
-    windows: "0;0;0;w,d,w"
-    window_width: 10
-    door_width: 4
-    window_style: us_domestic
-    frame_material: { colour: 0x07..0x0E, texture: none }
-    glass_material: glass
-    feature_spacing: 10
-  - type: block
-    x: 0
-    y: 16
-    z: 20
-    w: 1
-    d: 32
-    h: 6
-    material: { colour: 0x50..0x57, texture: none }
-  - type: line
-    x: -0.2,-0.2
-    y: 20,44
-    z: 23,23
-    width: 1
-    material: { colour: 0x3E..0x45, texture: none }
-  - type: line
-    x: -0.2,-0.2
-    y: 16.5,47.5
-    z: 25.5,25.5
-    width: 1
-    material: { colour: 0x08..0x0F, texture: none }
-
-  # NW-facing northern shopfront (x: 0..2, y: 0..16): Bright Blue (0xC6..0xCD)
-  - type: storey
-    x: 0
-    y: 0
-    z: 0
-    w: 2
-    d: 16
-    h: 20
-    material: { colour: 0xC6..0xCD, texture: none }
-    windows: "0;0;0;d,w"
-    window_width: 7
-    door_width: 4
-    window_style: uk_domestic
-    frame_material: { colour: 0x07..0x0E, texture: none }
-    glass_material: glass
-    feature_spacing: 8
-  - type: block
-    x: 0
-    y: 0
-    z: 20
-    w: 1
-    d: 16
-    h: 6
-    material: { colour: 0xC6..0xCD, texture: none }
-  - type: line
-    x: -0.2,-0.2
-    y: 2,14
-    z: 23,23
-    width: 1
-    material: { colour: 0x08..0x0F, texture: none }
+- type: storey
+  x: 16
+  y: 62
+  z: 0
+  w: 32
+  d: 2
+  h: 20
+  material:
+    colour: 0xA2..0xA9
+    texture: none
+  windows: w,d,w;0;0;0
+  window_width: 10
+  door_width: 5
+  window_style: uk_aluminium
+  frame_material:
+    colour: 0x07..0x0E
+    texture: none
+  glass_material: glass
+  feature_spacing: 10
+- type: block
+  x: 16
+  y: 63
+  z: 20
+  w: 32
+  d: 1
+  h: 6
+  material:
+    colour: 0xA2..0xA9
+    texture: none
+- type: line
+  x: 20,44
+  y: 64.2,64.2
+  z: 23,23
+  width: 1
+  material:
+    colour: 0x08..0x0F
+    texture: none
+- type: line
+  x: 16.5,47.5
+  y: 64.2,64.2
+  z: 25.5,25.5
+  width: 1
+  material:
+    colour: 0x08..0x0F
+    texture: none
+- type: storey
+  x: 48
+  y: 62
+  z: 0
+  w: 16
+  d: 2
+  h: 20
+  material:
+    colour: 0xC6..0xCD
+    texture: none
+  windows: w,d;0;0;0
+  window_width: 7
+  door_width: 5
+  window_style: uk_victorian_sash
+  frame_material:
+    colour: 0x07..0x0E
+    texture: none
+  glass_material: glass
+  feature_spacing: 8
+- type: block
+  x: 48
+  y: 63
+  z: 20
+  w: 16
+  d: 1
+  h: 6
+  material:
+    colour: 0xC6..0xCD
+    texture: none
+- type: line
+  x: 50,62
+  y: 64.2,64.2
+  z: 23,23
+  width: 1
+  material:
+    colour: 0x08..0x0F
+    texture: none
+- type: storey
+  x: 0
+  y: 16
+  z: 0
+  w: 2
+  d: 32
+  h: 20
+  material:
+    colour: 0x50..0x57
+    texture: none
+  windows: 0;0;0;w,d,w
+  window_width: 10
+  door_width: 5
+  window_style: uk_aluminium
+  frame_material:
+    colour: 0x07..0x0E
+    texture: none
+  glass_material: glass
+  feature_spacing: 10
+- type: block
+  x: 0
+  y: 16
+  z: 20
+  w: 1
+  d: 32
+  h: 6
+  material:
+    colour: 0x50..0x57
+    texture: none
+- type: line
+  x: -0.2,-0.2
+  y: 20,44
+  z: 23,23
+  width: 1
+  material:
+    colour: 0x3E..0x45
+    texture: none
+- type: line
+  x: -0.2,-0.2
+  y: 16.5,47.5
+  z: 25.5,25.5
+  width: 1
+  material:
+    colour: 0x08..0x0F
+    texture: none
+- type: storey
+  x: 0
+  y: 0
+  z: 0
+  w: 2
+  d: 16
+  h: 20
+  material:
+    colour: 0xC6..0xCD
+    texture: none
+  windows: 0;0;0;d,w
+  window_width: 7
+  door_width: 5
+  window_style: uk_victorian_sash
+  frame_material:
+    colour: 0x07..0x0E
+    texture: none
+  glass_material: glass
+  feature_spacing: 8
+- type: block
+  x: 0
+  y: 0
+  z: 20
+  w: 1
+  d: 16
+  h: 6
+  material:
+    colour: 0xC6..0xCD
+    texture: none
+- type: line
+  x: -0.2,-0.2
+  y: 2,14
+  z: 23,23
+  width: 1
+  material:
+    colour: 0x08..0x0F
+    texture: none
+- type: block
+  x: 2
+  y: 0
+  z: 0
+  w: 6
+  d: 48
+  h: 14
+  material: wall_1
+- type: block
+  x: 16
+  y: 56
+  z: 0
+  w: 48
+  d: 6
+  h: 14
+  material: wall_1
+- type: flat_roof
+  x: 2
+  y: 0
+  z: 14
+  w: 6
+  d: 48
+  material: roof_1
+- type: flat_roof
+  x: 16
+  y: 56
+  z: 14
+  w: 48
+  d: 6
+  material: roof_1

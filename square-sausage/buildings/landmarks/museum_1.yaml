@@ -1,0 +1,768 @@
+output_prefix: museum_1
+tiles:
+- 2
+- 2
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: stone
+  wall_2: stone
+  roof_1: tiles
+  roof_2: none
+  woodwork: wood
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 0
+  y: 92
+  w: 128
+  d: 36
+  material: paving
+  snow: false
+- type: rect
+  x: 0
+  y: 16
+  w: 128
+  d: 78
+  material: paving
+  snow: false
+definitions:
+  classical_column:
+  - type: block
+    x: -2
+    y: -2
+    z: 0
+    w: 4
+    d: 4
+    h: 4
+    material: wall_2
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 4
+    radius: 1.6
+    h: 42
+    material: wall_2
+  - type: block
+    x: -2
+    y: -2
+    z: 46
+    w: 4
+    d: 4
+    h: 4
+    material: wall_2
+  lamp_pedestal:
+  - type: block
+    x: -2
+    y: -2
+    z: 0
+    w: 4
+    d: 4
+    h: 6
+    material: wall_2
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 6
+    radius: 0.5
+    h: 10
+    material: metalwork
+  - type: sphere
+    x: 0
+    y: 0
+    z: 17
+    radius: 1.4
+    material: glass
+  clipped_bush:
+  - type: block
+    x: -1.5
+    y: -1.5
+    z: 0
+    w: 3
+    d: 3
+    h: 3
+    material: wall_2
+  - type: sphere
+    x: 0
+    y: 0
+    z: 5
+    radius: 2.5
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_2
+objects:
+- type: group
+  name: Main banking hall block
+  x: 16
+  y: 20
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 96
+    d: 66
+    h: 12
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 12
+    w: 96
+    d: 66
+    h: 28
+    material: wall_1
+    windows:
+      sw: 0,0,w,w,d,d,w,w,0,0
+      se: w,d,d,d,w,w,w
+      ne: w,w,0,w,w,d,d,w,w,0,w,w
+      nw: w,d,d,d,w,w,w
+    window_width: 6
+    door_width: 6
+    window_style: uk_georgian_sash
+    window_height: 0.72
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: -1
+    y: -1
+    z: 40
+    w: 98
+    d: 68
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 44
+    w: 96
+    d: 66
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,0,w,w,w,w,w,w,0,0
+      se: w,w,w,w,w,w,w
+      ne: w,w,0,w,w,w,w,w,w,0,w,w
+      nw: w,w,w,w,w,w,w
+    window_width: 6
+    window_style: uk_georgian_sash
+    window_height: 0.68
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 0
+    y: 0
+    z: 68
+    w: 96
+    d: 66
+    h: 4
+    material: wall_1
+  - type: block
+    x: -1
+    y: -1
+    z: 72
+    w: 98
+    d: 68
+    h: 4
+    material: wall_2
+  - type: flat_parapet_roof
+    x: 0
+    y: 0
+    z: 76
+    w: 96
+    d: 66
+    parapet_height: 6
+    roof_material: roof_2
+    wall_material: wall_1
+  - type: fence
+    x: 0,95,95,0,0
+    y: 0,0,65,65,0
+    z: 82
+    h: 5
+    post_spacing: 3
+    post_width: 2
+    panel: false
+    material: wall_2
+    rails: 1
+    rail_height: 2
+    rail_material: wall_2
+  - type: block
+    x: -1
+    y: -1
+    z: 76
+    w: 6
+    d: 6
+    h: 12
+    x_repeat_count: 2
+    x_repeat_distance: 92
+    y_repeat_count: 2
+    y_repeat_distance: 62
+    material: wall_2
+- type: group
+  name: Front corner pavilions
+  x: 12
+  y: 78
+  z: 0
+  x_repeat_count: 2
+  x_repeat_distance: 84
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 20
+    d: 16
+    h: 12
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 12
+    w: 20
+    d: 16
+    h: 28
+    material: wall_1
+    windows:
+      sw: w,w
+      se: w
+      nw: w
+      ne: 0
+    window_width: 6
+    window_style: uk_georgian_sash
+    window_height: 0.72
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: -1
+    y: -1
+    z: 40
+    w: 22
+    d: 18
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 44
+    w: 20
+    d: 16
+    h: 40
+    material: wall_1
+    windows:
+      sw: w,w
+      se: w
+      nw: w
+      ne: 0
+    window_width: 6
+    window_style: uk_georgian_sash
+    window_height: 0.68
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 0
+    y: 0
+    z: 68
+    w: 20
+    d: 14
+    h: 4
+    material: wall_1
+  - type: block
+    x: -1
+    y: -1
+    z: 84
+    w: 22
+    d: 18
+    h: 4
+    material: wall_2
+  - type: flat_parapet_roof
+    x: 0
+    y: 0
+    z: 88
+    w: 20
+    d: 16
+    parapet_height: 4
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: pitched_roof
+    x: 2
+    y: 2
+    z: 76
+    w: 16
+    d: 10
+    pitch: 0.65
+    orientation: x
+    end1: full_hip
+    end2: full_hip
+    overhang: 0
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: fence
+    x: 0,19,19,0,0
+    y: 0,0,15,15,0
+    z: 92
+    h: 5
+    post_spacing: 3
+    post_width: 2
+    panel: false
+    material: wall_2
+    rails: 1
+    rail_height: 2
+    rail_material: wall_2
+- type: group
+  name: Front portico and colonnade
+  x: 34
+  y: 86
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 60
+    d: 16
+    h: 12
+    material: wall_2
+  - type: group
+    name: Front colonnade row
+    use: classical_column
+    x: 5
+    y: 13
+    z: 12
+    x_repeat_count: 6
+    x_repeat_distance: 10
+  - type: group
+    name: Side return columns
+    use: classical_column
+    x: 5
+    y: 5
+    z: 12
+    x_repeat_count: 2
+    x_repeat_distance: 50
+  - type: block
+    x: 0
+    y: 0
+    z: 62
+    w: 60
+    d: 16
+    h: 4
+    material: wall_2
+  - type: block
+    x: 0
+    y: 0
+    z: 66
+    w: 60
+    d: 16
+    h: 4
+    material: wall_1
+  - type: block
+    x: -2
+    y: 0
+    z: 70
+    w: 64
+    d: 18
+    h: 4
+    material: wall_2
+  - type: pitched_roof
+    x: -2
+    y: 1
+    z: 74
+    w: 64
+    d: 16
+    pitch: '1:1'
+    orientation: y
+    end1: gable
+    end2: gable
+    overhang: 1.0
+    thickness: 2
+    fascia: true
+    fascia_height: 3
+    fascia_material: wall_2
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: wall_2
+    ridge_detail: true
+- type: group
+  name: Grand front steps
+  x: 34
+  y: 102
+  z: 0
+  objects:
+  - type: stairs
+    x: 4
+    y: 0
+    z: 0
+    w: 52
+    d: 18
+    h: 12
+    raised_edge: NE
+    riser_height: 2
+    material: wall_2
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 4
+    d: 18
+    h: 12
+    x_repeat_count: 2
+    x_repeat_distance: 56
+    material: wall_2
+  - type: group
+    use: lamp_pedestal
+    x: 2
+    y: 16
+    z: 12
+    x_repeat_count: 2
+    x_repeat_distance: 56
+- type: group
+  name: Rear entrance steps
+  x: 54
+  y: 8
+  z: 0
+  objects:
+  - type: stairs
+    x: 2
+    y: 0
+    z: 0
+    w: 16
+    d: 12
+    h: 12
+    raised_edge: SW
+    riser_height: 2
+    material: wall_2
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 2
+    d: 12
+    h: 12
+    x_repeat_count: 2
+    x_repeat_distance: 18
+    material: wall_2
+- type: group
+  name: Rear left side colonnade
+  x: 4
+  y: 24
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 12
+    d: 32
+    h: 12
+    material: wall_2
+  - type: stairs
+    x: -4
+    y: 4
+    z: 0
+    w: 4
+    d: 24
+    h: 12
+    raised_edge: SE
+    riser_height: 3
+    material: wall_2
+  - type: group
+    use: classical_column
+    x: 2
+    y: 4
+    z: 12
+    y_repeat_count: 4
+    y_repeat_distance: 8
+  - type: group
+    name: Left side return columns
+    use: classical_column
+    x: 8
+    y: 4
+    z: 12
+    y_repeat_count: 2
+    y_repeat_distance: 24
+  - type: block
+    x: 0
+    y: 0
+    z: 62
+    w: 12
+    d: 32
+    h: 4
+    material: wall_2
+  - type: block
+    x: 0
+    y: 0
+    z: 66
+    w: 12
+    d: 32
+    h: 4
+    material: wall_1
+  - type: block
+    x: -1
+    y: -1
+    z: 70
+    w: 14
+    d: 34
+    h: 4
+    material: wall_2
+  - type: pitched_roof
+    x: 0
+    y: -1
+    z: 74
+    w: 10
+    d: 34
+    pitch: '1:1'
+    orientation: x
+    end1: gable
+    end2: gable
+    overhang: 1.0
+    thickness: 2
+    fascia: true
+    fascia_height: 3
+    fascia_material: wall_2
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: wall_2
+    ridge_detail: true
+- type: group
+  name: Rear right side colonnade
+  x: 112
+  y: 24
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 12
+    d: 32
+    h: 12
+    material: wall_2
+  - type: stairs
+    x: 12
+    y: 4
+    z: 0
+    w: 4
+    d: 24
+    h: 12
+    raised_edge: NW
+    riser_height: 3
+    material: wall_2
+  - type: group
+    use: classical_column
+    x: 10
+    y: 4
+    z: 12
+    y_repeat_count: 4
+    y_repeat_distance: 8
+  - type: group
+    name: Right side return columns
+    use: classical_column
+    x: 4
+    y: 4
+    z: 12
+    y_repeat_count: 2
+    y_repeat_distance: 24
+  - type: block
+    x: 0
+    y: 0
+    z: 62
+    w: 12
+    d: 32
+    h: 4
+    material: wall_2
+  - type: block
+    x: 0
+    y: 0
+    z: 66
+    w: 12
+    d: 32
+    h: 4
+    material: wall_1
+  - type: block
+    x: -1
+    y: -1
+    z: 70
+    w: 14
+    d: 34
+    h: 4
+    material: wall_2
+  - type: pitched_roof
+    x: 2
+    y: -1
+    z: 74
+    w: 10
+    d: 34
+    pitch: '1:1'
+    orientation: x
+    end1: gable
+    end2: gable
+    overhang: 1.0
+    thickness: 2
+    fascia: true
+    fascia_height: 3
+    fascia_material: wall_2
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: wall_2
+    ridge_detail: true
+- type: group
+  name: Symmetrical roof structures
+  x: 16
+  y: 20
+  z: 76
+  objects:
+  - type: group
+    name: Main gallery skylight
+    x: 18
+    y: 8
+    z: 0
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 60
+      d: 24
+      h: 6
+      material: wall_2
+    - type: glazed_roof
+      x: 1
+      y: 1
+      z: 6
+      w: 58
+      d: 22
+      shape: pitched
+      pitch: '1:1'
+      orientation: x
+      end1: full_hip
+      end2: full_hip
+      overhang: 0
+      glass_material: glass
+      frame_material: metalwork
+      rafter_spacing: 6
+      purlin_spacing: 6
+      frame_thickness: 2
+  - type: group
+    name: Flanking front skylights
+    x: 10
+    y: 38
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 54
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 22
+      d: 18
+      h: 6
+      material: wall_2
+    - type: glazed_roof
+      x: 1
+      y: 1
+      z: 6
+      w: 20
+      d: 16
+      shape: pitched
+      pitch: '1:1'
+      orientation: y
+      end1: full_hip
+      end2: full_hip
+      overhang: 0
+      glass_material: glass
+      frame_material: metalwork
+      rafter_spacing: 5
+      purlin_spacing: 4
+      frame_thickness: 2
+  - type: group
+    name: Central oculus drum
+    x: 48
+    y: 47
+    z: 0
+    objects:
+    - type: block
+      x: -7
+      y: -7
+      z: 0
+      w: 14
+      d: 14
+      h: 4
+      chamfer: all
+      chamfer_size: 3
+      material: wall_2
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 4
+      radius: 4.5
+      h: 8
+      material: wall_2
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 12
+      radius: 3.5
+      h: 1
+      material: glass
+  - type: block
+    x: 8
+    y: 12
+    z: 0
+    w: 6
+    d: 16
+    h: 5
+    x_repeat_count: 2
+    x_repeat_distance: 74
+    material: wall_2
+- type: group
+  name: Forecourt landscaping
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: group
+    use: clipped_bush
+    x: 16
+    y: 102
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 96
+  - type: group
+    use: clipped_bush
+    x: 26
+    y: 102
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 76
+  - type: block
+    x: 18
+    y: 6
+    z: 0
+    w: 32
+    d: 3
+    h: 5
+    x_repeat_count: 2
+    x_repeat_distance: 60
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_2

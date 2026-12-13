@@ -220,3 +220,61 @@ switch (FEAT_HOUSES, SELF, switch_town_neighbourspecific3ids, [
 	1: 1;
 	switch_town_neighbourspecific2ids;
 }
+
+//Landmark construction check:
+//1. Cities only (all towns if cities not enabled)
+//2. Not while generating the town
+//3. Only landmark (building_class) in this town
+//4. Very central town zone only (same radius as skyscrapers)
+switch (FEAT_HOUSES, SELF, switch_house_landmark_selfcheck, [
+	!generating_town && same_class_count_town == 0
+]) {
+	1: switch_town_zone_gt5;
+	return 0;
+}
+
+switch (FEAT_HOUSES, PARENT, switch_house_landmark_constrcheck, [
+	is_city + (1 - cities_enabled)
+]) {
+	0: return 0;
+	switch_house_landmark_selfcheck;
+}
+
+//Block-interior / road-adjacency construction checks
+//Only allow construction when NOT orthogonally adjacent to a road or road station
+switch (FEAT_HOUSES, SELF, switch_house_not_on_road, [
+	(nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION) +
+	(nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION) +
+	(nearby_tile_class(0, -1) == TILE_CLASS_ROAD || nearby_tile_class(0, -1) == TILE_CLASS_STATION) +
+	(nearby_tile_class(-1, 0) == TILE_CLASS_ROAD || nearby_tile_class(-1, 0) == TILE_CLASS_STATION)
+]) {
+	0: return 1;
+	return 0;
+}
+
+//City plaza: never next to roads, and restricted to the central high-rise zone (gt4)
+switch (FEAT_HOUSES, SELF, switch_house_cityplaza_constrcheck, [
+	(nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION) +
+	(nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION) +
+	(nearby_tile_class(0, -1) == TILE_CLASS_ROAD || nearby_tile_class(0, -1) == TILE_CLASS_STATION) +
+	(nearby_tile_class(-1, 0) == TILE_CLASS_ROAD || nearby_tile_class(-1, 0) == TILE_CLASS_STATION)
+]) {
+	0: switch_town_zone_gt4;
+	return 0;
+}
+
+//Discourage road-conforming terraces/tenements from spawning in the interior of a block
+//(Checks all 8 surrounding tiles so inner-corner units on diagonal roads keep full probability)
+switch (FEAT_HOUSES, SELF, switch_house_prefer_road, [
+	(nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION) +
+	(nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION) +
+	(nearby_tile_class(0, -1) == TILE_CLASS_ROAD || nearby_tile_class(0, -1) == TILE_CLASS_STATION) +
+	(nearby_tile_class(-1, 0) == TILE_CLASS_ROAD || nearby_tile_class(-1, 0) == TILE_CLASS_STATION) +
+	(nearby_tile_class(1, 1) == TILE_CLASS_ROAD || nearby_tile_class(1, 1) == TILE_CLASS_STATION) +
+	(nearby_tile_class(1, -1) == TILE_CLASS_ROAD || nearby_tile_class(1, -1) == TILE_CLASS_STATION) +
+	(nearby_tile_class(-1, -1) == TILE_CLASS_ROAD || nearby_tile_class(-1, -1) == TILE_CLASS_STATION) +
+	(nearby_tile_class(-1, 1) == TILE_CLASS_ROAD || nearby_tile_class(-1, 1) == TILE_CLASS_STATION)
+]) {
+	0: switch_houses_16thrandom;
+	return 1;
+}

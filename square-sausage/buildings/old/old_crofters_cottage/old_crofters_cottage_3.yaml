@@ -1,0 +1,155 @@
+# Crofters cottage 3 - Full-hipped croft with end chimneys & front flat-roofed porch
+output_prefix: "old_crofters_cottage_3"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: corrugated_iron
+
+ground:
+  # Transparent grass base (OpenTTD climate grass shows through)
+  - type: rect
+    material: grass
+  # Paved path from front porch
+  - type: rect
+    x: 31
+    y: 58
+    w: 6
+    d: 6
+    material: concrete
+    snow: false
+
+objects:
+  # cottage 3
+  - type: group
+    name: "cottage 3"
+    x: 18
+    y: 28
+    z: 0
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 32
+        d: 24
+        h: 20
+        material: wall_1
+        windows: w,0,0,w;0
+        window_width: 6,5,5,6;6
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # Main pitched roof (full hipped at both ends)
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 20
+        w: 32
+        d: 24
+        pitch: "1:1"
+        orientation: "x"
+        end1: "full_hip"
+        end2: "full_hip"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 1
+        fascia: true
+
+      # Front flat-roofed stone porch
+      - type: storey
+        x: 12
+        y: 24
+        z: 0
+        w: 8
+        d: 6
+        h: 14
+        material: wall_1
+        windows: d;0;0;0
+        window_width: 6
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: flat_roof
+        x: 12
+        y: 24
+        z: 14
+        w: 8
+        d: 6
+        roof_material: roof_1
+        overhang: 1
+
+      # Chimneys at ends of building
+      - type: chimney
+        x: 0
+        y: 11
+        z: 0
+        w: 2
+        d: 2
+        h: 44
+        material: wall_1
+        pot_material: wall_2
+      - type: chimney
+        x: 30
+        y: 11
+        z: 0
+        w: 2
+        d: 2
+        h: 44
+        material: wall_1
+        pot_material: wall_2
+
+      # Drainpipes
+      - type: line
+        x: 4,4
+        y: 24.5,24.5
+        z: 0,19
+        width: 3
+        material: metalwork
+      - type: line
+        x: 28,28
+        y: -0.5,-0.5
+        z: 0,19
+        width: 3
+        material: metalwork
+      - type: line
+        x: 20,20
+        y: 29.5,29.5
+        z: 0,13
+        width: 3
+        material: metalwork
+
+  # Sparse foliage
+  - type: group
+    name: "plants"
+    x: 0
+    y: 0
+    z: 0
+    objects:
+      - type: sphere
+        x: 22
+        y: 55
+        z: 2.5
+        radius: 2.5
+        material: foliage_1
+      - type: sphere
+        x: 52
+        y: 52
+        z: 3
+        radius: 3
+        material: foliage_2

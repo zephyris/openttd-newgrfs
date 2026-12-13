@@ -1,0 +1,504 @@
+output_prefix: futuristic_skyscraper_3
+canvas_height: 1024
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  foliage_1: 0x52..0x59
+  foliage_2: 0x5A..0x61
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+objects:
+- type: group
+  name: Futuristic Skyscraper 3
+  x: 8
+  y: 8
+  z: 0
+  objects:
+  - type: open_storey
+    x: 0
+    y: 0
+    z: 0
+    w: 48
+    d: 48
+    h: 32
+    post_spacing: 12
+    post_width: 4
+    beam_height: 4
+    beam_width: 2
+    material: wall_1
+    beam_material: wall_1
+  - type: storey
+    x: 4
+    y: 4
+    z: 0
+    w: 40
+    d: 40
+    h: 32
+    material: wall_2
+    windows: w,w,d,w,w;w,w,d,w,w;w,w,w,w,w;w,w,w,w,w
+    window_width: 7
+    window_height: 24
+    door_width: 6
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 12
+    y: 48
+    z: 32
+    w: 24
+    d: 6
+    h: 2
+    material: wall_2
+  - type: vertical_cylinder
+    x: 13
+    y: 53
+    z: 0
+    radius: 0.6
+    h: 32
+    material: metalwork
+  - type: vertical_cylinder
+    x: 35
+    y: 53
+    z: 0
+    radius: 0.6
+    h: 32
+    material: metalwork
+  - type: block
+    x: 2
+    y: 50
+    z: 0
+    w: 8
+    d: 4
+    h: 4
+    material: wall_2
+  - type: block
+    x: 38
+    y: 50
+    z: 0
+    w: 8
+    d: 4
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 32
+    w: 48
+    d: 48
+    h: 16
+    z_repeat_count: 13
+    z_repeat_distance: 16
+    material: wall_1
+    windows: w,w,w,w;w,w,w,w;w,w,w,w;w,w,w,w
+    window_width: 4,6,8,10
+    window_height: 11
+    window_style: uk_aluminium
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: group
+    name: Sky-garden cutout 1
+    x: 0
+    y: 0
+    z: 240
+    objects:
+    - type: flat_parapet_roof
+      x: 0
+      y: 0
+      z: 0
+      w: 48
+      d: 48
+      parapet_height: 2
+      parapet_thickness: 1
+      roof_material: roof_1
+      wall_material: wall_2
+    - type: fence
+      x: 1,47,47,1,1
+      y: 1,1,47,47,1
+      z: 2
+      h: 4
+      post_spacing: 8
+      post_width: 1
+      panel: false
+      rails: 2
+      rail_height: 2
+      closed: true
+      material: metalwork
+    - type: storey
+      x: 4
+      y: 4
+      z: 0
+      w: 28
+      d: 28
+      h: 16
+      z_repeat_count: 4
+      z_repeat_distance: 16
+      material: wall_2
+      windows: w,w,w;w,w,w;w,w,w;w,w,w
+      window_width: 6
+      window_height: 12
+      window_style: uk_aluminium
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: 44
+      y: 44
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 22
+      y: 44
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 44
+      y: 22
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 0
+      y: 44
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 44
+      y: 0
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 8
+      y: 36
+      z: 1
+      w: 12
+      d: 6
+      h: 4
+      material: wall_2
+    - type: block
+      x: 9
+      y: 37
+      z: 5
+      w: 10
+      d: 4
+      h: 8
+      material: foliage_1
+    - type: block
+      x: 36
+      y: 8
+      z: 1
+      w: 6
+      d: 12
+      h: 4
+      material: wall_2
+    - type: block
+      x: 37
+      y: 9
+      z: 5
+      w: 4
+      d: 10
+      h: 8
+      material: foliage_2
+    - type: sphere
+      x: 37
+      y: 37
+      z: 12
+      radius: 5
+      material: foliage_1
+    - type: vertical_cylinder
+      x: 37
+      y: 37
+      z: 1
+      radius: 1.0
+      h: 8
+      material: roof_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 304
+    w: 48
+    d: 48
+    h: 16
+    z_repeat_count: 9
+    z_repeat_distance: 16
+    material: wall_1
+    windows: w,w,w,w;w,w,w,w;w,w,w,w;w,w,w,w
+    window_width: 10,8,6,4
+    window_height: 11
+    window_style: uk_aluminium
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: group
+    name: Sky-garden cutout 2
+    x: 0
+    y: 0
+    z: 448
+    objects:
+    - type: flat_parapet_roof
+      x: 0
+      y: 0
+      z: 0
+      w: 48
+      d: 48
+      parapet_height: 2
+      parapet_thickness: 1
+      roof_material: roof_1
+      wall_material: wall_2
+    - type: fence
+      x: 1,47,47,1,1
+      y: 1,1,47,47,1
+      z: 2
+      h: 4
+      post_spacing: 8
+      post_width: 1
+      panel: false
+      rails: 2
+      rail_height: 2
+      closed: true
+      material: metalwork
+    - type: storey
+      x: 16
+      y: 16
+      z: 0
+      w: 28
+      d: 28
+      h: 16
+      z_repeat_count: 4
+      z_repeat_distance: 16
+      material: wall_2
+      windows: w,w,w;w,w,w;w,w,w;w,w,w
+      window_width: 6
+      window_height: 12
+      window_style: uk_aluminium
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 22
+      y: 0
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 0
+      y: 22
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 44
+      y: 0
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 0
+      y: 44
+      z: 0
+      w: 4
+      d: 4
+      h: 64
+      material: wall_1
+    - type: block
+      x: 28
+      y: 6
+      z: 1
+      w: 12
+      d: 6
+      h: 4
+      material: wall_2
+    - type: block
+      x: 29
+      y: 7
+      z: 5
+      w: 10
+      d: 4
+      h: 8
+      material: foliage_2
+    - type: block
+      x: 6
+      y: 28
+      z: 1
+      w: 6
+      d: 12
+      h: 4
+      material: wall_2
+    - type: block
+      x: 7
+      y: 29
+      z: 5
+      w: 4
+      d: 10
+      h: 8
+      material: foliage_1
+    - type: sphere
+      x: 11
+      y: 11
+      z: 12
+      radius: 5
+      material: foliage_2
+    - type: vertical_cylinder
+      x: 11
+      y: 11
+      z: 1
+      radius: 1.0
+      h: 8
+      material: roof_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 512
+    w: 48
+    d: 48
+    h: 16
+    z_repeat_count: 7
+    z_repeat_distance: 16
+    material: wall_1
+    windows: w,w,w,w;w,w,w,w;w,w,w,w;w,w,w,w
+    window_width: 4,6,8,10
+    window_height: 11
+    window_style: uk_aluminium
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: storey
+    x: 0
+    y: 0
+    z: 624
+    w: 48
+    d: 48
+    h: 16
+    material: wall_1
+    windows: '0'
+  - type: flat_parapet_roof
+    x: 0
+    y: 0
+    z: 640
+    w: 48
+    d: 48
+    parapet_height: 6
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: block
+    x: 0
+    y: 0
+    z: 640
+    w: 4
+    d: 48
+    h: 20
+    x_repeat_count: 2
+    x_repeat_distance: 44
+    material: wall_1
+  - type: block
+    x: 6
+    y: 18
+    z: 641
+    w: 6
+    d: 12
+    h: 5
+    x_repeat_count: 2
+    x_repeat_distance: 30
+    material: wall_2
+  - type: block
+    x: 7
+    y: 19
+    z: 646
+    w: 4
+    d: 10
+    h: 2
+    x_repeat_count: 2
+    x_repeat_distance: 30
+    material: roof_1
+  - type: pipe
+    x: 12,14
+    y: 24,24
+    z: 645,645
+    radius: 1.0
+    material: metalwork
+  - type: pipe
+    x: 34,36
+    y: 24,24
+    z: 645,645
+    radius: 1.0
+    material: metalwork
+  - type: storey
+    x: 14
+    y: 14
+    z: 640
+    w: 20
+    d: 20
+    h: 16
+    material: wall_2
+    windows: w,d;w,w;w,w;w,w
+    door_width: 5
+    window_width: 5
+    window_height: 10
+    window_style: uk_victorian_industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: flat_parapet_roof
+    x: 14
+    y: 14
+    z: 656
+    w: 20
+    d: 20
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: vertical_cylinder
+    x: 24
+    y: 24
+    z: 658
+    radius: 1.0
+    h: 36
+    material: metalwork
+  - type: vertical_cylinder
+    x: 24
+    y: 24
+    z: 694
+    radius: 0.5
+    h: 22
+    material: metalwork

@@ -1,0 +1,307 @@
+# City plaza variant 1: paved urban square for office/skyscraper centres
+# Bollard perimeter fencing, 4 inward-facing benches, central raised stone planter & corner lamps
+# Ground uses transparent grass mask so OpenTTD's in-game concrete/city ground tile shows through
+output_prefix: "city_plaza_1"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: none
+  woodwork: wood
+
+ground:
+  # Transparent base so OpenTTD GROUNDSPRITE_CONCRETE shows around perimeter
+  - type: rect
+    material: grass
+  # Central paved plaza court
+  - type: rect
+    x: 16
+    y: 16
+    w: 32
+    d: 32
+    material: paving
+    snow: false
+
+objects:
+  # Perimeter bollard fencing with central pedestrian entry gaps on all 4 sides
+  # North & South edge bollards (left & right clusters, leaving y-entry gap x: 24..40)
+  - type: group
+    name: "N/S bollard rows"
+    x: 4
+    y: 4
+    z: 0
+    x_repeat_count: 3
+    x_repeat_distance: 8
+    y_repeat_count: 2
+    y_repeat_distance: 56
+    objects:
+      - type: vertical_cylinder
+        x: 0
+        y: 0
+        z: 0
+        radius: 1.0
+        h: 6
+        material: metalwork
+      - type: vertical_cylinder
+        x: 40
+        y: 0
+        z: 0
+        radius: 1.0
+        h: 6
+        material: metalwork
+  # West & East edge bollards (top & bottom clusters, leaving x-entry gap y: 24..40)
+  - type: group
+    name: "W/E bollard rows"
+    x: 4
+    y: 12
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 56
+    y_repeat_count: 2
+    y_repeat_distance: 8
+    objects:
+      - type: vertical_cylinder
+        x: 0
+        y: 0
+        z: 0
+        radius: 1.0
+        h: 6
+        material: metalwork
+      - type: vertical_cylinder
+        x: 0
+        y: 32
+        z: 0
+        radius: 1.0
+        h: 6
+        material: metalwork
+
+  # Four inward-facing plaza benches flanking the central paved court
+  # South bench (facing NE into plaza)
+  - type: group
+    name: "South bench"
+    x: 28
+    y: 48
+    z: 0
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 2
+        w: 8
+        d: 3
+        h: 2
+        material: woodwork
+      - type: block
+        x: 0
+        y: 2
+        z: 4
+        w: 8
+        d: 1
+        h: 4
+        material: woodwork
+      - type: line
+        x: -0.5,-0.5,-0.5,-0.5
+        y: 0,0,3,3
+        z: 0,6,6,0
+        width: 2
+        x_repeat_count: 2
+        x_repeat_distance: 8.5
+        material: metalwork
+  # North bench (facing SW into plaza)
+  - type: group
+    name: "North bench"
+    x: 28
+    y: 13
+    z: 0
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 2
+        w: 8
+        d: 3
+        h: 2
+        material: woodwork
+      - type: block
+        x: 0
+        y: 0
+        z: 4
+        w: 8
+        d: 1
+        h: 4
+        material: woodwork
+      - type: line
+        x: -0.5,-0.5,-0.5,-0.5
+        y: 0,0,3,3
+        z: 0,6,6,0
+        width: 2
+        x_repeat_count: 2
+        x_repeat_distance: 8.5
+        material: metalwork
+  # East bench (facing NW into plaza)
+  - type: group
+    name: "East bench"
+    x: 48
+    y: 28
+    z: 0
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 2
+        w: 3
+        d: 8
+        h: 2
+        material: woodwork
+      - type: block
+        x: 2
+        y: 0
+        z: 4
+        w: 1
+        d: 8
+        h: 4
+        material: woodwork
+      - type: line
+        x: 0,0,3,3
+        y: -0.5,-0.5,-0.5,-0.5
+        z: 0,6,6,0
+        width: 2
+        y_repeat_count: 2
+        y_repeat_distance: 8.5
+        material: metalwork
+  # West bench (facing SE into plaza)
+  - type: group
+    name: "West bench"
+    x: 13
+    y: 28
+    z: 0
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 2
+        w: 3
+        d: 8
+        h: 2
+        material: woodwork
+      - type: block
+        x: 0
+        y: 0
+        z: 4
+        w: 1
+        d: 8
+        h: 4
+        material: woodwork
+      - type: line
+        x: 0,0,3,3
+        y: -0.5,-0.5,-0.5,-0.5
+        z: 0,6,6,0
+        width: 2
+        y_repeat_count: 2
+        y_repeat_distance: 8.5
+        material: metalwork
+
+  # Central raised stone water-feature / sculptural planter
+  - type: group
+    name: "Central plaza feature"
+    x: 24
+    y: 24
+    z: 0
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 16
+        d: 16
+        h: 4
+        material: wall_1
+      - type: block
+        x: 2
+        y: 2
+        z: 4
+        w: 12
+        d: 12
+        h: 2
+        material: wall_2
+      - type: block
+        x: 3
+        y: 3
+        z: 5
+        w: 10
+        d: 10
+        h: 1
+        material: glass
+      - type: vertical_cylinder
+        x: 8
+        y: 8
+        z: 5
+        radius: 2.0
+        h: 8
+        material: wall_1
+      - type: sphere
+        x: 8
+        y: 8
+        z: 14
+        radius: 2.2
+        material: metalwork
+
+  # Four corner modern plaza lamps + low planters
+  - type: group
+    name: "Corner lamps and planters"
+    x: 16
+    y: 16
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 32
+    y_repeat_count: 2
+    y_repeat_distance: 32
+    objects:
+      - type: vertical_cylinder
+        x: 0
+        y: 0
+        z: 0
+        radius: 0.6
+        h: 16
+        material: metalwork
+      - type: sphere
+        x: 0
+        y: 0
+        z: 17
+        radius: 1.4
+        material: glass
+  - type: group
+    name: "Corner stone planters"
+    x: 10
+    y: 10
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 40
+    y_repeat_count: 2
+    y_repeat_distance: 40
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 4
+        d: 4
+        h: 4
+        material: wall_1
+      - type: sphere
+        x: 2
+        y: 2
+        z: 5
+        radius: 2.2
+        material: foliage_1

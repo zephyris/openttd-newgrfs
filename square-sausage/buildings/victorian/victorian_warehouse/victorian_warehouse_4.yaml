@@ -1,0 +1,143 @@
+# Victorian 1x1 light industrial warehouse 4
+# Single tall storey 40x48 brick goods shed with twin pitched tiled roofs (parapet gable ends),
+# large industrial windows with dummy bays, uk_domestic doors, and cylindrical brick chimney
+output_prefix: "victorian_warehouse_4"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: tiles
+  roof_2: none
+  woodwork: none
+
+objects:
+  # Single tall storey Victorian goods warehouse (40x48, x: 12..52, y: 8..56)
+  - type: group
+    name: "Victorian warehouse 4"
+    x: 12
+    y: 8
+    z: 0
+    objects:
+      # Tall single storey (z: 0..26)
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 40
+        d: 48
+        h: 26
+        material: wall_1
+        windows: "w,d,w,d,w;w,0,w,w,0,w;w,0,d,0,w;w,0,w,w,0,w"
+        window_width: 5
+        window_height: 15
+        door_width: 5
+        window_style: "uk_victorian_industrial,uk_victorian_sash,uk_victorian_industrial,uk_victorian_sash,uk_victorian_industrial;uk_victorian_industrial;uk_victorian_industrial,uk_victorian_industrial,uk_victorian_sash,uk_victorian_industrial,uk_victorian_industrial;uk_victorian_industrial"
+        surround_material: wall_2
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+
+      # Bricked-up dummy windows on SE, NE, NW walls
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 40
+        d: 48
+        h: 26
+        material: wall_1
+        windows: "0;0,w,0,0,w,0;0,w,0,w,0;0,w,0,0,w,0"
+        window_width: 5
+        window_height: 15
+        window_style: uk_victorian_industrial
+        surround_material: wall_2
+        frame_material: wall_1
+        glass_material: wall_1
+        feature_spacing: 8
+
+      # Twin normal pitched tiled roofs with parapet gable ends (z: 26)
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 26
+        w: 20
+        d: 48
+        x_repeat_count: 2
+        x_repeat_distance: 20
+        pitch: "1:1"
+        orientation: y
+        end1: parapet
+        end2: parapet
+        overhang: 0.5
+        thickness: 2
+        fascia: false
+        roof_material: roof_1
+        wall_material: wall_1
+        parapet_material: wall_1
+        ridge_material: roof_2
+        ridge_detail: true
+
+      # Exterior drainpipes (offset 0.5 outside walls: valley + outer eave corners)
+      - type: vertical_cylinder
+        x: -0.5
+        y: 1
+        z: 0
+        radius: 0.3
+        h: 25
+        x_repeat_count: 2
+        x_repeat_distance: 41
+        y_repeat_count: 2
+        y_repeat_distance: 46
+        material: metalwork
+
+  # Small cylindrical Victorian brick chimney at rear NW corner
+  - type: group
+    name: "Victorian cylindrical chimney"
+    x: 16
+    y: 12
+    z: 0
+    snow: false
+    objects:
+      - type: block
+        x: -3
+        y: -3
+        z: 0
+        w: 6
+        d: 6
+        h: 18
+        material: wall_1
+      - type: vertical_cylinder
+        x: 0
+        y: 0
+        z: 18
+        radius: 2.0
+        h: 38
+        material: wall_1
+        open_ends: true
+        thickness: 0.6
+      - type: vertical_cylinder
+        x: 0
+        y: 0
+        z: 46
+        radius: 2.4
+        h: 3
+        material: wall_2
+      - type: vertical_cylinder
+        x: 0
+        y: 0
+        z: 54
+        radius: 2.4
+        h: 2
+        material: metalwork
+        open_ends: true
+        thickness: 0.5

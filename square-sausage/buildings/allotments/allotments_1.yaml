@@ -116,8 +116,8 @@ objects:
             h: 16
             material: wall_1
             windows: w,d;0;0;0
-            window_width: 2,3;3
-            window_style: us_domestic
+            window_width: 4,5;5
+            window_style: uk_upvc
             frame_material: metalwork
             glass_material: glass
             feature_spacing: 6
@@ -214,7 +214,7 @@ objects:
             material: wall_2
             wall_width: 1
             windows: w;d;w;0
-            window_width: 2;10
+            window_width: 4;10
             feature_spacing: 8;12
           # Main pitched roof
           - type: pitched_roof
@@ -483,8 +483,8 @@ objects:
             h: 16
             material: wall_2
             windows: d,0;0;w,0;0
-            window_width: 2,3;3
-            window_style: us_domestic
+            window_width: 4,5;5
+            window_style: uk_upvc
             frame_material: metalwork
             glass_material: glass
             feature_spacing: 6

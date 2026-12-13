@@ -1,0 +1,273 @@
+output_prefix: modern_warehouse_4
+canvas_height: 256
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: corrugated_iron
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+definitions:
+  roof_vent:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 2.2
+    h: 4.5
+    material: metalwork
+    open_ends: true
+    thickness: 0.6
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 1
+    radius: 1.6
+    h: 3.5
+    material:
+      colour: 0x01..0x08
+      texture: corrugated_iron
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 5
+    radius: 2.6
+    h: 1.5
+    material: wall_2
+objects:
+- type: group
+  name: Modern warehouse 4
+  x: 6
+  y: 10
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 52
+    d: 44
+    h: 24
+    material: wall_1
+    windows: d,w,d,w;0,0;0,d,0;0,0
+    door_width: 11
+    window_width: 5
+    window_height: 14
+    vertical_offset: 0
+    window_style: uk_victorian_industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 13
+  - type: storey
+    x: 0
+    y: 0
+    z: 24
+    w: 52
+    d: 44
+    h: 20
+    material: wall_2
+    windows: w,w,w,w;0,w;0,0,0;0,w
+    window_width: 9
+    window_height: 10
+    vertical_offset: 5
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 13;18
+  - type: block
+    x: -0.5
+    y: -0.5
+    z: 42
+    w: 53
+    d: 45
+    h: 2
+    material: woodwork
+  - type: flat_roof
+    x: 16
+    y: 44
+    z: 18
+    w: 8
+    d: 3
+    overhang: 0
+    thickness: 1.5
+    fascia: false
+    roof_material: metalwork
+    x_repeat_count: 2
+    x_repeat_distance: 26
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 44
+    w: 26
+    d: 44
+    x_repeat_count: 2
+    x_repeat_distance: 26
+    pitch: 0.24
+    orientation: y
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_2
+    parapet_material: wall_2
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: fence
+    x: 1,51,51,1
+    y: 1,1,43,43
+    z: 47
+    h: 8
+    panel: false
+    rails: 2
+    post_width: 1
+    post_spacing: 8
+    material: metalwork
+    closed: true
+  - type: group
+    name: Twin rooftop condensers
+    x: 8
+    y: 8
+    z: 46
+    x_repeat_count: 2
+    x_repeat_distance: 26
+    snow: false
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 10
+      d: 8
+      h: 6
+      material: wall_2
+    - type: block
+      x: 1
+      y: 7.5
+      z: 1
+      w: 8
+      d: 1
+      h: 4
+      material:
+        colour: 0x01..0x08
+        texture: corrugated_iron
+    - type: vertical_cylinder
+      x: 5
+      y: 4
+      z: 6
+      radius: 2.0
+      h: 1.5
+      material: metalwork
+      open_ends: true
+      thickness: 0.5
+    - type: pipe
+      x: 5,5,5
+      y: 8,12,12
+      z: 3,3,-1
+      radius: 1.1
+      material: metalwork
+  - type: group
+    name: Roof vents
+    use: roof_vent
+    x: 13
+    y: 34
+    z: 46
+    snow: false
+  - type: vertical_cylinder
+    x: -0.4
+    y: 2
+    z: 0
+    radius: 0.35
+    h: 44
+    x_repeat_count: 2
+    x_repeat_distance: 52.8
+    y_repeat_count: 2
+    y_repeat_distance: 40
+    material: metalwork
+- type: group
+  name: Solar array
+  x: 36
+  y: 28
+  z: 47
+  objects:
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 17
+    d: 6
+    y_repeat_count: 2
+    y_repeat_distance: 8
+    pitch: '1:1'
+    facing: SW
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 1
+    - 2
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 6
+    d: 17
+    x_repeat_count: 2
+    x_repeat_distance: 8
+    pitch: '1:1'
+    facing: SE
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 2
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 17
+    d: 6
+    y_repeat_count: 2
+    y_repeat_distance: 8
+    pitch: '1:1'
+    facing: NE
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 1
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 6
+    d: 17
+    x_repeat_count: 2
+    x_repeat_distance: 8
+    pitch: '1:1'
+    facing: NW
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 1
+    - 2

@@ -101,10 +101,7 @@ alternative_sprites(sprites_constructionmidtarp_12animframe_front, ZOOM_LEVEL_IN
 
 //Tower crane and concrete skyscraper core (canvas_height: 384 -> 96px at 1x, yrel: -32 relative to 64px base)
 template template_pb_construction4view_crane(z, filename) {
-	template_pb_overlay_single_file(  0, 0, z, 96, filename)
-	template_empty()
-	template_empty()
-	template_empty()
+	template_pb_overlay_file(0, 0, z, 96, filename)
 }
 spriteset (sprites_constructioncrane_4animframe) { template_pb_construction4view_crane(1, "../construction/construction_crane_8bpp.1x.png") }
 alternative_sprites(sprites_constructioncrane_4animframe, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) { template_pb_construction4view_crane(4, "../construction/construction_crane_8bpp.4x.png") }

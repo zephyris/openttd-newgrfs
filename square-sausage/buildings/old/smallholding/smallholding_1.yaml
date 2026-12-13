@@ -1,0 +1,144 @@
+# Rural smallholding - Variant 1 (stone lean-to byre, fenced SW vegetable plot, open grassy paddock)
+# Perimeter dry-stone walls are provided by NML bitmask walls.
+output_prefix: "smallholding_1"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: stone
+  wall_2: wood
+  roof_1: tiles
+  roof_2: corrugated_iron
+
+ground:
+  - type: rect
+    material: grass
+  # Fenced vegetable patch soil
+  - type: rect
+    x: 6
+    y: 40
+    w: 22
+    d: 16
+    material: soil
+  # Worn paving apron by stone lean-to
+  - type: rect
+    x: 8
+    y: 18
+    w: 18
+    d: 6
+    material: paving
+    snow: false
+
+objects:
+  # Small stone lean-to byre/shed in NW corner
+  - type: group
+    name: "stone_leanto"
+    x: 6
+    y: 6
+    z: 0
+    objects:
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 18
+        d: 12
+        h: 14
+        material: wall_1
+        windows: 0;0;w,d;0
+        window_width: 4
+        door_width: 5
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 7
+      - type: single_slope_roof
+        x: 0
+        y: 0
+        z: 14
+        w: 18
+        d: 12
+        pitch: "0.75"
+        raised_edge: NE
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 1
+        fascia: false
+      # Stone water trough beside lean-to
+      - type: block
+        x: 20
+        y: 2
+        z: 0
+        w: 6
+        d: 3
+        h: 4
+        material: wall_1
+
+  # Fenced-off vegetable patch in SW quadrant
+  - type: group
+    name: "veg_patch"
+    x: 6
+    y: 40
+    z: 0
+    objects:
+      - type: fence
+        x: 0,22,22,0,0
+        y: 0,0,16,16,5
+        z: 0
+        h: 7
+        material: wall_2
+        closed: false
+        post_spacing: 6
+        post_width: 2
+        panel: false
+        rails: 2
+        rail_height: 2
+      - type: sphere
+        x: 3
+        y: 3
+        z: 1
+        radius: 1.5
+        x_repeat_count: 4
+        x_repeat_distance: 4
+        y_repeat_count: 2
+        y_repeat_distance: 4
+        material: foliage_1
+      - type: block
+        x: 3
+        y: 11
+        z: 0
+        w: 1
+        d: 1
+        h: 5
+        x_repeat_count: 4
+        x_repeat_distance: 4
+        material: foliage_2
+
+  # Grassy paddock corner bushes
+  - type: sphere
+    x: 52
+    y: 14
+    z: 3
+    radius: 4
+    material: foliage_3
+  - type: sphere
+    x: 48
+    y: 22
+    z: 2
+    radius: 3
+    material: foliage_2
+  - type: sphere
+    x: 52
+    y: 50
+    z: 2
+    radius: 2.5
+    material: foliage_1
