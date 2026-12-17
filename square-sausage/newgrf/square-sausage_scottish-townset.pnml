@@ -527,6 +527,13 @@ switch (FEAT_HOUSES, SELF, switch_house_smallholding_constr, [
 	layout_house_smallholding;
 }
 
+switch (FEAT_HOUSES, SELF, switch_house_smallholding_constrcheck, [
+	nearby_tile_slope(0, 0)
+]) {
+	SLOPE_FLAT: return 1;
+	return 0;
+}
+
 item(FEAT_HOUSES, item_house_smallholding, 13) {
 	property {
 		substitute: 25;
@@ -545,6 +552,7 @@ item(FEAT_HOUSES, item_house_smallholding, 13) {
 	}
 
 	graphics {
+		construction_check: switch_house_smallholding_constrcheck;
 		colour: switch_house_recolour_percity_stone;
 		anim_control: switch_house_animframe_fencemask_roadclass;
 		default: switch_house_smallholding_constr;
