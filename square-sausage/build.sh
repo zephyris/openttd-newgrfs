@@ -161,6 +161,28 @@ while IFS= read -r -d '' yaml; do
     rebuild_if_needed "$yaml" "false"
 done < <(find fences -type f -name '*.yaml' -print0 | sort -z)
 
+if [ -d foundations ]; then
+    echo "Checking foundation overlay YAMLs..."
+    while IFS= read -r -d '' yaml; do
+        dir="$(dirname "$yaml")"
+        prefix="$(get_output_prefix "$yaml")"
+        needs_build="$FORCE"
+        if [ "$needs_build" -eq 0 ]; then
+            for sfx in "_8bpp.1x.png" "_8bpp.4x.png" "_snow_8bpp.1x.png" "_snow_8bpp.4x.png"; do
+                png="${dir}/${prefix}${sfx}"
+                if [ ! -f "$png" ] || [ "$yaml" -nt "$png" ]; then
+                    needs_build=1
+                    break
+                fi
+            done
+        fi
+        if [ "$needs_build" -eq 1 ]; then
+            echo "Rendering foundation overlay: $yaml"
+            "$PYTHON" -m pixelbuilding "$yaml" --ground false --slopes simple --sprite-margin 32 --foundation-holdout true < /dev/null
+        fi
+    done < <(find foundations -type f -name '*.yaml' -print0 | sort -z)
+fi
+
 echo "Checking superstore brand signs..."
 rebuild_superstore_brands
 

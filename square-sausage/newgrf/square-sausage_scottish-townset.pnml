@@ -5,6 +5,7 @@
 #include "nml/common/switches_houseconstruction.pnml"
 #include "nml/scottish-townset/fences.pnml"
 #include "nml/scottish-townset/construction.pnml"
+#include "nml/scottish-townset/foundation_overlays.pnml"
 
 //Sprite indices for base set trees
 //Randomisation for tree selection:
@@ -106,6 +107,24 @@ spritelayout layout_house_crofter {
 		xoffset: 13;
 		yoffset: 48;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_crofter_snow {
@@ -126,6 +145,24 @@ spritelayout layout_house_crofter_snow {
 		xoffset: 13;
 		yoffset: 48;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_crofter_snow, [
@@ -139,6 +176,10 @@ switch (FEAT_HOUSES, SELF, switch_house_crofter_constr, [
 	STORE_TEMP(random_bits%4, 1),
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP((random_bits>>5)%tree_setcount, 5),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	switch_house_crofter_snow;
@@ -266,6 +307,24 @@ spritelayout layout_house_thatchedcottages {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_thatchedcottages_snow {
@@ -284,6 +343,24 @@ spritelayout layout_house_thatchedcottages_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_thatchedcottages_snow, [
@@ -296,6 +373,10 @@ switch (FEAT_HOUSES, SELF, switch_house_thatchedcottages_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_thatchedcottages_constr, [
 	STORE_TEMP(random_bits%2, 1),
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_thatchedcottages_0;
@@ -591,6 +672,24 @@ spritelayout layout_house_detached_fence1 {
 	childsprite {
 		sprite: sprites_hedgesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_detached_fence1_snow {
@@ -638,6 +737,24 @@ spritelayout layout_house_detached_fence1_snow {
 	childsprite {
 		sprite: sprites_hedgesgaps_4animframe_front_snow(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_detached_fence2 {
@@ -673,6 +790,24 @@ spritelayout layout_house_detached_fence2 {
 	childsprite {
 		sprite: sprites_woodfencesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_detached_fence2_snow {
@@ -707,6 +842,24 @@ spritelayout layout_house_detached_fence2_snow {
 	}
 	childsprite {
 		sprite: sprites_woodfencesgaps_4animframe_front(max(0, animation_frame-1));
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -751,6 +904,24 @@ spritelayout layout_house_detached_fence3 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_detached_fence3_snow {
@@ -794,6 +965,24 @@ spritelayout layout_house_detached_fence3_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_detached_fence1_snow, [
@@ -830,6 +1019,10 @@ switch (FEAT_HOUSES, SELF, switch_house_detached_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP((random_bits>>4)%4, 3),
 	STORE_TEMP((random_bits>>5)%tree_setcount, 5),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_detached_0;
@@ -958,6 +1151,24 @@ spritelayout layout_house_bungalow_fence1 {
 	childsprite {
 		sprite: sprites_hedgesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_bungalow_fence1_snow {
@@ -997,6 +1208,24 @@ spritelayout layout_house_bungalow_fence1_snow {
 	childsprite {
 		sprite: sprites_hedgesgaps_4animframe_front_snow(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_bungalow_fence2 {
@@ -1024,6 +1253,24 @@ spritelayout layout_house_bungalow_fence2 {
 	childsprite {
 		sprite: sprites_woodfencesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_bungalow_fence2_snow {
@@ -1050,6 +1297,24 @@ spritelayout layout_house_bungalow_fence2_snow {
 	}
 	childsprite {
 		sprite: sprites_woodfencesgaps_4animframe_front(max(0, animation_frame-1));
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -1086,6 +1351,24 @@ spritelayout layout_house_bungalow_fence3 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_bungalow_fence3_snow {
@@ -1120,6 +1403,24 @@ spritelayout layout_house_bungalow_fence3_snow {
 		sprite: sprites_wallsgaps_4animframe_front(max(0, animation_frame-1));
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -1156,6 +1457,10 @@ switch (FEAT_HOUSES, SELF, switch_house_bungalow_constr, [
 	STORE_TEMP(random_bits%4, 1),
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP((random_bits>>4)%4, 3),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_detached_0;
@@ -1274,6 +1579,24 @@ spritelayout layout_house_semidetached_fences1 {
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_semidetached_fences1_snow {
@@ -1297,6 +1620,24 @@ spritelayout layout_house_semidetached_fences1_snow {
 	}
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -1326,6 +1667,24 @@ spritelayout layout_house_semidetached_fences2 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_semidetached_fences2_snow {
@@ -1354,6 +1713,24 @@ spritelayout layout_house_semidetached_fences2_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_semidetached_fences1_snow, [
@@ -1380,6 +1757,10 @@ switch (FEAT_HOUSES, SELF, switch_house_semidetached_fences, [
 switch (FEAT_HOUSES, SELF, switch_house_semidetached_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP(random_bits%3, 3),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_semidetached_0;
@@ -1496,6 +1877,24 @@ spritelayout layout_house_2020shouse {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_2020shouse_snow {
@@ -1517,6 +1916,24 @@ spritelayout layout_house_2020shouse_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_2020shouse_snow, [
@@ -1527,6 +1944,10 @@ switch (FEAT_HOUSES, SELF, switch_house_2020shouse_snow, [
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_2020shouse_constr, [
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_2020shouse_0;
@@ -1670,6 +2091,24 @@ spritelayout layout_house_1990shouse_fences1 {
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_1990shouse_fences1_snow {
@@ -1693,6 +2132,24 @@ spritelayout layout_house_1990shouse_fences1_snow {
 	}
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -1722,6 +2179,24 @@ spritelayout layout_house_1990shouse_fences2 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_1990shouse_fences2_snow {
@@ -1749,6 +2224,24 @@ spritelayout layout_house_1990shouse_fences2_snow {
 		sprite: sprites_walls_4animframe_front(max(0, animation_frame-1));
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -1785,6 +2278,10 @@ switch (FEAT_HOUSES, SELF, switch_house_1990shouse_constr, [
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_1990shouse_random, [
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	STORE_TEMP(random_bits%4, 1)
 ]) {
 	switch_house_1990shouse_constr;
@@ -1888,6 +2385,24 @@ spritelayout layout_house_1960sdetached_fences1 {
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_1960sdetached_fences1_snow {
@@ -1908,6 +2423,24 @@ spritelayout layout_house_1960sdetached_fences1_snow {
 	}
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -1934,6 +2467,24 @@ spritelayout layout_house_1960sdetached_fences2 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_1960sdetached_fences2_snow {
@@ -1958,6 +2509,24 @@ spritelayout layout_house_1960sdetached_fences2_snow {
 		sprite: sprites_walls_4animframe_front(max(0, animation_frame-1));
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -1994,6 +2563,10 @@ switch (FEAT_HOUSES, SELF, switch_house_1960sdetached_constr, [
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_1960sdetached_random, [
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	STORE_TEMP(random_bits%2, 1)
 ]) {
 	switch_house_1960sdetached_constr;
@@ -2153,6 +2726,24 @@ spritelayout layout_house_terrace_fences1 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_terrace_fences1_snow {
@@ -2178,6 +2769,24 @@ spritelayout layout_house_terrace_fences1_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_terrace_fences2 {
@@ -2199,6 +2808,24 @@ spritelayout layout_house_terrace_fences2 {
 	childsprite {
 		sprite: sprites_woodfences_12animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_terrace_fences2_snow {
@@ -2219,6 +2846,24 @@ spritelayout layout_house_terrace_fences2_snow {
 	}
 	childsprite {
 		sprite: sprites_woodfences_12animframe_front(max(0, animation_frame-1));
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -2246,6 +2891,10 @@ switch (FEAT_HOUSES, SELF, switch_house_terrace_fences, [
 switch (FEAT_HOUSES, SELF, switch_house_terrace_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP(random_bits%3, 3),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_terrace_0;
@@ -2307,6 +2956,24 @@ spritelayout layout_house_terraceshops {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: LOAD_TEMP(3);
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_terraceshops_snow {
@@ -2337,6 +3004,24 @@ spritelayout layout_house_terraceshops_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: LOAD_TEMP(3);
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_terraceshops_snow, [
@@ -2349,6 +3034,10 @@ switch (FEAT_HOUSES, SELF, switch_house_terraceshops_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_terraceshops_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP(recolour_shopfronts + (random_bits>>3)%8, 3),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_terrace_0;
@@ -2494,6 +3183,24 @@ spritelayout layout_house_terrace2_fences1 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_terrace2_fences1_snow {
@@ -2519,6 +3226,24 @@ spritelayout layout_house_terrace2_fences1_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_terrace2_fences2 {
@@ -2540,6 +3265,24 @@ spritelayout layout_house_terrace2_fences2 {
 	childsprite {
 		sprite: sprites_woodfences_12animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_terrace2_fences2_snow {
@@ -2560,6 +3303,24 @@ spritelayout layout_house_terrace2_fences2_snow {
 	}
 	childsprite {
 		sprite: sprites_woodfences_12animframe_front(max(0, animation_frame-1));
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -2587,6 +3348,10 @@ switch (FEAT_HOUSES, SELF, switch_house_terrace2_fences, [
 switch (FEAT_HOUSES, SELF, switch_house_terrace2_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP(random_bits%3, 3),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_terrace_0;
@@ -2690,6 +3455,24 @@ spritelayout layout_house_workerscottages_fences1 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_workerscottages_fences1_snow {
@@ -2715,6 +3498,24 @@ spritelayout layout_house_workerscottages_fences1_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_workerscottages_fences2 {
@@ -2736,6 +3537,24 @@ spritelayout layout_house_workerscottages_fences2 {
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_workerscottages_fences2_snow {
@@ -2756,6 +3575,24 @@ spritelayout layout_house_workerscottages_fences2_snow {
 	}
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -2783,6 +3620,10 @@ switch (FEAT_HOUSES, SELF, switch_house_workerscottages_fences, [
 switch (FEAT_HOUSES, SELF, switch_house_workerscottages_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP(random_bits%3, 3),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_terrace_0;
@@ -2862,6 +3703,24 @@ spritelayout layout_house_slums {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_slums_snow {
@@ -2877,6 +3736,24 @@ spritelayout layout_house_slums_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_slums_snow, [
@@ -2889,6 +3766,10 @@ switch (FEAT_HOUSES, SELF, switch_house_slums_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_slums_constr, [
 	STORE_TEMP(random_bits%2, 1),
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_terrace_0;
@@ -3004,6 +3885,24 @@ spritelayout layout_house_2020sterrace {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_2020sterrace_snow {
@@ -3025,6 +3924,24 @@ spritelayout layout_house_2020sterrace_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_2020sterrace_snow, [
@@ -3035,6 +3952,10 @@ switch (FEAT_HOUSES, SELF, switch_house_2020sterrace_snow, [
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_2020sterrace_constr, [
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_2020sterrace_0;
@@ -3162,6 +4083,24 @@ spritelayout layout_house_1990sterrace_fences1 {
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_1990sterrace_fences1_snow {
@@ -3185,6 +4124,24 @@ spritelayout layout_house_1990sterrace_fences1_snow {
 	}
 	childsprite {
 		sprite: sprites_woodfences_4animframe_front(max(0, animation_frame-1));
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -3214,6 +4171,24 @@ spritelayout layout_house_1990sterrace_fences2 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_1990sterrace_fences2_snow {
@@ -3241,6 +4216,24 @@ spritelayout layout_house_1990sterrace_fences2_snow {
 		sprite: sprites_walls_4animframe_front(max(0, animation_frame-1));
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
 	}
 }
 
@@ -3277,6 +4270,10 @@ switch (FEAT_HOUSES, SELF, switch_house_1990sterrace_constr, [
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_1990sterrace_random, [
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	STORE_TEMP(random_bits%2, 1)
 ]) {
 	switch_house_1990sterrace_constr;
@@ -3440,6 +4437,24 @@ spritelayout layout_house_tallterrace {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_tallterrace_snow {
@@ -3468,6 +4483,24 @@ spritelayout layout_house_tallterrace_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_tallterrace_snow, [
@@ -3479,6 +4512,10 @@ switch (FEAT_HOUSES, SELF, switch_house_tallterrace_snow, [
 
 switch (FEAT_HOUSES, SELF, switch_house_tallterrace_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_tallterrace_0;
@@ -3543,6 +4580,24 @@ spritelayout layout_house_tallterraceshops {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: LOAD_TEMP(3);
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_tallterraceshops_snow {
@@ -3576,6 +4631,24 @@ spritelayout layout_house_tallterraceshops_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: LOAD_TEMP(3);
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_tallterraceshops_snow, [
@@ -3588,6 +4661,10 @@ switch (FEAT_HOUSES, SELF, switch_house_tallterraceshops_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_tallterraceshops_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP(recolour_shopfronts + (random_bits>>3)%8, 3),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_tallterrace_0;
@@ -3731,6 +4808,24 @@ spritelayout layout_house_oldtalltenements {
 		palette: 0;
 		yoffset: 64;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_oldtalltenements_snow {
@@ -3753,6 +4848,24 @@ spritelayout layout_house_oldtalltenements_snow {
 		palette: 0;
 		yoffset: 64;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_oldtalltenements_snow, [
@@ -3763,6 +4876,10 @@ switch (FEAT_HOUSES, SELF, switch_house_oldtalltenements_snow, [
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_oldtalltenements_constr, [
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_oldtalltenements_0;
@@ -3843,6 +4960,24 @@ spritelayout layout_house_oldtalltenementsshops {
 		palette: LOAD_TEMP(3);
 		yoffset: 64;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_oldtalltenementsshops_snow {
@@ -3871,6 +5006,24 @@ spritelayout layout_house_oldtalltenementsshops_snow {
 		palette: LOAD_TEMP(3);
 		yoffset: 64;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_oldtalltenementsshops_snow, [
@@ -3883,6 +5036,10 @@ switch (FEAT_HOUSES, SELF, switch_house_oldtalltenementsshops_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_oldtalltenementsshops_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP(recolour_shopfronts + (random_bits>>3)%8, 3),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_oldtalltenements_0;
@@ -4005,6 +5162,24 @@ spritelayout layout_house_tallterrace2 {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_tallterrace2_snow {
@@ -4033,6 +5208,24 @@ spritelayout layout_house_tallterrace2_snow {
 		recolour_mode: RECOLOUR_REMAP;
 		palette: 0;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_tallterrace2_snow, [
@@ -4044,6 +5237,10 @@ switch (FEAT_HOUSES, SELF, switch_house_tallterrace2_snow, [
 
 switch (FEAT_HOUSES, SELF, switch_house_tallterrace2_constr, [
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_tallterrace_0;
@@ -4169,6 +5366,24 @@ spritelayout layout_house_georgiantallterrace {
 		palette: 0;
 		yoffset: 64;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_georgiantallterrace_snow {
@@ -4191,6 +5406,24 @@ spritelayout layout_house_georgiantallterrace_snow {
 		palette: 0;
 		yoffset: 64;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_georgiantallterrace_snow, [
@@ -4201,6 +5434,10 @@ switch (FEAT_HOUSES, SELF, switch_house_georgiantallterrace_snow, [
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_georgiantallterrace_constr, [
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_oldtalltenements_0;
@@ -4550,6 +5787,24 @@ spritelayout layout_house_1990sflats {
 		yextent: 16;
 		zextent: 56;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_1990sflats_snow {
@@ -4568,6 +5823,24 @@ spritelayout layout_house_1990sflats_snow {
 		yextent: 16;
 		zextent: 56;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_1990sflats_snow, [
@@ -4580,6 +5853,10 @@ switch (FEAT_HOUSES, SELF, switch_house_1990sflats_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_1990sflats_constr, [
 	STORE_TEMP(random_bits%2, 1),
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_oldtalltenements_0;
@@ -4662,6 +5939,24 @@ spritelayout layout_house_2020sflats {
 		yextent: 16;
 		zextent: 64;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_2020sflats_snow {
@@ -4680,6 +5975,24 @@ spritelayout layout_house_2020sflats_snow {
 		yextent: 16;
 		zextent: 64;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_2020sflats_snow, [
@@ -4692,6 +6005,10 @@ switch (FEAT_HOUSES, SELF, switch_house_2020sflats_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_2020sflats_constr, [
 	STORE_TEMP(random_bits%2, 1),
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_oldtalltenements_0;
@@ -5891,6 +7208,24 @@ spritelayout layout_house_victorianwarehouse {
 	childsprite {
 		sprite: sprites_chainfencesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_victorianwarehouse_snow {
@@ -5921,6 +7256,24 @@ spritelayout layout_house_victorianwarehouse_snow {
 	childsprite {
 		sprite: sprites_chainfencesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_victorianwarehouse_snow, [
@@ -5933,6 +7286,10 @@ switch (FEAT_HOUSES, SELF, switch_house_victorianwarehouse_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_victorianwarehouse_constr, [
 	STORE_TEMP(random_bits%4, 1),
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_warehouse_0;
@@ -6093,6 +7450,24 @@ spritelayout layout_house_postwarwarehouse {
 	childsprite {
 		sprite: sprites_chainfencesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_postwarwarehouse_snow {
@@ -6123,6 +7498,24 @@ spritelayout layout_house_postwarwarehouse_snow {
 	childsprite {
 		sprite: sprites_chainfencesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_postwarwarehouse_snow, [
@@ -6135,6 +7528,10 @@ switch (FEAT_HOUSES, SELF, switch_house_postwarwarehouse_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_postwarwarehouse_constr, [
 	STORE_TEMP(random_bits%4, 1),
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_warehouse_0;
@@ -6268,6 +7665,24 @@ spritelayout layout_house_modernwarehouse {
 	childsprite {
 		sprite: sprites_chainfencesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_modernwarehouse_snow {
@@ -6298,6 +7713,24 @@ spritelayout layout_house_modernwarehouse_snow {
 	childsprite {
 		sprite: sprites_chainfencesgaps_4animframe_front(max(0, animation_frame-1));
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_modernwarehouse_snow, [
@@ -6310,6 +7743,10 @@ switch (FEAT_HOUSES, SELF, switch_house_modernwarehouse_snow, [
 switch (FEAT_HOUSES, SELF, switch_house_modernwarehouse_constr, [
 	STORE_TEMP(random_bits%4, 1),
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_warehouse_0;
@@ -7928,6 +9365,24 @@ spritelayout layout_house_garages {
 		yextent: 16;
 		zextent: 20;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 spritelayout layout_house_garages_snow {
@@ -7946,6 +9401,24 @@ spritelayout layout_house_garages_snow {
 		yextent: 16;
 		zextent: 20;
 	}
+	building {
+		sprite: sprites_fnd_brick_stairs_se_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(17);
+	}
+	building {
+		sprite: sprites_fnd_brick_stairs_sw_snow(LOAD_TEMP(16));
+		recolour_mode: RECOLOUR_REMAP;
+		palette: recolour_identity;
+		xextent: 16;
+		yextent: 16;
+		zextent: 1;
+		hide_sprite: LOAD_TEMP(18);
+	}
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_garages_snow, [
@@ -7956,6 +9429,10 @@ switch (FEAT_HOUSES, SELF, switch_house_garages_snow, [
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_garages_constr, [
+	STORE_TEMP(nearby_tile_slope(0, 0), 21),
+	STORE_TEMP(max(0, min(13, LOAD_TEMP(21) - 1)), 16),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 6) != 6 && (nearby_tile_class(0, 1) == TILE_CLASS_ROAD || nearby_tile_class(0, 1) == TILE_CLASS_STATION)), 17),
+	STORE_TEMP(!(LOAD_TEMP(21) >= 1 && LOAD_TEMP(21) <= 14 && (LOAD_TEMP(21) & 3) != 3 && (nearby_tile_class(1, 0) == TILE_CLASS_ROAD || nearby_tile_class(1, 0) == TILE_CLASS_STATION)), 18),
 	construction_state
 ]) {
 	0: layout_house_garages_0;

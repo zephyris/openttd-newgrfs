@@ -1,0 +1,33 @@
+//Intelligent road-facing foundation overlays (drawn in addition to vanilla OpenTTD foundations)
+//Applied to front-facing (SE and SW) edges only, where the retaining wall faces the camera.
+//Each edge has its own 14-slope spriteset (normal + snow), indexed 0..13 by LOAD_TEMP(16).
+//TEMP(16): slope row index 0..13 (clamped nearby_tile_slope(0,0) - 1)
+//TEMP(17): hide_SE (1=hidden, 0=visible when road at (0,1) and SE edge not level)
+//TEMP(18): hide_SW (1=hidden, 0=visible when road at (1,0) and SW edge not level)
+
+//Brick/stone stairs + arches + walkway + railing overlay (margin m=8 at 1x, 32 at 4x)
+spriteset (sprites_fnd_brick_stairs_se) {
+	template_pb_fnd_overlay_edge_14(3, 8, 1, "../foundations/brick_stairs_single_8bpp.1x.png")
+}
+alternative_sprites(sprites_fnd_brick_stairs_se, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) {
+	template_pb_fnd_overlay_edge_14(3, 8, 4, "../foundations/brick_stairs_single_8bpp.4x.png")
+}
+spriteset (sprites_fnd_brick_stairs_se_snow) {
+	template_pb_fnd_overlay_edge_14(3, 8, 1, "../foundations/brick_stairs_single_snow_8bpp.1x.png")
+}
+alternative_sprites(sprites_fnd_brick_stairs_se_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) {
+	template_pb_fnd_overlay_edge_14(3, 8, 4, "../foundations/brick_stairs_single_snow_8bpp.4x.png")
+}
+
+spriteset (sprites_fnd_brick_stairs_sw) {
+	template_pb_fnd_overlay_edge_14(0, 8, 1, "../foundations/brick_stairs_single_8bpp.1x.png")
+}
+alternative_sprites(sprites_fnd_brick_stairs_sw, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) {
+	template_pb_fnd_overlay_edge_14(0, 8, 4, "../foundations/brick_stairs_single_8bpp.4x.png")
+}
+spriteset (sprites_fnd_brick_stairs_sw_snow) {
+	template_pb_fnd_overlay_edge_14(0, 8, 1, "../foundations/brick_stairs_single_snow_8bpp.1x.png")
+}
+alternative_sprites(sprites_fnd_brick_stairs_sw_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) {
+	template_pb_fnd_overlay_edge_14(0, 8, 4, "../foundations/brick_stairs_single_snow_8bpp.4x.png")
+}

@@ -243,3 +243,26 @@ template template_constructionoverlay12view_short(x, y, z) {
 	template_empty()
 	template_empty()
 }
+
+//Sloped foundation overlay templates (14 simple non-flat slopes x 4 rotations, with 1x margin m)
+//Aligns pixelbuilding z=32 (4x) / z=8 (1x) with OpenTTD's raised vanilla-foundation tile surface (z=0 of house).
+//Pixelbuilding columns: col 0 = SW, col 1 = NW, col 2 = NE, col 3 = SE.
+template template_pb_fnd_overlay_col_row(col, row, m, z, filename) {
+	[ col*(64+2*m)*z, row*(64+2*m)*z, (64+2*m)*z, (64+2*m)*z, (-31-m)*z, (40-64-m)*z, NOCROP, filename ]
+}
+template template_pb_fnd_overlay_edge_14(col, m, z, filename) {
+	template_pb_fnd_overlay_col_row(col,  0, m, z, filename)
+	template_pb_fnd_overlay_col_row(col,  1, m, z, filename)
+	template_pb_fnd_overlay_col_row(col,  2, m, z, filename)
+	template_pb_fnd_overlay_col_row(col,  3, m, z, filename)
+	template_pb_fnd_overlay_col_row(col,  4, m, z, filename)
+	template_pb_fnd_overlay_col_row(col,  5, m, z, filename)
+	template_pb_fnd_overlay_col_row(col,  6, m, z, filename)
+	template_pb_fnd_overlay_col_row(col,  7, m, z, filename)
+	template_pb_fnd_overlay_col_row(col,  8, m, z, filename)
+	template_pb_fnd_overlay_col_row(col,  9, m, z, filename)
+	template_pb_fnd_overlay_col_row(col, 10, m, z, filename)
+	template_pb_fnd_overlay_col_row(col, 11, m, z, filename)
+	template_pb_fnd_overlay_col_row(col, 12, m, z, filename)
+	template_pb_fnd_overlay_col_row(col, 13, m, z, filename)
+}
