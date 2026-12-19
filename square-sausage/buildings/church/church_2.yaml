@@ -1,0 +1,468 @@
+output_prefix: church_2
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+  glass_2: 0xB5..0xBC;0x88..0x8F;0x50..0x57
+textures:
+  wall_1: stone
+  wall_2: stone
+  roof_1: tiles
+  roof_2: tiles
+  woodwork: wood
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 36
+  y: 0
+  w: 8
+  d: 64
+  material: concrete
+  snow: false
+objects:
+- type: group
+  name: navel
+  x: 4
+  y: 0
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 16
+    z: 0
+    w: 56
+    d: 32
+    h: 44
+    material: wall_1
+    windows: w
+    window_width: 5;6
+    window_style: uk_church
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8;8
+  - type: parapet_pitched_roof
+    x: 0
+    y: 16
+    z: 44
+    w: 56
+    d: 32
+    pitch: 2
+    orientation: x
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: storey
+    x: -2
+    y: 24
+    z: 0
+    w: 60
+    d: 16
+    h: 64
+    material: wall_1
+    windows: 0;w
+    window_width: 5;12
+    window_style: uk_church
+    window_height: 0.8
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass_2
+    feature_spacing: 16
+  - type: parapet_pitched_roof
+    x: -2
+    y: 24
+    z: 64
+    w: 60
+    d: 16
+    pitch: '2:1'
+    orientation: x
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: storey
+    x: 24
+    y: 4
+    z: 0
+    w: 24
+    d: 56
+    h: 44
+    material: wall_1
+    windows: w,d,w;w
+    window_width: 5,8,5;8
+    window_style: uk_church
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: parapet_pitched_roof
+    x: 24
+    y: 4
+    z: 44
+    w: 24
+    d: 56
+    pitch: '2:1'
+    orientation: y
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: fence
+    x: 0,24,24
+    y: 47,47,60
+    z: 48
+    post_spacing: 2
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: roof_2
+  - type: fence
+    x: 0,24,24
+    y: 16,16,4
+    z: 48
+    post_spacing: 2
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: roof_2
+  - type: fence
+    x: 48,48,56
+    y: 60,47,47
+    z: 48
+    post_spacing: 2
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: roof_2
+  - type: fence
+    x: 48,48,56
+    y: 4,16,16
+    z: 48
+    post_spacing: 2
+    post_width: 2
+    panel: false
+    material: wall_1
+    rails: 1
+    rail_height: 2
+    rail_material: roof_2
+  - type: group
+    name: butress
+    x: -1
+    y: 12
+    z: 0
+    x_repeat_count: 8
+    x_repeat_distance: 8
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      w: 2
+      d: 4
+      h: 28
+      material: wall_1
+    - type: single_slope_roof
+      x: 0
+      y: 0
+      z: 28
+      w: 2
+      d: 4
+      pitch: '1:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: roof_2
+      raised_edge: SW
+  - type: group
+    name: butress
+    x: -1
+    y: 48
+    z: 0
+    x_repeat_count: 8
+    x_repeat_distance: 8
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      w: 2
+      d: 4
+      h: 28
+      material: wall_1
+    - type: single_slope_roof
+      x: 0
+      y: 0
+      z: 28
+      w: 2
+      d: 4
+      pitch: '1:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: roof_2
+      raised_edge: NE
+- type: group
+  name: tower
+  x: 40
+  y: 24
+  z: 0
+  objects:
+  - type: block
+    x: -2
+    y: -2
+    z: 0
+    w: 20
+    d: 20
+    h: 112
+    material: wall_1
+    chamfer: all
+    chamfer_size: 1
+  - type: storey
+    x: -2
+    y: -2
+    z: 112
+    w: 20
+    d: 20
+    h: 24
+    windows: 0,w,w,0
+    glass_material: woodwork
+    window_style: uk_church
+    window_height: 0.9
+    surround_material: wall_2
+    material: wall_1
+    feature_spacing: 4
+    window_width: 4
+    chamfer: all
+    chamfer_size: 1
+  - type: block
+    x: -2
+    y: -2
+    z: 136
+    w: 20
+    d: 20
+    h: 8
+    material: wall_1
+    chamfer: all
+    chamfer_size: 1
+  - type: block
+    x: -2
+    y: -2
+    z: 144
+    w: 20
+    d: 20
+    h: 4
+    material: wall_2
+    chamfer: all
+    chamfer_size: 1
+  - type: flat_parapet_roof
+    x: -2
+    y: -2
+    z: 148
+    w: 20
+    d: 20
+    wall_material: wall_1
+    roof_material: roof_1
+    parapet_height: 8
+    parapet_thickness: 2
+  - type: group
+    name: merlons_sw_ne
+    x: 4
+    y: -2
+    z: 156
+    x_repeat_count: 2
+    x_repeat_distance: 5
+    y_repeat_count: 2
+    y_repeat_distance: 18
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 3
+      d: 2
+      h: 4
+      material: wall_1
+  - type: group
+    name: merlons_nw_se
+    x: -2
+    y: 4
+    z: 156
+    x_repeat_count: 2
+    x_repeat_distance: 18
+    y_repeat_count: 2
+    y_repeat_distance: 5
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 2
+      d: 3
+      h: 4
+      material: wall_1
+  - type: pitched_roof
+    x: 0
+    y: 0
+    z: 148
+    w: 16
+    d: 16
+    pitch: 1
+    orientation: y
+    roof_material: roof_1
+    wall_material: wall_1
+    end1: full_hip
+    end2: full_hip
+  - type: group
+    name: butress
+    x: 0
+    y: 16
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 14
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      w: 2
+      d: 4
+      h: 108
+      material: wall_1
+    - type: single_slope_roof
+      x: 0
+      y: 0
+      z: 108
+      w: 2
+      d: 4
+      pitch: '1:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: roof_2
+      raised_edge: NE
+  - type: group
+    name: butress
+    x: 0
+    y: -4
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 14
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      w: 2
+      d: 4
+      h: 108
+      material: wall_1
+    - type: single_slope_roof
+      x: 0
+      y: 0
+      z: 108
+      w: 2
+      d: 4
+      pitch: '1:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: roof_2
+      raised_edge: SW
+  - type: group
+    name: butress
+    x: -4
+    y: 0
+    z: 0
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      w: 4
+      d: 2
+      h: 108
+      material: wall_1
+    - type: single_slope_roof
+      x: 0
+      y: 0
+      z: 108
+      w: 4
+      d: 2
+      pitch: '1:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: roof_2
+      raised_edge: SE
+    y_repeat_count: 2
+    y_repeat_distance: 14
+  - type: group
+    name: butress
+    x: 16
+    y: 0
+    z: 0
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      w: 4
+      d: 2
+      h: 108
+      material: wall_1
+    - type: single_slope_roof
+      x: 0
+      y: 0
+      z: 108
+      w: 4
+      d: 2
+      pitch: '1:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: roof_2
+      raised_edge: NW
+    y_repeat_count: 2
+    y_repeat_distance: 14
+  - type: group
+    name: tower_pinnacles
+    x: -2
+    y: -2
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 16
+    y_repeat_count: 2
+    y_repeat_distance: 16
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 156
+      w: 4
+      d: 4
+      h: 8
+      material: wall_1
+      chamfer: all
+      chamfer_size: 1
+    - type: chamfered_roof
+      x: 0
+      y: 0
+      z: 164
+      w: 4
+      d: 4
+      pitch: '4:1'
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 0
+      fascia: true
+      fascia_material: roof_2
+      chamfer: all
+      chamfer_size: 1

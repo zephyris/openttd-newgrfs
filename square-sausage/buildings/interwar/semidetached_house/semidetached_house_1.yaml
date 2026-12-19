@@ -98,7 +98,7 @@ objects:
     d: 24
     h: 24
     material: wall_1
-    windows: w,w,w,w;0,w,0;w,0,w,w,0,w;0,w,0
+    windows: w,w,w,w;0,w,0;w,w,w,w;0,w,0
     window_width: 6;4;6;4
     window_style: uk_victorian_sash
     surround_material: wall_2
@@ -172,7 +172,7 @@ objects:
       chamfer: S,W
       chamfer_size: 3
       gables: NE
-      pitch: '1:1'
+      pitch: '2:1'
       overhang: 0.5
       thickness: 2
       fascia: false

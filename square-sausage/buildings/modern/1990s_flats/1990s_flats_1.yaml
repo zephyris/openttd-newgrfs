@@ -62,7 +62,7 @@ objects:
     h: 24
     material: wall_1
     windows: w,w,0,0,w,w;0,w,w,0;w,w,d,w,w,w;0,w,w,0
-    window_width: 6;4;6;4
+    window_width: 6;4;6,2,6,6,2,6;4
     door_width: 5
     window_style: uk_upvc
     frame_material: woodwork
@@ -76,7 +76,7 @@ objects:
     d: 36
     h: 24
     material: wall_1
-    windows: w,w,0,0,w,w;0,w,w,0;w,w,w,w,w,w;0,w,w,0
+    windows: w,w,0,0,w,w;0,w,w,0;w,0,w,w,0,w;0,w,w,0
     window_width: 6;4;6;4
     window_style: uk_upvc
     frame_material: woodwork
@@ -92,7 +92,7 @@ objects:
     z_repeat_count: 2
     z_repeat_distance: 24
     material: wall_2
-    windows: w,w,0,0,w,w;0,w,w,0;w,w,w,w,w,w;0,w,w,0
+    windows: w,w,0,0,w,w;0,w,w,0;w,0,w,w,0,w;0,w,w,0
     window_width: 6;4;6;4
     window_style: uk_upvc
     frame_material: woodwork
@@ -178,7 +178,7 @@ objects:
     wall_material: wall_2
   - type: fence
     x: 2,14
-    y: 36.8,36.8
+    y: 36,36
     z: 24
     h: 4
     post_spacing: 4
@@ -192,7 +192,7 @@ objects:
     material: metalwork
   - type: fence
     x: 34,46
-    y: 36.8,36.8
+    y: 36,36
     z: 24
     h: 4
     post_spacing: 4

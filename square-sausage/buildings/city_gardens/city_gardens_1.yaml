@@ -59,7 +59,7 @@ objects:
   z: 0
   h: 16
   post_spacing: 8
-  post_width: 2
+  post_width: 4
   post_height: 11
   panel: true
   rails: 1
@@ -108,7 +108,7 @@ objects:
     z: 0
     w: 11
     d: 10
-    h: 12
+    h: 16
     material: wall_2
     windows: 0;0;0;d
     door_width: 4
@@ -119,7 +119,7 @@ objects:
   - type: pitched_roof
     x: 0
     y: 0
-    z: 12
+    z: 16
     w: 11
     d: 10
     pitch: '1:1'
@@ -143,18 +143,18 @@ objects:
   - type: block
     x: 0
     y: 0
-    z: 2
+    z: 4
     w: 8
-    d: 3
+    d: 4
     h: 2
     material: woodwork
   - type: block
     x: 0
     y: 0
-    z: 4
+    z: 6
     w: 8
     d: 1
-    h: 4
+    h: 8
     material: woodwork
   - type: line
     x: -0.5,-0.5,-0.5,-0.5

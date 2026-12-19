@@ -46,7 +46,7 @@ objects:
     z_repeat_count: 4
     z_repeat_distance: 24
     material: wall_1
-    windows: w,w,w,w,w,w,w;w,w,w;0;w,w,w
+    windows: w,w,0,w,0,w,w;w,w,w;0;w,w,w
     window_width: 7
     window_style: uk_aluminium
     frame_material: woodwork
@@ -128,7 +128,7 @@ objects:
     z_repeat_count: 5
     z_repeat_distance: 24
     material: wall_1
-    windows: w,w,w,w,w,w,w;w,w,w;w,w,w,w,w,w,w;w,w,w
+    windows: w,w,w,w,w,w,w;w,w,w;w,w,0,w,w,w,w;w,w,w
     window_width: 5
     window_style: uk_upvc
     surround_material: wall_2

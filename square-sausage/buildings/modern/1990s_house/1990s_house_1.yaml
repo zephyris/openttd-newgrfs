@@ -130,23 +130,12 @@ objects:
     material: wall_1
     windows: 0;w;w,w;w
     window_width: 6;5;5;5
-    window_height: 9
+    window_height: 14
     vertical_offset: 4
     window_style: uk_aluminium
     frame_material: woodwork
     glass_material: glass
     feature_spacing: 7
-  - type: single_slope_roof
-    x: 10
-    y: -8
-    z: 14
-    w: 14
-    d: 8
-    pitch: '0.4'
-    raised_edge: SW
-    roof_material: glass
-    wall_material: woodwork
-    overhang: 0.5
   - type: vertical_cylinder
     x: 0.5
     y: 24.3
@@ -167,6 +156,7 @@ objects:
     z: 20
     w: 14
     d: 8
+    pitch: '1:1'
 - type: group
   name: Front double garage
   x: 30

@@ -29,7 +29,7 @@ objects:
     d: 40
     h: 24
     material: wall_2
-    windows: w,w,w,w,w,w,w;w,d,w,w,w;w,w,w,d,w,w,w;w,w,w,w,w
+    windows: w,w,w,w,w,w,w;0,d,w,w,w;w,w,w,d,w,w,w;0,w,w,w,w
     window_width: 6
     door_width: 6
     window_style: uk_aluminium
@@ -44,7 +44,7 @@ objects:
     d: 16
     h: 24
     material: wall_2
-    windows: w,w,d,w,w;w,w;0;w,w
+    windows: w,w,d,w,w;w,w;0;w,0
     window_width: 6
     door_width: 6
     window_style: uk_aluminium
@@ -67,7 +67,7 @@ objects:
       d: 40
       h: 24
       material: wall_1
-      windows: w,w,w,w,w,w,w;w,w,w,w,w;w,w,w,w,w,w,w;w,w,w,w,w
+      windows: w,w,w,w,w,w,w;0,w,w,w,w;w,w,w,0,w,w,w;0,w,w,w,w
       window_width: 6
       window_style: uk_aluminium
       surround_material: wall_2
@@ -82,7 +82,7 @@ objects:
       d: 16
       h: 24
       material: wall_1
-      windows: w,w,w,w,w;w,w;0;w,w
+      windows: w,w,w,w,w;w,w;0;w,0
       window_width: 6
       window_style: uk_aluminium
       surround_material: wall_2
@@ -212,12 +212,12 @@ objects:
       material: roof_1
   - type: vertical_cylinder
     x: -0.5
-    y: 3
+    y: 2
     z: 0
     radius: 0.4
     h: 121
     y_repeat_count: 2
-    y_repeat_distance: 50
+    y_repeat_distance: 53
     material: metalwork
   - type: vertical_cylinder
     x: 56.5

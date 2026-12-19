@@ -8335,15 +8335,39 @@ item(FEAT_HOUSES, item_house_superstore2x2, 120, HOUSE_SIZE_2X2) {
 	}
 }
 
-//Church
-spriteset (sprites_ground_church, "../buildings/church/church_1_ground_8bpp.1x.png") { template_pb_tile(0, 0, 1) }
-alternative_sprites(sprites_ground_church, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../buildings/church/church_1_ground_8bpp.4x.png") { template_pb_tile(0, 0, 4) }
-spriteset (sprites_ground_church_snow, "../buildings/church/church_1_ground_snow_8bpp.1x.png") { template_pb_tile(0, 0, 1) }
-alternative_sprites(sprites_ground_church_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../buildings/church/church_1_ground_snow_8bpp.4x.png") { template_pb_tile(0, 0, 4) }
-spriteset (sprites_house_church, "../buildings/church/church_1_8bpp.1x.png") { template_pb_overlay_mid(0, 0, 1) }
-alternative_sprites(sprites_house_church, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../buildings/church/church_1_8bpp.4x.png") { template_pb_overlay_mid(0, 0, 4) }
-spriteset (sprites_house_church_snow, "../buildings/church/church_1_snow_8bpp.1x.png") { template_pb_overlay_mid(0, 0, 1) }
-alternative_sprites(sprites_house_church_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../buildings/church/church_1_snow_8bpp.4x.png") { template_pb_overlay_mid(0, 0, 4) }
+//Church (2 variants: spire & square tower, each with 2 east-facing orientations)
+spriteset (sprites_ground_church) {
+	template_pb_tile_file(0, 0, 1, "../buildings/church/church_1_ground_8bpp.1x.png")
+	template_pb_tile_file(0, 0, 1, "../buildings/church/church_2_ground_8bpp.1x.png")
+}
+alternative_sprites(sprites_ground_church, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) {
+	template_pb_tile_file(0, 0, 4, "../buildings/church/church_1_ground_8bpp.4x.png")
+	template_pb_tile_file(0, 0, 4, "../buildings/church/church_2_ground_8bpp.4x.png")
+}
+spriteset (sprites_ground_church_snow) {
+	template_pb_tile_file(0, 0, 1, "../buildings/church/church_1_ground_snow_8bpp.1x.png")
+	template_pb_tile_file(0, 0, 1, "../buildings/church/church_2_ground_snow_8bpp.1x.png")
+}
+alternative_sprites(sprites_ground_church_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) {
+	template_pb_tile_file(0, 0, 4, "../buildings/church/church_1_ground_snow_8bpp.4x.png")
+	template_pb_tile_file(0, 0, 4, "../buildings/church/church_2_ground_snow_8bpp.4x.png")
+}
+spriteset (sprites_house_church) {
+	template_pb_overlay_mid_file(0, 0, 1, "../buildings/church/church_1_8bpp.1x.png")
+	template_pb_overlay_mid_file(0, 0, 1, "../buildings/church/church_2_8bpp.1x.png")
+}
+alternative_sprites(sprites_house_church, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) {
+	template_pb_overlay_mid_file(0, 0, 4, "../buildings/church/church_1_8bpp.4x.png")
+	template_pb_overlay_mid_file(0, 0, 4, "../buildings/church/church_2_8bpp.4x.png")
+}
+spriteset (sprites_house_church_snow) {
+	template_pb_overlay_mid_file(0, 0, 1, "../buildings/church/church_1_snow_8bpp.1x.png")
+	template_pb_overlay_mid_file(0, 0, 1, "../buildings/church/church_2_snow_8bpp.1x.png")
+}
+alternative_sprites(sprites_house_church_snow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP) {
+	template_pb_overlay_mid_file(0, 0, 4, "../buildings/church/church_1_snow_8bpp.4x.png")
+	template_pb_overlay_mid_file(0, 0, 4, "../buildings/church/church_2_snow_8bpp.4x.png")
+}
 
 spritelayout layout_house_church {
 	ground {
@@ -8451,7 +8475,7 @@ switch (FEAT_HOUSES, SELF, switch_house_church_snow, [
 }
 
 switch (FEAT_HOUSES, SELF, switch_house_church_constr, [
-	STORE_TEMP(1 + (random_bits%2)*2, 1), //Only pixelbuilding views 0 and 2 (churches always face east)
+	STORE_TEMP(((random_bits>>1)%2)*4 + 1 + (random_bits%2)*2, 1), //2 variants (spire/tower) x 2 orientations (pixelbuilding views 0 and 2, churches always face east)
 	STORE_TEMP(terrain_type != TILETYPE_SNOW, 2),
 	STORE_TEMP((random_bits>>4)%3, 3),
 	STORE_TEMP((random_bits>>5)%tree_setcount, 5),

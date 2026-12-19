@@ -1,7 +1,5 @@
-# 2020s detached/semi-detached houses
-output_prefix: "2020s_house_1"
+output_prefix: 2020s_house_1
 canvas_height: 256
-
 colours:
   wall_1: 0x20..0x27;0x10..0x17
   wall_2: 0x70..0x77
@@ -11,377 +9,343 @@ colours:
   metalwork: 0x28..0x2F
   glass: 0x80..0x87
   grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-
 textures:
   wall_1: none
   wall_2: none
   roof_1: tiles
   roof_2: none
   woodwork: wood
-
 ground:
-  # Rear garden lawns
-  - type: rect
-    material: grass
-  # Front concrete walkways to each front door (x=20..24, 52..56)
-  - type: rect
-    x: 20
-    y: 42
-    w: 4
-    d: 16
-    material: concrete
-    snow: false
-  # Front paved parking bays alongside each walkway (x=24..32, 56..64)
-  - type: rect
-    x: 24
-    y: 48
-    w: 8
-    d: 16
-    material: paving
-  # Rear concrete patios behind each house
-  - type: rect
-    x: 2
-    y: 12
-    w: 28
-    d: 12
-    material: concrete
-    snow: false
-  # Front concrete walkways to each front door (x=20..24, 52..56)
-  - type: rect
-    x: 42
-    y: 34
-    w: 4
-    d: 32
-    material: concrete
-    snow: false
-  # Front paved parking bays alongside each walkway (x=24..32, 56..64)
-  - type: rect
-    x: 56
-    y: 40
-    w: 8
-    d: 32
-    material: paving
-  # Rear concrete patios behind each house
-  - type: rect
-    x: 34
-    y: 4
-    w: 28
-    d: 12
-    material: concrete
-    snow: false
-
+- type: rect
+  material: grass
+- type: rect
+  x: 20
+  y: 42
+  w: 4
+  d: 16
+  material: concrete
+  snow: false
+- type: rect
+  x: 24
+  y: 48
+  w: 8
+  d: 16
+  material: paving
+- type: rect
+  x: 2
+  y: 12
+  w: 28
+  d: 12
+  material: concrete
+  snow: false
+- type: rect
+  x: 42
+  y: 34
+  w: 4
+  d: 32
+  material: concrete
+  snow: false
+- type: rect
+  x: 56
+  y: 40
+  w: 8
+  d: 32
+  material: paving
+- type: rect
+  x: 34
+  y: 4
+  w: 28
+  d: 12
+  material: concrete
+  snow: false
 definitions:
   house:
-    name: "house"
+    name: house
     objects:
-      # Ground floor
-      - type: storey
-        x: 0
-        y: 0
-        z: 0
-        w: 28
-        d: 24
-        h: 24
-        material: wall_1
-        windows: w;w,0,0;w,d,w;0,0,w
-        window_width: 6;4;4,6,6;4
-        window_style: uk_upvc
-        frame_material: metalwork
-        glass_material: glass
-        feature_spacing: 8
-      # First floor
-      - type: storey
-        x: 0
-        y: 0
-        z: 24
-        w: 28
-        d: 24
-        h: 24
-        material: wall_1
-        windows: w;0,w,0
-        window_width: 6;4
-        window_style: uk_upvc
-        frame_material: metalwork
-        glass_material: glass
-        feature_spacing: 8
-      # Main pitched roof
-      - type: pitched_roof
-        x: 0
-        y: 0
-        z: 48
-        w: 28
-        d: 24
-        pitch: "1:1"
-        orientation: "x"
-        end1: "gable"
-        end2: "gable"
-        roof_material: roof_1
-        wall_material: wall_1
-        overhang: 1
-        fascia: true
-        fascia_material: metalwork
-      # Solar panels, only visible when south-facing
-      - type: solar_panel
-        x: 2
-        y: 0
-        z: 48
-        w: 13
-        d: 12
-        pitch: "1:1"
-        facing: NE
-        z_offset: 3
-        panel_material: glass_2
-        frame_material: metalwork
-        panel_width: 6
-        panel_length: 12
-        hide_views: [0, 3]
-      - type: solar_panel
-        x: 18
-        y: 12
-        z: 48
-        w: 7
-        d: 12
-        pitch: "1:1"
-        facing: SW
-        z_offset: 3
-        panel_material: glass_2
-        frame_material: metalwork
-        panel_width: 6
-        panel_length: 12
-        hide_views: [1, 2]
-
-      # Front wing
-      - type: storey
-        x: 0
-        y: 24
-        z: 0
-        w: 18
-        d: 8
-        h: 24
-        material: wall_1
-        windows: 0,w,w,0,w;d;w;w
-        window_width: 5;6;5;4
-        window_style: uk_upvc
-        frame_material: metalwork
-        glass_material: glass
-        feature_spacing: 4;8
-      # First floor
-      - type: storey
-        x: 0
-        y: 24
-        z: 24
-        w: 18
-        d: 8
-        h: 24
-        material: wall_1
-        windows: 0,w,w,0,w;0;w;0
-        window_width: 5;6;5;4
-        window_style: uk_upvc
-        frame_material: metalwork
-        glass_material: glass
-        feature_spacing: 4;8
-      # Main pitched roof
-      - type: pitched_roof
-        x: 0
-        y: 24
-        z: 48
-        w: 18
-        d: 8
-        pitch: "1:1"
-        orientation: "y"
-        end1: "gable"
-        end2: "gable"
-        roof_material: roof_1
-        wall_material: wall_1
-        overhang: 1
-        fascia: true
-        fascia_material: metalwork
-      - type: pitched_roof
-        x: 0
-        y: 12
-        z: 48
-        w: 18
-        d: 12
-        pitch: "1:1"
-        orientation: "y"
-        end1: "gable"
-        end2: "gable"
-        roof_material: roof_1
-        wall_material: wall_1
-        overhang: 0
-        fascia: false
-        fascia_material: metalwork
-      
-      # Bay window
-      - type: storey
-        x: 2
-        y: 32
-        z: 0
-        w: 14
-        d: 4
-        h: 24
-        windows: W
-        feature_spacing: 7;4
-        window_width: 6;5
-        window_style: uk_upvc
-        glass_material: glass
-        frame_material: metalwork
-      - type: flat_roof
-        x: 2
-        y: 32
-        z: 24
-        w: 14
-        d: 4
-        overhang: 1
-        fascia: false
-        roof_material: roof_2
-        fascia_material: metalwork
-
-      # Drainpipes
-      - type: vertical_cylinder
-        x: 1
-        y: -1
-        z: 0
-        radius: 0.3
-        h: 43
-        material: metalwork
-      - type: vertical_cylinder
-        x: -1
-        y: 24
-        z: 0
-        radius: 0.3
-        h: 43
-        material: metalwork
-      - type: vertical_cylinder
-        x: 19
-        y: 24
-        z: 0
-        radius: 0.3
-        h: 43
-        material: metalwork
-
-      # Vents
-      - type: vertical_cylinder
-        x: 18
-        y: 3
-        z: 48
-        h: 8
-        radius: 0.3
-        material: metalwork
-      - type: vertical_cylinder
-        x: 18
-        y: 3
-        z: 56
-        h: 2
-        radius: 0.6
-        material: metalwork
-
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 28
+      d: 24
+      h: 24
+      material: wall_1
+      windows: w;w,0,0;w,d,w;0,0,w
+      window_width: 6;4;4,6,6;4
+      window_style: uk_upvc
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: storey
+      x: 0
+      y: 0
+      z: 24
+      w: 28
+      d: 24
+      h: 24
+      material: wall_1
+      windows: w;0,w,0
+      window_width: 6;4
+      window_style: uk_upvc
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: pitched_roof
+      x: 0
+      y: 0
+      z: 48
+      w: 28
+      d: 24
+      pitch: '1:1'
+      orientation: x
+      end1: gable
+      end2: gable
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: metalwork
+    - type: solar_panel
+      x: 2
+      y: 0
+      z: 48
+      w: 13
+      d: 12
+      pitch: '1:1'
+      facing: NE
+      z_offset: 3
+      panel_material: glass_2
+      frame_material: metalwork
+      panel_width: 6
+      panel_length: 12
+      hide_views:
+      - 0
+      - 3
+    - type: solar_panel
+      x: 18
+      y: 12
+      z: 48
+      w: 7
+      d: 12
+      pitch: '1:1'
+      facing: SW
+      z_offset: 3
+      panel_material: glass_2
+      frame_material: metalwork
+      panel_width: 6
+      panel_length: 12
+      hide_views:
+      - 1
+      - 2
+    - type: storey
+      x: 0
+      y: 24
+      z: 0
+      w: 18
+      d: 8
+      h: 24
+      material: wall_1
+      windows: 0,w,w,0,w;d;w;w
+      window_width: 5;6;5;4
+      window_style: uk_upvc
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 4;8
+    - type: storey
+      x: 0
+      y: 24
+      z: 24
+      w: 18
+      d: 8
+      h: 24
+      material: wall_1
+      windows: 0,w,w,0,w;0;w;0
+      window_width: 5;6;5;4
+      window_style: uk_upvc
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 4;8
+    - type: pitched_roof
+      x: 0
+      y: 24
+      z: 48
+      w: 18
+      d: 8
+      pitch: '1:1'
+      orientation: y
+      end1: gable
+      end2: gable
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: 1
+      fascia: true
+      fascia_material: metalwork
+    - type: pitched_roof
+      x: 0
+      y: 12
+      z: 48
+      w: 18
+      d: 13
+      pitch: '1:1'
+      orientation: y
+      end1: gable
+      end2: gable
+      roof_material: roof_1
+      wall_material: wall_1
+      overhang: -1
+      fascia: false
+      fascia_material: metalwork
+    - type: storey
+      x: 2
+      y: 32
+      z: 0
+      w: 14
+      d: 4
+      h: 24
+      windows: W
+      feature_spacing: 7;4
+      window_width: 6;5
+      window_style: uk_upvc
+      glass_material: glass
+      frame_material: metalwork
+    - type: flat_roof
+      x: 2
+      y: 32
+      z: 24
+      w: 14
+      d: 4
+      overhang: 1
+      fascia: false
+      roof_material: roof_2
+      fascia_material: metalwork
+    - type: vertical_cylinder
+      x: 1
+      y: -1
+      z: 0
+      radius: 0.3
+      h: 43
+      material: metalwork
+    - type: vertical_cylinder
+      x: -1
+      y: 24
+      z: 0
+      radius: 0.3
+      h: 43
+      material: metalwork
+    - type: vertical_cylinder
+      x: 19
+      y: 24
+      z: 0
+      radius: 0.3
+      h: 43
+      material: metalwork
+    - type: vertical_cylinder
+      x: 18
+      y: 3
+      z: 48
+      h: 8
+      radius: 0.3
+      material: metalwork
+    - type: vertical_cylinder
+      x: 18
+      y: 3
+      z: 56
+      h: 2
+      radius: 0.6
+      material: metalwork
 objects:
-  # terrace
-  - type: group
-    name: "left house"
-    use: house
-    x: 2
-    y: 24
-    z: 0
-
-  - type: group
-    name: "left house"
-    use: house
-    x: 34
-    y: 16
-    z: 0
-
-  # Garden & party walls
-  - type: fence
-    x: 0,0
-    y: 0,48
-    z: 0
-    h: 12
-    post_width: 6
-    post_spacing: 6
-    panel_material: woodwork
-    post_material: wall_2
-    x_repeat_count: 2
-    x_repeat_distance: 32
-  - type: fence
-    x: 63,63
-    y: 0,32
-    z: 0
-    h: 12
-    post_width: 6
-    post_spacing: 6
-    panel_material: woodwork
-    post_material: wall_2
-  - type: fence
-    x: 0,63
-    y: 0,0
-    z: 0
-    h: 12
-    post_width: 6
-    post_spacing: 8
-    panel_material: woodwork
-    post_material: wall_2
-
-  # Garden plants and hedges
-  # Left house rear garden (x: 2-30, y: 0-12) — concrete patio at y: 12-24
-  - type: block
-    x: 4
-    y: 2
-    z: 0
-    w: 24
-    d: 2
-    h: 12
-    material: foliage_2
-  - type: sphere
-    x: 8
-    y: 6
-    z: 2
-    radius: 2
-    x_repeat_count: 3
-    x_repeat_distance: 6
-    material: foliage_4
-
-  # Right house rear garden (x: 34-62, y: 0-4) — concrete patio at y: 4-16
-  - type: sphere
-    x: 36
-    y: 2
-    z: 2
-    radius: 1
-    x_repeat_count: 3
-    x_repeat_distance: 6
-    material: foliage_1
-
-  # Front garden areas — left side grass (x: 0-20, y: 48-64)
-  - type: block
-    x: 2
-    y: 50
-    z: 0
-    w: 16
-    d: 2
-    h: 10
-    material: foliage_3
-  - type: sphere
-    x: 10
-    y: 56
-    z: 2
-    radius: 2
-    material: foliage_2
-
-  # Front garden areas — right side grass (x: 46-63, y: 40-56)
-  - type: sphere
-    x: 48
-    y: 42
-    z: 2
-    radius: 2
-    x_repeat_count: 2
-    x_repeat_distance: 6
-    material: foliage_1
-  - type: block
-    x: 58
-    y: 42
-    z: 0
-    w: 2
-    d: 10
-    h: 12
-    material: foliage_4
+- type: group
+  name: left house
+  use: house
+  x: 2
+  y: 24
+  z: 0
+- type: group
+  name: left house
+  use: house
+  x: 34
+  y: 16
+  z: 0
+- type: fence
+  x: 0,0
+  y: 0,48
+  z: 0
+  h: 12
+  post_width: 6
+  post_spacing: 6
+  panel_material: woodwork
+  post_material: wall_2
+  x_repeat_count: 2
+  x_repeat_distance: 32
+- type: fence
+  x: 63,63
+  y: 0,32
+  z: 0
+  h: 12
+  post_width: 6
+  post_spacing: 6
+  panel_material: woodwork
+  post_material: wall_2
+- type: fence
+  x: 0,63
+  y: 0,0
+  z: 0
+  h: 12
+  post_width: 6
+  post_spacing: 8
+  panel_material: woodwork
+  post_material: wall_2
+- type: block
+  x: 4
+  y: 2
+  z: 0
+  w: 24
+  d: 2
+  h: 12
+  material: foliage_2
+- type: sphere
+  x: 8
+  y: 6
+  z: 2
+  radius: 2
+  x_repeat_count: 3
+  x_repeat_distance: 6
+  material: foliage_4
+- type: sphere
+  x: 36
+  y: 2
+  z: 2
+  radius: 1
+  x_repeat_count: 3
+  x_repeat_distance: 6
+  material: foliage_1
+- type: block
+  x: 2
+  y: 50
+  z: 0
+  w: 16
+  d: 2
+  h: 10
+  material: foliage_3
+- type: sphere
+  x: 10
+  y: 56
+  z: 2
+  radius: 2
+  material: foliage_2
+- type: sphere
+  x: 48
+  y: 42
+  z: 2
+  radius: 2
+  x_repeat_count: 2
+  x_repeat_distance: 6
+  material: foliage_1
+- type: block
+  x: 58
+  y: 42
+  z: 0
+  w: 2
+  d: 10
+  h: 12
+  material: foliage_4

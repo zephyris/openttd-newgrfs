@@ -13,7 +13,7 @@ textures:
   wall_1: brick
   wall_2: wood
   roof_1: tiles
-  roof_2: none
+  roof_2: flat_roof
 ground:
 - type: rect
   material: grass
