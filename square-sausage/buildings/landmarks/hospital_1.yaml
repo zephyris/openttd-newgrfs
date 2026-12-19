@@ -1,0 +1,832 @@
+output_prefix: hospital_1
+tiles:
+- 2
+- 2
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: stone
+  wall_2: stone
+  roof_1: tiles
+  roof_2: none
+  woodwork: wood
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 32
+  y: 36
+  w: 64
+  d: 84
+  material: paving
+  snow: false
+- type: rect
+  x: 44
+  y: 70
+  w: 40
+  d: 36
+  material: grass
+- type: rect
+  x: 52
+  y: 120
+  w: 24
+  d: 8
+  material: paving
+  snow: false
+- type: rect
+  x: 54
+  y: 0
+  w: 20
+  d: 8
+  material: paving
+  snow: false
+definitions:
+  wing_round_turret:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 6.4
+    h: 4
+    material: wall_2
+  - type: round_storey
+    x: 0
+    y: 0
+    z: 4
+    radius: 6.0
+    h: 34
+    material: wall_1
+    rotate_45: true
+    windows: w;w;w;w
+    window_width: 4
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 38
+    radius: 6.4
+    h: 4
+    material: wall_2
+  - type: group
+    name: Turret upper storeys
+    x: 0
+    y: 0
+    z: 42
+    z_repeat_count: 2
+    z_repeat_distance: 32
+    objects:
+    - type: round_storey
+      x: 0
+      y: 0
+      z: 0
+      radius: 6.0
+      h: 28
+      material: wall_1
+      rotate_45: true
+      windows: w;w;w;w
+      window_width: 4
+      window_style: uk_victorian_sash
+      surround_material: wall_2
+      frame_material: woodwork
+      glass_material: glass
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 28
+      radius: 6.4
+      h: 4
+      material: wall_2
+  - type: conical_roof
+    x: 0
+    y: 0
+    z: 106
+    radius: 6.5
+    pitch: 2.5
+    overhang: 0.5
+    thickness: 2
+    roof_material: roof_1
+    finial_material: roof_2
+  bartizan_turret:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 38
+    radius: 3.4
+    h: 4
+    material: wall_2
+  - type: group
+    name: Bartizan upper segments
+    x: 0
+    y: 0
+    z: 42
+    z_repeat_count: 2
+    z_repeat_distance: 32
+    objects:
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 0
+      radius: 3.0
+      h: 28
+      material: wall_1
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 28
+      radius: 3.4
+      h: 4
+      material: wall_2
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 106
+    radius: 3.0
+    h: 8
+    material: wall_1
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 114
+    radius: 3.4
+    h: 3
+    material: wall_2
+  - type: conical_roof
+    x: 0
+    y: 0
+    z: 117
+    radius: 3.6
+    pitch: 3.5
+    overhang: 0.5
+    roof_material: roof_1
+    finial_material: roof_2
+  parapet_dormer_y:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 8
+    d: 10
+    h: 12
+    material: wall_1
+    windows:
+      sw: w
+      ne: w
+      se: 0
+      nw: 0
+    window_width: 4
+    window_height: 8
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 12
+    w: 8
+    d: 10
+    pitch: '2:1'
+    orientation: y
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  parapet_dormer_x:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 10
+    d: 8
+    h: 12
+    material: wall_1
+    windows:
+      sw: 0
+      ne: 0
+      se: w
+      nw: w
+    window_width: 4
+    window_height: 8
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 12
+    w: 10
+    d: 8
+    pitch: '2:1'
+    orientation: x
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  clipped_cypress:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 0.7
+    h: 5
+    material:
+      colour: 0x68..0x6F
+      texture: wood
+  - type: cone
+    x: 0
+    y: 0
+    z: 4
+    radius: 2.8
+    pitch: '2:1'
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_4
+  - type: cone
+    x: 0
+    y: 0
+    z: 9
+    radius: 2.1
+    pitch: '2:1'
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_4
+objects:
+- type: group
+  name: Main range
+  x: 8
+  y: 8
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 112
+    d: 28
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 112
+    d: 28
+    h: 34
+    material: wall_1
+    windows:
+      sw: w
+      se: w
+      ne: w,w,w,w,w,0,d,d,0,w,w,w,w,w
+      nw: w
+    window_width: 5
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+    door_width: 6
+  - type: block
+    x: 0
+    y: 0
+    z: 38
+    w: 112
+    d: 28
+    h: 4
+    material: wall_2
+  - type: group
+    name: Main range upper storeys
+    x: 0
+    y: 0
+    z: 42
+    z_repeat_count: 2
+    z_repeat_distance: 32
+    objects:
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 112
+      d: 28
+      h: 28
+      material: wall_1
+      windows:
+        sw: w
+        ne: w
+        se: w
+        nw: w
+      window_width: 5
+      window_style: uk_victorian_sash
+      surround_material: wall_2
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: 0
+      y: 0
+      z: 28
+      w: 112
+      d: 28
+      h: 4
+      material: wall_2
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 106
+    w: 112
+    d: 28
+    pitch: '2:1'
+    orientation: x
+    parapet_height: 4
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: group
+    name: Main range SW dormers
+    use: parapet_dormer_y
+    x: 24
+    y: 17
+    z: 106
+    x_repeat_count: 2
+    x_repeat_distance: 56
+  - type: group
+    name: Main range NE dormers
+    use: parapet_dormer_y
+    x: 24
+    y: -1
+    z: 110
+    x_repeat_count: 3
+    x_repeat_distance: 28
+  - type: chimney
+    x: 26
+    y: 10
+    z: 122
+    w: 4
+    d: 8
+    h: 26
+    x_repeat_count: 2
+    x_repeat_distance: 56
+    material: wall_1
+    pot_material: wall_2
+- type: group
+  name: Flanking U-wings
+  x: 8
+  y: 36
+  z: 0
+  x_repeat_count: 2
+  x_repeat_distance: 88
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 24
+    d: 84
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 24
+    d: 84
+    h: 34
+    material: wall_1
+    windows: w;w,w,w,d
+    window_width: 5
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+    door_width: 6
+  - type: block
+    x: 0
+    y: 0
+    z: 38
+    w: 24
+    d: 84
+    h: 4
+    material: wall_2
+  - type: group
+    name: Wing upper storeys
+    x: 0
+    y: 0
+    z: 42
+    z_repeat_count: 2
+    z_repeat_distance: 32
+    objects:
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 24
+      d: 84
+      h: 28
+      material: wall_1
+      windows:
+        sw: w,w,w
+        ne: 0
+        se: w
+        nw: w
+      window_width: 5
+      window_style: uk_victorian_sash
+      surround_material: wall_2
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: 0
+      y: 0
+      z: 28
+      w: 24
+      d: 84
+      h: 4
+      material: wall_2
+  - type: parapet_pitched_roof
+    x: 0
+    y: -12
+    z: 106
+    w: 24
+    d: 96
+    pitch: '2:1'
+    orientation: y
+    parapet_height: 4
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: group
+    name: Wing west-facing dormers
+    use: parapet_dormer_x
+    x: -1
+    y: 12
+    z: 106
+    y_repeat_count: 4
+    y_repeat_distance: 18
+  - type: group
+    name: Wing east-facing dormers
+    use: parapet_dormer_x
+    x: 14
+    y: 12
+    z: 110
+    y_repeat_count: 4
+    y_repeat_distance: 18
+  - type: chimney
+    x: 8
+    y: 26
+    z: 120
+    w: 8
+    d: 4
+    h: 24
+    y_repeat_count: 2
+    y_repeat_distance: 36
+    material: wall_1
+    pot_material: wall_2
+- type: group
+  name: Central entrance tower
+  x: 52
+  y: 28
+  z: 0
+  objects:
+  - type: block
+    x: 0
+    y: 0
+    z: 0
+    w: 24
+    d: 24
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 4
+    w: 24
+    d: 24
+    h: 34
+    material: wall_1
+    windows:
+      sw: w,d,w
+      ne: w,d,w
+      se: w
+      nw: w
+    window_width: 5,6,5;5
+    door_width: 7
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 0
+    y: 0
+    z: 38
+    w: 24
+    d: 24
+    h: 4
+    material: wall_2
+  - type: stairs
+    x: 7
+    y: 24
+    z: 0
+    w: 10
+    d: 4
+    h: 4
+    raised_edge: NE
+    riser_height: 2
+    material: wall_2
+  - type: group
+    name: Tower upper storeys
+    x: 0
+    y: 0
+    z: 42
+    z_repeat_count: 3
+    z_repeat_distance: 32
+    objects:
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 24
+      d: 24
+      h: 28
+      material: wall_1
+      windows: 0,w,0
+      window_width: 5
+      window_style: uk_victorian_sash
+      surround_material: wall_2
+      frame_material: woodwork
+      glass_material: glass
+      feature_spacing: 7
+    - type: block
+      x: 0
+      y: 0
+      z: 28
+      w: 24
+      d: 24
+      h: 4
+      material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 138
+    w: 24
+    d: 24
+    h: 20
+    material: wall_1
+    windows: 0,w,0
+    window_width: 5
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: -1
+    y: -1
+    z: 158
+    w: 26
+    d: 26
+    h: 4
+    material: wall_2
+  - type: chamfered_roof
+    x: 0
+    y: 0
+    z: 162
+    w: 24
+    d: 24
+    chamfer: all
+    chamfer_size: 4
+    pitch: 2.5
+    overhang: 1.0
+    thickness: 2
+    roof_material: roof_1
+    wall_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: line
+    x: 12,12
+    y: 12,12
+    z: 188,206
+    thickness: 2
+    material: metalwork
+  - type: group
+    name: Tower round corner columns
+    x: 0
+    y: 0
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 24
+    y_repeat_count: 2
+    y_repeat_distance: 24
+    objects:
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 0
+      radius: 3.4
+      h: 4
+      material: wall_2
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 4
+      radius: 3.0
+      h: 34
+      material: wall_1
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 38
+      radius: 3.4
+      h: 4
+      material: wall_2
+    - type: group
+      name: Column segments
+      x: 0
+      y: 0
+      z: 42
+      z_repeat_count: 3
+      z_repeat_distance: 32
+      objects:
+      - type: vertical_cylinder
+        x: 0
+        y: 0
+        z: 0
+        radius: 3.0
+        h: 28
+        material: wall_1
+      - type: vertical_cylinder
+        x: 0
+        y: 0
+        z: 28
+        radius: 3.4
+        h: 4
+        material: wall_2
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 138
+      radius: 3.0
+      h: 20
+      material: wall_1
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 158
+      radius: 3.4
+      h: 4
+      material: wall_2
+    - type: conical_roof
+      x: 0
+      y: 0
+      z: 162
+      radius: 3.6
+      pitch: 3.5
+      overhang: 0.5
+      roof_material: roof_1
+      finial_material: roof_2
+- type: group
+  name: Periodic round turrets
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: group
+    name: Front wing turrets
+    use: wing_round_turret
+    x: 8
+    y: 120
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 112
+  - type: group
+    name: Mid-wing flank turrets
+    use: wing_round_turret
+    x: 8
+    y: 76
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 112
+  - type: group
+    name: Rear corner turrets
+    use: wing_round_turret
+    x: 8
+    y: 8
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 112
+- type: group
+  name: Bartizan corner and wall turrets
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: group
+    name: Inner front wing corner bartizans
+    use: bartizan_turret
+    x: 32
+    y: 120
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 64
+  - type: group
+    name: Inner wing junction bartizans
+    use: bartizan_turret
+    x: 32
+    y: 36
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 64
+  - type: group
+    name: Outer wing junction bartizans
+    use: bartizan_turret
+    x: 8
+    y: 36
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 112
+  - type: group
+    name: Inner courtyard wall bartizans
+    use: bartizan_turret
+    x: 32
+    y: 78
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 64
+  - type: group
+    name: Rear wall bartizans
+    use: bartizan_turret
+    x: 44
+    y: 8
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 40
+- type: group
+  name: Courtyard landscaping
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: block
+    x: 61
+    y: 85
+    z: 0
+    w: 6
+    d: 6
+    h: 3
+    chamfer: all
+    chamfer_size: 1
+    material: wall_2
+  - type: vertical_cylinder
+    x: 64
+    y: 88
+    z: 3
+    radius: 1.5
+    h: 6
+    material: wall_2
+  - type: block
+    x: 46
+    y: 72
+    z: 0
+    w: 10
+    d: 2
+    h: 4
+    x_repeat_count: 2
+    x_repeat_distance: 26
+    y_repeat_count: 2
+    y_repeat_distance: 30
+    material:
+      colour: 0x58..0x5F
+      texture: foliage_2
+  - type: group
+    use: clipped_cypress
+    x: 36
+    y: 122
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 56

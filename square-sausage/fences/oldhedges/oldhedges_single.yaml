@@ -1,0 +1,74 @@
+# Old/overgrown garden & field hedge - single edge (SW)
+# Irregular segment lengths, varied height/width, mixed foliage types, plus scattered shrubs
+output_prefix: "oldhedges_single"
+canvas_height: 256
+
+objects:
+  - type: wall
+    x: 0,14
+    y: 62,62
+    z: 0
+    h: 13
+    thickness: 3
+    material: foliage_1
+  - type: wall
+    x: 14,26
+    y: 62,62
+    z: 0
+    h: 10
+    thickness: 2
+    material: foliage_2
+  - type: wall
+    x: 26,42
+    y: 62,62
+    z: 0
+    h: 14
+    thickness: 3
+    material: foliage_3
+  - type: wall
+    x: 42,52
+    y: 62,62
+    z: 0
+    h: 11
+    thickness: 2
+    material: foliage_1
+  - type: wall
+    x: 52,63
+    y: 62,62
+    z: 0
+    h: 13
+    thickness: 3
+    material: foliage_4
+  # Scattered shrubs growing along/through the hedge
+  - type: sphere
+    x: 8
+    y: 61
+    z: 12
+    radius: 3
+    material: foliage_2
+  - type: vertical_cylinder
+    x: 22
+    y: 62
+    z: 0
+    radius: 2
+    h: 15
+    material: foliage_4
+  - type: sphere
+    x: 34
+    y: 61
+    z: 13
+    radius: 3.5
+    material: foliage_1
+  - type: vertical_cylinder
+    x: 48
+    y: 62
+    z: 0
+    radius: 2
+    h: 14
+    material: foliage_3
+  - type: sphere
+    x: 58
+    y: 61
+    z: 11
+    radius: 2.5
+    material: foliage_2

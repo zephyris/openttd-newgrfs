@@ -1,0 +1,207 @@
+output_prefix: 1990s_flats_2
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: tiles
+  roof_2: tiles
+  woodwork: none
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 4
+  y: 46
+  w: 26
+  d: 18
+  material: paving
+  snow: false
+- type: rect
+  x: 18
+  y: 42
+  w: 10
+  d: 22
+  material: concrete
+  snow: false
+- type: rect
+  x: 10
+  y: 4
+  w: 44
+  d: 6
+  material: concrete
+  snow: false
+objects:
+- type: group
+  name: 1990s flats 2
+  x: 8
+  y: 10
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 48
+    d: 32
+    h: 24
+    material: wall_1
+    windows: w,d,0,0,0,0;0,w,w,0;w,w,w,d,w,w;0,w,w,0
+    window_width: 6;4;6;4
+    door_width: 5
+    window_style: uk_upvc
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 0
+    y: 0
+    z: 24
+    w: 48
+    d: 32
+    h: 24
+    z_repeat_count: 3
+    z_repeat_distance: 24
+    material: wall_2
+    windows: w,w,0,0,0,0;0,w,w,0;w,w,w,0,w,w;0,w,w,0
+    window_width: 6;4;6;4
+    window_style: uk_upvc
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 0
+    y: 0
+    z: 96
+    w: 48
+    d: 32
+    pitch: '1:1'
+    orientation: x
+    end1: half_hip
+    end2: half_hip
+    overhang: 1
+    thickness: 2
+    fascia: true
+    fascia_height: 2
+    fascia_material: woodwork
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: storey
+    x: 20
+    y: 32
+    z: 0
+    w: 24
+    d: 12
+    h: 24
+    material: wall_1
+    windows: w,w,w;w;0;w
+    window_width: 6;4;6;4
+    window_style: uk_upvc
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 20
+    y: 32
+    z: 24
+    w: 24
+    d: 12
+    h: 24
+    z_repeat_count: 3
+    z_repeat_distance: 24
+    material: wall_2
+    windows: w,w,w;w;0;w
+    window_width: 6;4;6;4
+    window_style: uk_upvc
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 20
+    y: 20
+    z: 96
+    w: 24
+    d: 24
+    pitch: '1:1'
+    orientation: y
+    end1: gable
+    end2: half_hip
+    overhang: 1
+    thickness: 2
+    fascia: true
+    fascia_height: 2
+    fascia_material: woodwork
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: fence
+    x: 24,40
+    y: 44.8,44.8
+    z: 24
+    h: 4
+    post_spacing: 4
+    post_width: 0.5
+    panel: false
+    rails: 2
+    rail_height: 2
+    closed: false
+    z_repeat_count: 3
+    z_repeat_distance: 24
+    material: metalwork
+  - type: vertical_cylinder
+    x: 0.4
+    y: 32.3
+    z: 0
+    radius: 0.35
+    h: 90
+    material: metalwork
+  - type: vertical_cylinder
+    x: 19.6
+    y: 44.3
+    z: 0
+    radius: 0.35
+    h: 90
+    material: metalwork
+  - type: vertical_cylinder
+    x: 43.6
+    y: 44.3
+    z: 0
+    radius: 0.35
+    h: 90
+    material: metalwork
+  - type: vertical_cylinder
+    x: 0.4
+    y: -0.3
+    z: 0
+    radius: 0.35
+    h: 96
+    material: metalwork
+- type: block
+  x: 4
+  y: 2
+  z: 0
+  w: 56
+  d: 2
+  h: 6
+  material: foliage_1
+- type: block
+  x: 30
+  y: 56
+  z: 0
+  w: 24
+  d: 2
+  h: 4
+  material: foliage_2
+- type: sphere
+  x: 12
+  y: 44
+  z: 2
+  radius: 2
+  material: foliage_3

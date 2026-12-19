@@ -1,0 +1,182 @@
+# Depth-8 terrace shopfront overlay (straight): 4 width-16 single-storey flat-roof shop extensions
+# Sits in the 8-unit front setback (y: 56..64) of straight Victorian terraces
+output_prefix: "shopfront_d8_straight"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: none
+  roof_2: none
+
+objects:
+  # Flat roof slab spanning all 4 shop extensions (z: 20..21)
+  - type: block
+    x: 0
+    y: 56
+    z: 20
+    w: 64
+    d: 8
+    h: 1
+    material: roof_1
+
+  # --- Shop 1 (x: 0..16): Bright Blue (0xC6..0xCD) ---
+  - type: storey
+    x: 0
+    y: 56
+    z: 0
+    w: 16
+    d: 8
+    h: 20
+    material: { colour: 0xC6..0xCD, texture: none }
+    windows: "w,d;0;0;0"
+    window_width: 8
+    door_width: 5
+    window_style: uk_aluminium
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 8
+  # Fascia sign (h: 6 on front edge of roof) + white 3D line lettering & border
+  - type: block
+    x: 0
+    y: 63
+    z: 20
+    w: 16
+    d: 1
+    h: 6
+    material: { colour: 0xC6..0xCD, texture: none }
+  - type: line
+    x: 2,14
+    y: 64.2,64.2
+    z: 23,23
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+  - type: line
+    x: 0.5,15.5
+    y: 64.2,64.2
+    z: 25.5,25.5
+    width: 1
+    material: { colour: 0x07..0x0E, texture: none }
+
+  # --- Shop 2 (x: 16..32): Bright Green (0x50..0x57) ---
+  - type: storey
+    x: 16
+    y: 56
+    z: 0
+    w: 16
+    d: 8
+    h: 20
+    material: { colour: 0x50..0x57, texture: none }
+    windows: "w,d,w;0;0;0"
+    window_width: 6
+    door_width: 5
+    window_style: uk_victorian_sash
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 5
+  # Fascia sign (h: 6) + cream/gold 3D line lettering & top trim
+  - type: block
+    x: 16
+    y: 63
+    z: 20
+    w: 16
+    d: 1
+    h: 6
+    material: { colour: 0x50..0x57, texture: none }
+  - type: line
+    x: 18,30
+    y: 64.2,64.2
+    z: 23,23
+    width: 1
+    material: { colour: 0x3E..0x45, texture: none }
+  - type: line
+    x: 16.5,31.5
+    y: 64.2,64.2
+    z: 20.5,20.5
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+
+  # --- Shop 3 (x: 32..48): Bright Red (0xA2..0xA9) ---
+  - type: storey
+    x: 32
+    y: 56
+    z: 0
+    w: 16
+    d: 8
+    h: 20
+    material: { colour: 0xA2..0xA9, texture: none }
+    windows: "d,w;0;0;0"
+    window_width: 8
+    door_width: 5
+    window_style: uk_aluminium
+    frame_material: { colour: 0x07..0x0E, texture: none }
+    glass_material: glass
+    feature_spacing: 8
+  # Fascia sign (h: 6) + white 3D line lettering & border
+  - type: block
+    x: 32
+    y: 63
+    z: 20
+    w: 16
+    d: 1
+    h: 6
+    material: { colour: 0xA2..0xA9, texture: none }
+  - type: line
+    x: 34,46
+    y: 64.2,64.2
+    z: 23,23
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+  - type: line
+    x: 32.5,47.5
+    y: 64.2,64.2
+    z: 25.5,25.5
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+
+  # --- Shop 4 (x: 48..64): Bright Teal (0x9A..0xA1) ---
+  - type: storey
+    x: 48
+    y: 56
+    z: 0
+    w: 16
+    d: 8
+    h: 20
+    material: { colour: 0x9A..0xA1, texture: none }
+    windows: "w,d;0;0;0"
+    window_width: 7
+    door_width: 5
+    window_style: uk_victorian_industrial
+    frame_material: { colour: 0x01..0x08, texture: none }
+    glass_material: glass
+    feature_spacing: 7
+  # Fascia sign (h: 6) + white 3D line lettering & dark cornice
+  - type: block
+    x: 48
+    y: 63
+    z: 20
+    w: 16
+    d: 1
+    h: 6
+    material: { colour: 0x9A..0xA1, texture: none }
+  - type: line
+    x: 50,62
+    y: 64.2,64.2
+    z: 23,23
+    width: 1
+    material: { colour: 0x08..0x0F, texture: none }
+  - type: line
+    x: 48.5,63.5
+    y: 64.2,64.2
+    z: 25.5,25.5
+    width: 1
+    material: { colour: 0x01..0x08, texture: none }

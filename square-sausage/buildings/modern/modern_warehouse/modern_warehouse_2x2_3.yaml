@@ -1,0 +1,427 @@
+output_prefix: modern_warehouse_2x2_3
+tiles:
+- 2
+- 2
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: corrugated_iron
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+definitions:
+  roof_vent:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 2.4
+    h: 4.5
+    material: metalwork
+    open_ends: true
+    thickness: 0.6
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 1
+    radius: 1.8
+    h: 3.5
+    material:
+      colour: 0x01..0x08
+      texture: corrugated_iron
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 5
+    radius: 2.8
+    h: 1.5
+    material: wall_2
+objects:
+- type: group
+  name: Modern U-shaped trade park
+  x: 8
+  y: 8
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 112
+    d: 48
+    h: 48
+    material: wall_1
+    windows: 0,0,0,d,d,0,0;0,0,0;0,d,0,0,0,d,0;0,0,0
+    door_width: 12
+    window_style: uk_victorian_industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 16
+  - type: parapet_pitched_roof
+    x: 0
+    y: 0
+    z: 48
+    w: 112
+    d: 24
+    y_repeat_count: 2
+    y_repeat_distance: 24
+    pitch: 0.22
+    orientation: x
+    parapet_height: 4
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_1
+    parapet_material: wall_1
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: storey
+    x: 0
+    y: 48
+    z: 0
+    w: 40
+    d: 64
+    h: 40
+    material: wall_1
+    windows: 0,0;0,d,0,d;0;0,0,0,0
+    door_width: 11
+    window_style: uk_victorian_industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 16
+  - type: storey
+    x: 0
+    y: 96
+    z: 0
+    w: 40
+    d: 16
+    h: 20
+    material: wall_2
+    windows: w,d,w;0;0;w
+    window_width: 8
+    window_height: 12
+    door_width: 6
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: storey
+    x: 0
+    y: 96
+    z: 20
+    w: 40
+    d: 16
+    h: 20
+    material: wall_2
+    windows: w,w,w;0;0;w
+    window_width: 8
+    window_height: 12
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 14
+    y: 112
+    z: 16
+    w: 12
+    d: 3
+    overhang: 0
+    thickness: 1.5
+    fascia: false
+    roof_material: metalwork
+  - type: parapet_pitched_roof
+    x: 0
+    y: 48
+    z: 40
+    w: 40
+    d: 64
+    pitch: 0.2
+    orientation: y
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_2
+    parapet_material: wall_2
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: storey
+    x: 72
+    y: 48
+    z: 0
+    w: 40
+    d: 64
+    h: 40
+    material: wall_1
+    windows: 0,0;0,0,0,0;0;0,d,0,d
+    door_width: 11
+    window_style: uk_victorian_industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 16
+  - type: storey
+    x: 72
+    y: 96
+    z: 0
+    w: 40
+    d: 16
+    h: 20
+    material: wall_2
+    windows: w,d,w;w;0;0
+    window_width: 8
+    window_height: 12
+    door_width: 6
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: storey
+    x: 72
+    y: 96
+    z: 20
+    w: 40
+    d: 16
+    h: 20
+    material: wall_2
+    windows: w,w,w;w;0;0
+    window_width: 8
+    window_height: 12
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_roof
+    x: 86
+    y: 112
+    z: 16
+    w: 12
+    d: 3
+    overhang: 0
+    thickness: 1.5
+    fascia: false
+    roof_material: metalwork
+  - type: parapet_pitched_roof
+    x: 72
+    y: 48
+    z: 40
+    w: 40
+    d: 64
+    pitch: 0.2
+    orientation: y
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_2
+    parapet_material: wall_2
+    ridge_material: roof_2
+    ridge_detail: true
+  - type: block
+    x: -0.5
+    y: 48
+    z: 38
+    w: 41
+    d: 64.5
+    h: 2
+    material: woodwork
+  - type: block
+    x: 71.5
+    y: 48
+    z: 38
+    w: 41
+    d: 64.5
+    h: 2
+    material: woodwork
+  - type: fence
+    x: 1,111,111,1
+    y: 1,1,47,47
+    z: 52
+    h: 8
+    panel: false
+    rails: 2
+    post_width: 1
+    post_spacing: 10
+    material: metalwork
+    closed: true
+  - type: fence
+    x: 1,39,39,1
+    y: 49,49,111,111
+    z: 43
+    h: 8
+    panel: false
+    rails: 2
+    post_width: 1
+    post_spacing: 10
+    material: metalwork
+    closed: true
+  - type: fence
+    x: 73,111,111,73
+    y: 49,49,111,111
+    z: 43
+    h: 8
+    panel: false
+    rails: 2
+    post_width: 1
+    post_spacing: 10
+    material: metalwork
+    closed: true
+  - type: group
+    name: Spine chillers
+    x: 14
+    y: 10
+    z: 50
+    x_repeat_count: 2
+    x_repeat_distance: 66
+    snow: false
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 16
+      d: 10
+      h: 7
+      material: wall_2
+    - type: block
+      x: 1
+      y: 9.5
+      z: 1
+      w: 14
+      d: 1
+      h: 5
+      material:
+        colour: 0x01..0x08
+        texture: corrugated_iron
+    - type: vertical_cylinder
+      x: 4.5
+      y: 5
+      z: 7
+      radius: 2.2
+      h: 1.5
+      x_repeat_count: 2
+      x_repeat_distance: 7
+      material: metalwork
+      open_ends: true
+      thickness: 0.5
+  - type: pipe
+    x: 30,80
+    y: 15,15
+    z: 54,54
+    radius: 1.4
+    material: metalwork
+    snow: false
+  - type: pipe
+    x: 22,22,22
+    y: 20,38,38
+    z: 54,54,50
+    radius: 1.3
+    material: metalwork
+    snow: false
+  - type: pipe
+    x: 88,88,88
+    y: 20,38,38
+    z: 54,54,50
+    radius: 1.3
+    material: metalwork
+    snow: false
+  - type: group
+    name: Spine roof vents
+    use: roof_vent
+    x: 42
+    y: 36
+    z: 50
+    x_repeat_count: 3
+    x_repeat_distance: 14
+    snow: false
+- type: group
+  name: Solar arrays
+  x: 16
+  y: 60
+  z: 44
+  x_repeat_count: 2
+  x_repeat_distance: 72
+  y_repeat_count: 2
+  y_repeat_distance: 28
+  objects:
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 25
+    d: 6
+    y_repeat_count: 3
+    y_repeat_distance: 8
+    pitch: '1:1'
+    facing: SW
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 1
+    - 2
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 6
+    d: 25
+    x_repeat_count: 3
+    x_repeat_distance: 8
+    pitch: '1:1'
+    facing: SE
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 2
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 25
+    d: 6
+    y_repeat_count: 3
+    y_repeat_distance: 8
+    pitch: '1:1'
+    facing: NE
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 1
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 6
+    d: 25
+    x_repeat_count: 3
+    x_repeat_distance: 8
+    pitch: '1:1'
+    facing: NW
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 1
+    - 2

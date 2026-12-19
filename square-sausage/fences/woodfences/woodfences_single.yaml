@@ -1,0 +1,26 @@
+# Wooden panel fence - single edge (SW)
+output_prefix: "woodfences_single"
+canvas_height: 256
+
+colours:
+  wall_1: 0x68..0x6F
+  woodwork: 0x68..0x6F
+
+textures:
+  wall_1: wood
+  woodwork: none
+
+objects:
+  - type: fence
+    x: 0,63
+    y: 63,63
+    z: 0
+    h: 12
+    post_spacing: 8
+    post_width: 4
+    post_height: 13
+    post_material: woodwork
+    panel: true
+    panel_material: wall_1
+    rails: 1
+    rail_material: woodwork

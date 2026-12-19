@@ -1,0 +1,154 @@
+# Crofters cottage 4 - Compact parapet gable croft with left flat-roofed byre
+output_prefix: "old_crofters_cottage_4"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: corrugated_iron
+
+ground:
+  # Transparent grass base (OpenTTD climate grass shows through)
+  - type: rect
+    material: grass
+  # Paved path to front door
+  - type: rect
+    x: 28
+    y: 40
+    w: 6
+    d: 24
+    material: concrete
+    snow: false
+
+objects:
+  # cottage 4
+  - type: group
+    name: "cottage 4"
+    x: 18
+    y: 16
+    z: 0
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 28
+        d: 24
+        h: 20
+        material: wall_1
+        windows: w,d,w;0
+        window_width: 6,6,6;6
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # Main pitched roof (parapet gables)
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 20
+        w: 28
+        d: 24
+        pitch: "1:1"
+        orientation: "x"
+        end1: "parapet"
+        end2: "parapet"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 0
+
+      # Left flat-roofed stone byre / extension
+      - type: storey
+        x: -10
+        y: 2
+        z: 0
+        w: 10
+        d: 20
+        h: 16
+        material: wall_1
+        windows: w;0;0;w
+        window_width: 5
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: flat_roof
+        x: -10
+        y: 2
+        z: 16
+        w: 10
+        d: 20
+        roof_material: roof_2
+        overhang: 1
+
+      # Chimneys at ends
+      - type: chimney
+        x: 0
+        y: 11
+        z: 0
+        w: 2
+        d: 2
+        h: 44
+        material: wall_1
+        pot_material: wall_2
+      - type: chimney
+        x: 26
+        y: 11
+        z: 0
+        w: 2
+        d: 2
+        h: 44
+        material: wall_1
+        pot_material: wall_2
+
+      # Drainpipes
+      - type: line
+        x: 24,24
+        y: 24.5,24.5
+        z: 0,19
+        width: 3
+        material: metalwork
+      - type: line
+        x: 14,14
+        y: -0.5,-0.5
+        z: 0,19
+        width: 3
+        material: metalwork
+      - type: line
+        x: -10.5,-10.5
+        y: 4,4
+        z: 0,15
+        width: 3
+        material: metalwork
+
+  # Sparse foliage
+  - type: group
+    name: "plants"
+    x: 0
+    y: 0
+    z: 0
+    objects:
+      - type: sphere
+        x: 12
+        y: 14
+        z: 3
+        radius: 3
+        material: foliage_2
+      - type: sphere
+        x: 48
+        y: 42
+        z: 2
+        radius: 2
+        material: foliage_4

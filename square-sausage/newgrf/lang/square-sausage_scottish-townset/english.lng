@@ -1,0 +1,63 @@
+##grflangid 0x01
+STR_GRF_NAME:Square Sausage - Scottish Townset
+STR_GRF_DESC:{ORANGE}Square Sausage - Scottish Townset{}{BLACK}Scottish-style houses, tenements, terraces, shops, warehouses, offices and skyscrapers with 1x and full (4x) zoom graphics. Pixel art 8-bit graphics in the OpenGFX2 style.{}Square Sausage features custom town zone control for high-rise districts, smart road-sensitive building orientations, many recolour and fence variants, full grass and tree climate sensitivity matching your baseset, and much more.{}Graphics by {SILVER}Zephyris, {BLACK}coding by {SILVER}Zephyris.
+
+STR_PARAM_DISABLEDEFAULTBUILDINGS_NAME:Disable default buildings
+STR_PARAM_DISABLEDEFAULTBUILDINGS_DESC:Set to 'On' to disable the default OpenTTD buildings, set to 'Off' to have the default OpenTTD buildings mixed with the Square Sausage Scottish townset buildings.
+
+STR_PARAM_SKYSCRAPERPREVALENCE_NAME:Skyscraper prevalence
+STR_PARAM_SKYSCRAPERPREVALENCE_DESC:Configure when skyscrapers appear, allow building in all towns and cities, cities only, or never build skyscrapers.
+STR_PARAM_SKYSCRAPERPREVALENCE_OFF:No Skyscrapers
+STR_PARAM_SKYSCRAPERPREVALENCE_CITIES:Cities Only
+STR_PARAM_SKYSCRAPERPREVALENCE_ALL:All Towns
+
+STR_HOUSE_CROFTER_NAME:Crofter's cottage
+STR_HOUSE_THATCHEDCOTTAGES_NAME:Thatched cottage
+STR_HOUSE_SMALLHOLDING_NAME:Smallholding
+STR_HOUSE_DETACHED_NAME:Baronial villa
+STR_HOUSE_BUNGALOW_NAME:Bungalow
+STR_HOUSE_SEMIDETACHED_NAME:Semi-detached houses
+STR_HOUSE_1960SDETACHED_NAME:Post-war detached houses
+STR_HOUSE_1990SHOUSE_NAME:Suburban detached house
+STR_HOUSE_2020SHOUSE_NAME:Modern houses
+STR_HOUSE_TERRACE_NAME:Terraced houses
+STR_HOUSE_1990STERRACE_NAME:Suburban terraced houses
+STR_HOUSE_2020STERRACE_NAME:Modern terraced houses
+STR_HOUSE_WORKERSCOTTAGES_NAME:Workers' cottages
+STR_HOUSE_SLUMS_NAME:Old tenement wynds
+STR_HOUSE_TERRACESHOPS_NAME:Terraced shops and flats
+STR_HOUSE_TALLTERRACE_NAME:Tall terraced houses
+STR_HOUSE_GEORGIANTALLTERRACE_NAME:Georgian terraced houses
+STR_HOUSE_OLDTALLTENEMENTS_NAME:Old tall tenements
+STR_HOUSE_1960SFLATS_NAME:Post-war flats
+STR_HOUSE_1990SFLATS_NAME:Suburban flats
+STR_HOUSE_2020SFLATS_NAME:Modern flats
+STR_HOUSE_1960SOFFICES_NAME:Post-war office block
+STR_HOUSE_OFFICES_NAME:Office block
+STR_HOUSE_1960SOFFICETOWER_NAME:Post-war office tower
+STR_HOUSE_OFFICETOWER_NAME:Office tower block
+STR_HOUSE_SKYSCRAPER_NAME:Skyscraper
+STR_HOUSE_FUTURESKYSCRAPER_NAME:Futuristic skyscraper
+STR_HOUSE_SKYSCRAPER2X2_NAME:Large skyscraper
+STR_HOUSE_WAREHOUSE_NAME:Warehouse
+STR_HOUSE_VICTORIANWAREHOUSE_NAME:Victorian warehouse
+STR_HOUSE_POSTWARWAREHOUSE_NAME:Post-war warehouse
+STR_HOUSE_MODERNWAREHOUSE_NAME:Modern warehouse
+STR_HOUSE_WAREHOUSE2X2_NAME:Large warehouse
+STR_HOUSE_MODERNWAREHOUSE2X2_NAME:Large modern warehouse
+STR_HOUSE_SUPERSTORE2X2_NAME:Superstore
+
+STR_HOUSE_PARK_NAME:Park
+STR_HOUSE_CITYPARK_NAME:City park
+STR_HOUSE_CITYGARDENS_NAME:City gardens
+STR_HOUSE_CITYPLAZA_NAME:City plaza
+STR_HOUSE_CHURCH_NAME:Church
+STR_HOUSE_GRAVEYARD_NAME:Graveyard
+STR_HOUSE_FOUNTAIN_NAME:Park with fountain
+STR_HOUSE_STATUE_NAME:Park with statue
+STR_HOUSE_PARK2X2_NAME:Large park
+STR_HOUSE_ALLOTMENTS_NAME:Allotments
+STR_HOUSE_GARAGES_NAME:Garages
+STR_HOUSE_CATHEDRAL_NAME:Cathedral
+STR_HOUSE_MUSEUM_NAME:Museum
+STR_HOUSE_HOSPITAL_NAME:Historic hospital

@@ -1,0 +1,295 @@
+# Tall tubular steel scaffolding with wooden boards and masking construction fabric surround
+# Authored on SW (x: 3..61, y: 60..66) and SE (x: 60..66, y: 3..61) so nothing enters
+# the four clipped corner quadrants (-x/-y, -x/y>64, x>64/-y, x>64/y>64):
+#   View 0 (x=0)   = FRONT (SW + SE faces, masks building interior)
+#   View 2 (x=128) = BACK  (NW + NE faces, drawn behind building/crane)
+output_prefix: construction_midtarp
+canvas_height: 256
+
+colours:
+  wall_1: 0x08..0x0F
+  wall_2: 0x20..0x27
+  metalwork: 0x10..0x17
+  woodwork: 0x20..0x27
+
+textures:
+  wall_1: none
+  wall_2: wood
+  metalwork: none
+  woodwork: wood
+
+objects:
+  # SW scaffolding face with fabric sheeting (x: 3..61, y: 60..66, height: 120)
+  - type: group
+    name: SW tarp scaffolding
+    x: 0
+    y: 0
+    z: 0
+    objects:
+      # 4 working decks at 24-unit storey heights (top at z=24, 48, 72, 96) + fabric tarp bands
+      - type: group
+        name: SW scaffold levels
+        x: 0
+        y: 0
+        z: 22
+        z_repeat_count: 4
+        z_repeat_distance: 24
+        objects:
+          # Wooden scaffold boards
+          - type: block
+            x: 3
+            y: 60
+            z: 0
+            w: 58
+            d: 6
+            h: 2
+            material: woodwork
+          # Outer wooden kickboard
+          - type: block
+            x: 3
+            y: 65
+            z: 2
+            w: 58
+            d: 1
+            h: 3
+            material: woodwork
+          # Masking construction fabric panel spanning storey below deck
+          - type: block
+            x: 3
+            y: 65
+            z: -20
+            w: 58
+            d: 1
+            h: 20
+            material: wall_1
+          # Horizontal ledger tube
+          - type: line
+            x: 4,60
+            y: 66,66
+            z: 0,0
+            thickness: 3
+            material: metalwork
+          # Transom tubes connecting inner to outer standards
+          - type: line
+            x: 4,4
+            y: 60,66
+            z: 0,0
+            thickness: 3
+            material: metalwork
+            x_repeat_count: 5
+            x_repeat_distance: 14
+
+      # Top safety handrail above highest working deck (z=96)
+      - type: line
+        x: 4,60
+        y: 66,66
+        z: 108,108
+        thickness: 3
+        material: metalwork
+
+      # Inner vertical standards (y=60, z=0..120)
+      - type: line
+        x: 4,4
+        y: 60,60
+        z: 0,120
+        thickness: 4
+        material: metalwork
+        x_repeat_count: 5
+        x_repeat_distance: 14
+
+      # Outer vertical standards (y=66, z=0..120)
+      - type: line
+        x: 4,4
+        y: 66,66
+        z: 0,120
+        thickness: 4
+        material: metalwork
+        x_repeat_count: 5
+        x_repeat_distance: 14
+
+      # Diagonal cross-bracing outside the fabric surround
+      - type: line
+        x: 18,46
+        y: 66,66
+        z: 4,52
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 46,18
+        y: 66,66
+        z: 4,52
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 18,46
+        y: 66,66
+        z: 52,100
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 46,18
+        y: 66,66
+        z: 52,100
+        thickness: 3
+        material: metalwork
+      # Base ledger tie
+      - type: line
+        x: 4,60
+        y: 66,66
+        z: 4,4
+        thickness: 3
+        material: metalwork
+
+  # SE scaffolding face with fabric sheeting (x: 60..66, y: 3..61, height: 120)
+  - type: group
+    name: SE tarp scaffolding
+    x: 0
+    y: 0
+    z: 0
+    objects:
+      # 4 working decks at 24-unit storey heights (top at z=24, 48, 72, 96) + fabric tarp bands
+      - type: group
+        name: SE scaffold levels
+        x: 0
+        y: 0
+        z: 22
+        z_repeat_count: 4
+        z_repeat_distance: 24
+        objects:
+          # Wooden scaffold boards
+          - type: block
+            x: 60
+            y: 3
+            z: 0
+            w: 6
+            d: 58
+            h: 2
+            material: woodwork
+          # Outer wooden kickboard
+          - type: block
+            x: 65
+            y: 3
+            z: 2
+            w: 1
+            d: 58
+            h: 3
+            material: woodwork
+          # Masking construction fabric panel spanning storey below deck
+          - type: block
+            x: 65
+            y: 3
+            z: -20
+            w: 1
+            d: 58
+            h: 20
+            material: wall_1
+          # Horizontal ledger tube
+          - type: line
+            x: 66,66
+            y: 4,60
+            z: 0,0
+            thickness: 3
+            material: metalwork
+          # Transom tubes connecting inner to outer standards
+          - type: line
+            x: 60,66
+            y: 4,4
+            z: 0,0
+            thickness: 3
+            material: metalwork
+            y_repeat_count: 5
+            y_repeat_distance: 14
+
+      # Top safety handrail above highest working deck (z=96)
+      - type: line
+        x: 66,66
+        y: 4,60
+        z: 108,108
+        thickness: 3
+        material: metalwork
+
+      # Inner vertical standards (x=60, z=0..120)
+      - type: line
+        x: 60,60
+        y: 4,4
+        z: 0,120
+        thickness: 4
+        material: metalwork
+        y_repeat_count: 5
+        y_repeat_distance: 14
+
+      # Outer vertical standards (x=66, z=0..120)
+      - type: line
+        x: 66,66
+        y: 4,4
+        z: 0,120
+        thickness: 4
+        material: metalwork
+        y_repeat_count: 5
+        y_repeat_distance: 14
+
+      # Diagonal cross-bracing outside the fabric surround
+      - type: line
+        x: 66,66
+        y: 18,46
+        z: 4,52
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 66,66
+        y: 46,18
+        z: 4,52
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 66,66
+        y: 18,46
+        z: 52,100
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 66,66
+        y: 46,18
+        z: 52,100
+        thickness: 3
+        material: metalwork
+      # Base ledger tie
+      - type: line
+        x: 66,66
+        y: 4,60
+        z: 4,4
+        thickness: 3
+        material: metalwork
+
+  # South corner fabric closure + vertical tie standard (strictly inside x<=64, y<=64)
+  - type: group
+    name: South corner closure
+    x: 0
+    y: 0
+    z: 22
+    z_repeat_count: 4
+    z_repeat_distance: 24
+    objects:
+      - type: block
+        x: 61
+        y: 63
+        z: -20
+        w: 3
+        d: 1
+        h: 20
+        material: wall_1
+      - type: block
+        x: 63
+        y: 61
+        z: -20
+        w: 1
+        d: 3
+        h: 20
+        material: wall_1
+
+  - type: line
+    x: 63,63
+    y: 63,63
+    z: 0,120
+    thickness: 4
+    material: metalwork

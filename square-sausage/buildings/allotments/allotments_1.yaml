@@ -1,0 +1,542 @@
+# Allotments
+output_prefix: "allotments_1"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: wood
+  wall_2: corrugated_iron
+  roof_1: corrugated_iron
+  roof_2: corrugated_iron
+
+ground:
+  - type: rect
+    x: 0
+    y: 0
+    w: 28
+    d: 16
+    material: soil
+  - type: rect
+    x: 0
+    y: 16
+    w: 24
+    d: 16
+    material: soil
+  - type: rect
+    x: 0
+    y: 48
+    w: 28
+    d: 16
+    material: soil
+  - type: rect
+    x: 34
+    y: 0
+    w: 28
+    d: 16
+    material: soil
+  - type: rect
+    x: 40
+    y: 32
+    w: 24
+    d: 16
+    material: soil
+  - type: rect
+    x: 34
+    y: 48
+    w: 30
+    d: 16
+    material: soil
+  
+
+objects:
+  # Lot 1
+  - type: group
+    name: "lot 1"
+    x: 0
+    y: 0
+    z: 0
+    objects:
+      # raised bed
+      - type: wall
+        x: 0,17,17,28,28,0,0
+        y: 0,0,8,8,15,15,0
+        z: 0
+        h: 2
+        material: wall_1
+      - type: sphere
+        x: 2
+        y: 2
+        z: 2
+        radius: 1
+        x_repeat_count: 4
+        x_repeat_distance: 4
+        y_repeat_count: 2
+        y_repeat_distance: 4
+        material: foliage_1
+      - type: block
+        x: 2
+        y: 10
+        z: 0
+        w: 1
+        d: 1
+        h: 6
+        x_repeat_count: 4
+        x_repeat_distance: 4
+        y_repeat_count: 2
+        y_repeat_distance: 4
+        material: foliage_2
+      - type: sphere
+        x: 18
+        y: 10
+        z: 0
+        radius: 3
+        material: foliage_3
+      # shed
+      - type: group
+        name: "shed"
+        x: 18
+        y: 0
+        z: 0
+        objects:
+          # Ground floor
+          - type: storey
+            x: 0
+            y: 0
+            z: 0
+            w: 12
+            d: 8
+            h: 16
+            material: wall_1
+            windows: w,d;0;0;0
+            window_width: 4,5;5
+            window_style: uk_upvc
+            frame_material: metalwork
+            glass_material: glass
+            feature_spacing: 6
+          # Main pitched roof
+          - type: pitched_roof
+            x: 0
+            y: 0
+            z: 16
+            w: 12
+            d: 8
+            pitch: "1:1"
+            orientation: "x"
+            end1: "gable"
+            end2: "gable"
+            roof_material: roof_2
+            wall_material: wall_1
+            overhang: 0
+            fascia: true
+            fascia_material: metalwork
+
+  # Lot 2
+  - type: group
+    name: "lot 2"
+    x: 0
+    y: 16
+    z: 0
+    objects:
+      # low fence
+      - type: fence
+        x: 24,0,0,24
+        y: 15,15,0,0
+        z: 0
+        h: 8
+        material: wall_1
+        closed: false
+        post_spacing: 8
+        post_width: 4
+        panel: false
+        rails: 2
+        rail_height: 3
+      # Plants
+      - type: sphere
+        x: 2
+        y: 2
+        z: 2
+        radius: 1
+        y_repeat_count: 4
+        y_repeat_distance: 3
+        x_repeat_count: 2
+        x_repeat_distance: 4
+        material: foliage_4
+      - type: sphere
+        x: 10
+        y: 2
+        z: 2
+        radius: 2
+        y_repeat_count: 4
+        y_repeat_distance: 3
+        x_repeat_count: 2
+        x_repeat_distance: 4
+        material: foliage_1
+      - type: sphere
+        x: 20
+        y: 2
+        z: 2
+        radius: 1
+        y_repeat_count: 4
+        y_repeat_distance: 3
+        x_repeat_count: 2
+        x_repeat_distance: 4
+        material: foliage_1
+
+  # Lot 3
+  - type: group
+    name: "lot 3"
+    x: 0
+    y: 32
+    z: 0
+    objects:
+      - type: group
+        name: "shed"
+        x: 0
+        y: 0
+        z: 0
+        objects:
+          # Ground floor
+          - type: shell_storey
+            x: 0
+            y: 0
+            z: 0
+            w: 8
+            d: 12
+            h: 16
+            material: wall_2
+            wall_width: 1
+            windows: w;d;w;0
+            window_width: 4;10
+            feature_spacing: 8;12
+          # Main pitched roof
+          - type: pitched_roof
+            x: 0
+            y: 0
+            z: 16
+            w: 8
+            d: 12
+            pitch: 0.5
+            orientation: "y"
+            roof_material: roof_1
+            wall_material: wall_2
+            overhang: 0
+            fascia: false
+      # Plants
+      - type: sphere
+        x: 10
+        y: 2
+        z: 2
+        radius: 2
+        x_repeat_count: 4
+        x_repeat_distance: 3
+        material: foliage_3
+
+  # Lot 4
+  - type: group
+    name: "lot 4"
+    x: 0
+    y: 48
+    z: 0
+    objects:
+      # Fence
+      - type: fence
+        x: 24,0,0,24,24
+        y: 0,0,15,15,8
+        z: 0
+        h: 8
+        material: wall_1
+        post_spacing: 8
+        post_width: 4
+        closed: false
+      # Plants
+      - type: sphere
+        x: 2
+        y: 2
+        z: 2
+        radius: 1
+        x_repeat_count: 3
+        x_repeat_distance: 4
+        y_repeat_count: 2
+        y_repeat_distance: 4
+        material: foliage_2
+      - type: sphere
+        x: 14
+        y: 2
+        z: 2
+        radius: 2
+        x_repeat_count: 2
+        x_repeat_distance: 4
+        y_repeat_count: 3
+        y_repeat_distance: 3
+        material: foliage_4
+      - type: block
+        x: 2
+        y: 10
+        z: 0
+        w: 1
+        d: 1
+        h: 2
+        x_repeat_count: 3
+        x_repeat_distance: 4
+        material: foliage_1
+      - type: sphere
+        x: 16
+        y: 10
+        z: 0
+        radius: 3
+        material: foliage_3
+
+  # Lot 5
+  - type: group
+    x: 32
+    y: 0
+    z: 0
+    objects:
+      # Fence
+      - type: fence
+        x: 4,31,31
+        y: 0,0,15
+        z: 0
+        h: 8
+        material: wall_1
+        post_spacing: 8
+        post_width: 4
+        closed: false
+        panel: false
+        rails: 2
+        rail_height: 3
+      # Plants
+      - type: sphere
+        x: 6
+        y: 2
+        z: 2
+        radius: 1
+        x_repeat_count: 4
+        x_repeat_distance: 4
+        y_repeat_count: 3
+        y_repeat_distance: 3
+        material: foliage_1
+      - type: sphere
+        x: 18
+        y: 2
+        z: 2
+        radius: 2
+        x_repeat_count: 3
+        x_repeat_distance: 4
+        y_repeat_count: 2
+        y_repeat_distance: 4
+        material: foliage_2
+      - type: block
+        x: 6
+        y: 10
+        z: 0
+        w: 1
+        d: 1
+        h: 6
+        x_repeat_count: 4
+        x_repeat_distance: 4
+        material: foliage_4
+      - type: sphere
+        x: 22
+        y: 10
+        z: 0
+        radius: 3
+        material: foliage_3
+
+  # Lot 6
+  - type: group
+    x: 32
+    y: 16
+    z: 0
+    objects:
+      # Plants
+      - type: sphere
+        x: 2
+        y: 2
+        z: 2
+        radius: 1
+        y_repeat_count: 4
+        y_repeat_distance: 3
+        x_repeat_count: 3
+        x_repeat_distance: 4
+        material: foliage_3
+      - type: sphere
+        x: 14
+        y: 2
+        z: 2
+        radius: 2
+        y_repeat_count: 3
+        y_repeat_distance: 3
+        x_repeat_count: 2
+        x_repeat_distance: 4
+        material: foliage_2
+      - type: block
+        x: 2
+        y: 10
+        z: 0
+        w: 1
+        d: 1
+        h: 6
+        y_repeat_count: 3
+        y_repeat_distance: 3
+        x_repeat_count: 4
+        x_repeat_distance: 4
+        material: foliage_1
+      - type: sphere
+        x: 20
+        y: 10
+        z: 0
+        radius: 3
+        material: foliage_4
+
+  # Lot 7
+  - type: group
+    x: 32
+    y: 32
+    z: 0
+    objects:
+      # Fence
+      - type: wall
+        x: 8,31,31,8,8
+        y: 0,0,15,15,0
+        h: 4
+        material: wall_1
+      # Plants (inside the walled area)
+      - type: sphere
+        x: 10
+        y: 2
+        z: 2
+        radius: 1
+        x_repeat_count: 3
+        x_repeat_distance: 4
+        y_repeat_count: 2
+        y_repeat_distance: 4
+        material: foliage_2
+      - type: sphere
+        x: 20
+        y: 2
+        z: 2
+        radius: 2
+        x_repeat_count: 2
+        x_repeat_distance: 4
+        y_repeat_count: 2
+        y_repeat_distance: 4
+        material: foliage_1
+      - type: block
+        x: 10
+        y: 10
+        z: 0
+        w: 1
+        d: 1
+        h: 6
+        x_repeat_count: 3
+        x_repeat_distance: 4
+        material: foliage_4
+      - type: sphere
+        x: 22
+        y: 10
+        z: 0
+        radius: 2
+        material: foliage_3
+
+  # Lot 8
+  - type: group
+    x: 32
+    y: 48
+    z: 0
+    objects:
+      # Fence
+      - type: fence
+        x: 8,31
+        y: 15,15
+        z: 0
+        h: 8
+        material: wall_1
+        post_spacing: 8
+        post_width: 4
+        closed: false
+        panel: false
+        rails: 2
+        rail_height: 3
+      # shed
+      - type: group
+        name: "shed"
+        x: 4
+        y: 0
+        z: 0
+        objects:
+          # Ground floor
+          - type: storey
+            x: 0
+            y: 0
+            z: 0
+            w: 12
+            d: 8
+            h: 16
+            material: wall_2
+            windows: d,0;0;w,0;0
+            window_width: 4,5;5
+            window_style: uk_upvc
+            frame_material: metalwork
+            glass_material: glass
+            feature_spacing: 6
+          # Main pitched roof
+          - type: pitched_roof
+            x: 0
+            y: 0
+            z: 16
+            w: 12
+            d: 8
+            pitch: "1:1"
+            orientation: "x"
+            end1: "gable"
+            end2: "gable"
+            roof_material: roof_2
+            wall_material: wall_1
+            overhang: 0.5
+            fascia: false
+      # Plants (around the shed)
+      - type: sphere
+        x: 18
+        y: 2
+        z: 2
+        radius: 1
+        x_repeat_count: 3
+        x_repeat_distance: 4
+        y_repeat_count: 3
+        y_repeat_distance: 3
+        material: foliage_1
+      - type: sphere
+        x: 2
+        y: 10
+        z: 2
+        radius: 2
+        x_repeat_count: 3
+        x_repeat_distance: 4
+        y_repeat_count: 2
+        y_repeat_distance: 3
+        material: foliage_4
+      - type: block
+        x: 18
+        y: 10
+        z: 0
+        w: 1
+        d: 1
+        h: 6
+        x_repeat_count: 3
+        x_repeat_distance: 4
+        material: foliage_2
+      - type: sphere
+        x: 6
+        y: 12
+        z: 0
+        radius: 3
+        material: foliage_3

@@ -1,0 +1,607 @@
+output_prefix: skyscraper_2_baronial_exp
+canvas_height: 1024
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+definitions:
+  terrace_bartizan:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 3.0
+    h: 4
+    material: wall_2
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 4
+    radius: 4.2
+    h: 4
+    material: wall_2
+  - type: round_storey
+    x: 0
+    y: 0
+    z: 8
+    radius: 4.5
+    h: 16
+    z_repeat_count: 2
+    z_repeat_distance: 16
+    material: wall_2
+    window_style: uk_aluminium
+    window_width: 3
+    window_height: 11
+    frame_material: metalwork
+    glass_material: glass
+    rotate_45: true
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 40
+    radius: 5.0
+    h: 2
+    material: wall_2
+  - type: conical_roof
+    x: 0
+    y: 0
+    z: 42
+    radius: 5.0
+    h: 20
+    pitch: 3.5
+    material: roof_1
+    overhang: 0.5
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 59
+    radius: 0.5
+    h: 10
+    material: metalwork
+  tall_bartizan:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 3.5
+    h: 4
+    material: wall_2
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 4
+    radius: 4.5
+    h: 4
+    material: wall_2
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 8
+    radius: 5.5
+    h: 4
+    material: wall_2
+  - type: round_storey
+    x: 0
+    y: 0
+    z: 12
+    radius: 5.5
+    h: 16
+    z_repeat_count: 3
+    z_repeat_distance: 16
+    material: wall_2
+    window_style: uk_aluminium
+    window_width: 3
+    window_height: 11
+    frame_material: metalwork
+    glass_material: glass
+    rotate_45: true
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 60
+    radius: 6.0
+    h: 3
+    material: wall_2
+  - type: conical_roof
+    x: 0
+    y: 0
+    z: 63
+    radius: 6.0
+    h: 24
+    pitch: 3.5
+    material: roof_1
+    overhang: 0.5
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 84
+    radius: 0.6
+    h: 14
+    material: metalwork
+  caphouse_pinnacle:
+  - type: storey
+    x: -3
+    y: -3
+    z: 0
+    w: 6
+    d: 6
+    h: 16
+    z_repeat_count: 2
+    z_repeat_distance: 16
+    chamfer: N,S,E,W
+    chamfer_size: 2
+    material: wall_2
+    windows: w;w;w;w;w;w;w;w
+    window_width: 2
+    window_height: 11
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 3
+  - type: chamfered_roof
+    x: -3
+    y: -3
+    z: 32
+    w: 6
+    d: 6
+    h: 16
+    chamfer: N,S,E,W
+    chamfer_size: 2
+    pitch: 4.5
+    overhang: 0.5
+    roof_material: roof_1
+    wall_material: wall_2
+    ridge_material: metalwork
+    ridge_detail: true
+  - type: vertical_cylinder
+    x: -0.5
+    y: -0.5
+    z: 45
+    radius: 0.4
+    h: 10
+    material: metalwork
+objects:
+- type: group
+  name: Skyscraper 2 Baronial Experiment
+  x: 8
+  y: 8
+  z: 0
+  objects:
+  - type: open_storey
+    x: 0
+    y: 0
+    z: 0
+    w: 48
+    d: 48
+    h: 32
+    post_spacing: 8
+    post_width: 4
+    beam_height: 4
+    beam_width: 3
+    material: wall_1
+    beam_material: wall_1
+  - type: storey
+    x: 4
+    y: 4
+    z: 0
+    w: 40
+    d: 40
+    h: 32
+    material: wall_2
+    windows: w,w,d,w,w;w,w,d,w,w;w,w,w,w,w;w,w,w,w,w
+    window_width: 7
+    window_height: 24
+    door_width: 6
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 10
+    y: 48
+    z: 0
+    w: 28
+    d: 6
+    h: 28
+    material: wall_2
+    windows: w,d,w;w;0;w
+    window_width: 7
+    window_height: 12
+    door_width: 6
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: flat_parapet_roof
+    x: 10
+    y: 48
+    z: 28
+    w: 28
+    d: 6
+    parapet_height: 2
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: block
+    x: -2
+    y: -2
+    z: 0
+    w: 18
+    d: 18
+    h: 32
+    material: wall_2
+  - type: storey
+    x: -2
+    y: -2
+    z: 32
+    w: 18
+    d: 18
+    h: 16
+    z_repeat_count: 35
+    z_repeat_distance: 16
+    material: wall_2
+    windows: 0;0;w;w
+    window_width: 6
+    window_height: 12
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 0
+    y: 0
+    z: 32
+    w: 48
+    d: 48
+    h: 16
+    z_repeat_count: 18
+    z_repeat_distance: 16
+    material: wall_1
+    windows: w,w,w,w,w,w;w,w,w,w,w,w;w,w,w,w,w,w;w,w,w,w,w,w
+    window_width: 5
+    window_height: 10
+    window_style: uk_aluminium
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: -1
+    y: -1
+    z: 128
+    w: 50
+    d: 50
+    h: 2
+    z_repeat_count: 2
+    z_repeat_distance: 96
+    material: wall_2
+  - type: block
+    x: -1
+    y: -1
+    z: 320
+    w: 50
+    d: 50
+    h: 2
+    material: wall_2
+  - type: storey
+    x: 1
+    y: 1
+    z: 322
+    w: 46
+    d: 46
+    h: 12
+    material: wall_1
+    windows: w,w,w,w,w;w,w,w,w,w;w,w,w,w,w;w,w,w,w,w
+    window_width: 6
+    window_height: 8
+    window_style: uk_victorian_industrial
+    frame_material: metalwork
+    glass_material: roof_1
+    feature_spacing: 8
+  - type: block
+    x: -1
+    y: -1
+    z: 334
+    w: 50
+    d: 50
+    h: 2
+    material: wall_2
+  - type: group
+    name: Terrace 1 Baronial Crown
+    x: 0
+    y: 0
+    z: 336
+    objects:
+    - type: flat_parapet_roof
+      x: 0
+      y: 32
+      z: 0
+      w: 48
+      d: 16
+      parapet_height: 4
+      parapet_thickness: 2
+      roof_material: roof_1
+      wall_material: wall_2
+    - type: pitched_roof
+      x: 16
+      y: 32
+      z: 2
+      w: 16
+      d: 16
+      pitch: '2:1'
+      orientation: y
+      end1: gable
+      end2: parapet
+      overhang: 0
+      thickness: 2
+      roof_material: roof_1
+      wall_material: wall_2
+      parapet_material: wall_2
+      ridge_material: metalwork
+      ridge_detail: true
+  - type: storey
+    x: 0
+    y: 0
+    z: 336
+    w: 48
+    d: 32
+    h: 16
+    z_repeat_count: 9
+    z_repeat_distance: 16
+    material: wall_1
+    windows: w,w,w,w,w,w;w,w,w,w;w,w,w,w,w,w;w,w,w,w
+    window_width: 5
+    window_height: 10
+    window_style: uk_aluminium
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: -1
+    y: -1
+    z: 432
+    w: 50
+    d: 34
+    h: 2
+    material: wall_2
+  - type: group
+    name: Terrace 2 Baronial Crown
+    x: 0
+    y: 0
+    z: 480
+    objects:
+    - type: flat_parapet_roof
+      x: 32
+      y: 0
+      z: 0
+      w: 16
+      d: 32
+      parapet_height: 4
+      parapet_thickness: 2
+      roof_material: roof_1
+      wall_material: wall_2
+    - type: pitched_roof
+      x: 32
+      y: 9
+      z: 2
+      w: 16
+      d: 14
+      pitch: '2:1'
+      orientation: x
+      end1: gable
+      end2: parapet
+      overhang: 0
+      thickness: 2
+      roof_material: roof_1
+      wall_material: wall_2
+      parapet_material: wall_2
+      ridge_material: metalwork
+      ridge_detail: true
+  - type: storey
+    x: 0
+    y: 0
+    z: 480
+    w: 32
+    d: 32
+    h: 16
+    z_repeat_count: 5
+    z_repeat_distance: 16
+    material: wall_1
+    windows: w,w,w,w;w,w,w,w;w,w,w,w;w,w,w,w
+    window_width: 5
+    window_height: 10
+    window_style: uk_aluminium
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 11
+    y: 32
+    z: 438
+    w: 10
+    d: 2
+    h: 5
+    material: wall_2
+  - type: block
+    x: 9
+    y: 32
+    z: 443
+    w: 14
+    d: 4
+    h: 5
+    chamfer: S,W
+    chamfer_size: 2
+    material: wall_2
+  - type: storey
+    x: 8
+    y: 30
+    z: 448
+    w: 16
+    d: 6
+    h: 16
+    z_repeat_count: 7
+    z_repeat_distance: 16
+    chamfer: S,W
+    chamfer_size: 3
+    material: wall_2
+    windows:
+      sw: w,w
+      s: w
+      w: w
+    window_width: 4
+    window_height: 11
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 5
+  - type: chamfered_roof
+    x: 8
+    y: 30
+    z: 560
+    w: 16
+    d: 6
+    chamfer: S,W
+    chamfer_size: 3
+    gables: NE
+    pitch: '2:1'
+    overhang: 0
+    thickness: 2
+    roof_material: roof_1
+    wall_material: wall_2
+    ridge_material: metalwork
+    ridge_detail: true
+  - type: group
+    name: Main Baronial Crown
+    x: 0
+    y: 0
+    z: 560
+    objects:
+    - type: flat_parapet_roof
+      x: 0
+      y: 0
+      z: 0
+      w: 32
+      d: 32
+      parapet_height: 6
+      parapet_thickness: 2
+      roof_material: roof_1
+      wall_material: wall_2
+    - type: storey
+      x: 2
+      y: 2
+      z: 0
+      w: 28
+      d: 28
+      h: 16
+      material: wall_2
+      windows: w,w,w;w,w,w;w,w,w;w,w,w
+      window_width: 6
+      window_height: 11
+      window_style: uk_aluminium
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: flat_parapet_roof
+      x: 2
+      y: 2
+      z: 16
+      w: 28
+      d: 28
+      material: wall_2
+      roof_material: roof_1
+      parapet_thickness: 2
+  - type: group
+    name: Core Baronial Caphouse
+    x: 0
+    y: 0
+    z: 584
+    objects:
+    - type: block
+      x: -3
+      y: -3
+      z: 0
+      w: 20
+      d: 20
+      h: 4
+      material: wall_2
+    - type: block
+      x: -4
+      y: -4
+      z: 4
+      w: 22
+      d: 22
+      h: 4
+      material: wall_2
+    - type: storey
+      x: -3
+      y: -3
+      z: 8
+      w: 20
+      d: 20
+      h: 16
+      z_repeat_count: 2
+      z_repeat_distance: 16
+      material: wall_2
+      windows: w,w;w,w;w,w;w,w
+      window_width: 6
+      window_height: 11
+      window_style: uk_aluminium
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 8
+    - type: block
+      x: -4
+      y: -4
+      z: 40
+      w: 22
+      d: 22
+      h: 3
+      material: wall_2
+    - type: group
+      name: Caphouse Pinnacles
+      use: caphouse_pinnacle
+      x: -3
+      y: -3
+      z: 8
+      x_repeat_count: 2
+      x_repeat_distance: 20
+      y_repeat_count: 2
+      y_repeat_distance: 20
+    - type: chamfered_roof
+      x: -3
+      y: -3
+      z: 43
+      w: 20
+      d: 20
+      h: 36
+      chamfer: N,S,E,W
+      chamfer_size: 4
+      pitch: 3.5
+      overhang: 0.5
+      roof_material: roof_1
+      wall_material: wall_2
+      ridge_material: metalwork
+      ridge_detail: true
+    - type: vertical_cylinder
+      x: 6.5
+      y: 6.5
+      z: 75
+      radius: 1.1
+      h: 22
+      material: metalwork
+    - type: vertical_cylinder
+      x: 6.5
+      y: 6.5
+      z: 97
+      radius: 0.5
+      h: 20
+      material: metalwork

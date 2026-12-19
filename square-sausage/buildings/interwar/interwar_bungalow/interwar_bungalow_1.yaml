@@ -1,0 +1,190 @@
+output_prefix: interwar_bungalow_1
+canvas_height: 256
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: brick
+  wall_2: wood
+  roof_1: tiles
+  roof_2: flat_roof
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 0
+  y: 54
+  w: 32
+  d: 10
+  material: concrete
+  snow: false
+- type: rect
+  x: 32
+  y: 42
+  w: 32
+  d: 22
+  material: concrete
+  snow: false
+- type: rect
+  x: 8
+  y: 8
+  w: 32
+  d: 8
+  material: paving
+  snow: false
+objects:
+- type: group
+  name: bungalow
+  x: 8
+  y: 16
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 32
+    d: 40
+    h: 24
+    material: wall_1
+    windows: 0,w,d,w;w,0,w,0,w
+    window_width: 6;6;4,6,6,4;6
+    window_style: uk_victorian_sash
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: pitched_roof
+    x: 0
+    y: -2
+    z: 24
+    w: 32
+    d: 44
+    pitch: '1:1'
+    orientation: y
+    end1: full_hip
+    end2: full_hip
+    roof_material: roof_1
+    wall_material: wall_1
+    overhang: 0
+    fascia: false
+  - type: group
+    name: chimneys NW
+    y_repeat_count: 2
+    y_repeat_distance: 16
+    objects:
+    - type: pitched_roof
+      x: 0
+      y: 8
+      z: 24
+      w: 12
+      d: 8
+      pitch: '2:1'
+      orientation: x
+      end1: parapet
+      end2: gable
+      overhang: 0
+      fascia: false
+      roof_material: roof_1
+      wall_material: wall_1
+    - type: chimney
+      x: 0
+      y: 11
+      z: 0
+      w: 2
+      d: 2
+      h: 48
+      material: wall_1
+      pot_material: wall_1
+  - type: group
+    name: chimneys SE
+    objects:
+    - type: pitched_roof
+      x: 20
+      y: 8
+      z: 24
+      w: 12
+      d: 8
+      pitch: '2:1'
+      orientation: x
+      end1: gable
+      end2: parapet
+      overhang: 0
+      fascia: false
+      roof_material: roof_1
+      wall_material: wall_1
+    - type: chimney
+      x: 30
+      y: 11
+      z: 0
+      w: 2
+      d: 2
+      h: 48
+      material: wall_1
+      pot_material: wall_1
+  - type: vertical_cylinder
+    x: 1
+    y: -1
+    z: 0
+    radius: 0.3
+    h: 23
+    material: metalwork
+  - type: vertical_cylinder
+    x: 1
+    y: 32
+    z: 0
+    radius: 0.3
+    h: 23
+    material: metalwork
+- type: group
+  name: Garage
+  x: 40
+  y: 34
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 12
+    d: 16
+    h: 24
+    material: wall_1
+    windows: d;d,w;0;0
+    window_width: 10;6,4
+    window_style: uk_victorian_industrial;uk_victorian_sash
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 12;8
+  - type: flat_roof
+    x: 0
+    y: 0
+    z: 24
+    w: 12
+    d: 16
+    roof_material: roof_2
+    facia: true
+    overhang: 1
+- type: fence
+  x: 7,1
+  y: 54,54
+  z: 0
+  h: 12
+  post_spacing: 8
+  post_width: 4
+  post_height: 14
+  material: wall_2
+- type: fence
+  x: 62,53
+  y: 42,42
+  z: 0
+  h: 12
+  post_spacing: 8
+  post_width: 4
+  post_height: 14
+  material: wall_2

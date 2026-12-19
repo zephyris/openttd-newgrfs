@@ -1,0 +1,249 @@
+output_prefix: office_tower_4
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: flat_roof
+  roof_2: none
+  woodwork: none
+objects:
+- type: group
+  name: Office tower 4
+  x: 10
+  y: 10
+  z: 0
+  objects:
+  - type: open_storey
+    x: 0
+    y: 0
+    z: 0
+    w: 44
+    d: 44
+    h: 32
+    post_spacing: 8
+    post_width: 4
+    beam_height: 3
+    beam_width: 2
+    material: wall_2
+    beam_material: wall_2
+  - type: storey
+    x: 4
+    y: 4
+    z: 0
+    w: 36
+    d: 36
+    h: 32
+    material: wall_2
+    windows: w,d,w,w;w,d,w,w;w,w,w,w;w,w,w,w
+    window_width: 7
+    window_height: 24
+    door_width: 6
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: storey
+    x: 8
+    y: 44
+    z: 0
+    w: 28
+    d: 8
+    h: 16
+    material: wall_2
+    windows: w,d,w;w;0;w
+    window_width: 7
+    window_height: 12
+    door_width: 6
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: flat_parapet_roof
+    x: 8
+    y: 44
+    z: 16
+    w: 28
+    d: 8
+    parapet_height: 2
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 32
+    w: 44
+    d: 44
+    h: 16
+    z_repeat_count: 15
+    z_repeat_distance: 16
+    material: wall_1
+    windows: w;w;w;w,w,0,w,w
+    window_width: 6
+    window_height: 10
+    window_style: uk_aluminium
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: -1
+    y: -1
+    z: 272
+    w: 46
+    d: 46
+    h: 4
+    material: wall_2
+  - type: block
+    x: 16
+    y: 42
+    w: 8
+    d: 4
+    h: 272
+    material: wall_2
+    z: 0
+  - type: storey
+    x: 1
+    y: 1
+    z: 276
+    w: 42
+    d: 42
+    h: 12
+    material: wall_1
+    windows: w,0,w,0,w;w,0,w,0,w;w,0,w,0,w;w,0,w,0,w
+    window_width: 6
+    window_height: 8
+    window_style: uk_victorian_industrial
+    frame_material: metalwork
+    glass_material: roof_1
+    feature_spacing: 8
+  - type: block
+    x: -1
+    y: -1
+    z: 288
+    w: 46
+    d: 46
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 0
+    z: 292
+    w: 44
+    d: 44
+    h: 16
+    z_repeat_count: 3
+    z_repeat_distance: 16
+    material: wall_1
+    windows: w
+    window_width: 7
+    window_height: 10
+    window_style: uk_aluminium
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: group
+    name: Roof
+    x: 0
+    y: 0
+    z: 340
+    objects:
+    - type: flat_parapet_roof
+      x: 0
+      y: 0
+      z: 0
+      w: 44
+      d: 44
+      parapet_height: 4
+      parapet_thickness: 2
+      roof_material: roof_1
+      wall_material: wall_1
+    - type: fence
+      x: 2,42,42,2,2
+      y: 2,2,42,42,2
+      z: 4
+      h: 4
+      post_spacing: 8
+      post_width: 1
+      panel: false
+      rails: 2
+      rail_height: 2
+      closed: true
+      material: metalwork
+    - type: storey
+      x: 17
+      y: 17
+      z: 0
+      w: 10
+      d: 10
+      h: 16
+      material: wall_2
+      windows: d;0;w;0
+      door_width: 5
+      window_width: 6
+      window_style: uk_victorian_industrial
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 6
+    - type: flat_roof
+      x: 17
+      y: 17
+      z: 16
+      w: 10
+      d: 10
+      material: roof_1
+    - type: block
+      x: 6
+      y: 6
+      z: 0
+      w: 6
+      d: 6
+      h: 4
+      x_repeat_count: 2
+      x_repeat_distance: 26
+      y_repeat_count: 2
+      y_repeat_distance: 26
+      material: wall_2
+    - type: block
+      x: 7
+      y: 7
+      z: 4
+      w: 4
+      d: 4
+      h: 2
+      x_repeat_count: 2
+      x_repeat_distance: 26
+      y_repeat_count: 2
+      y_repeat_distance: 26
+      material: roof_1
+    - type: pipe
+      x: 9,9,17
+      y: 9,20,20
+      z: 2,2,2
+      radius: 1.0
+      material: metalwork
+    - type: pipe
+      x: 35,35,27
+      y: 9,20,20
+      z: 3,3,3
+      radius: 1.0
+      material: metalwork
+    - type: pipe
+      x: 9,9,17
+      y: 35,24,24
+      z: 2,2,2
+      radius: 1.0
+      material: metalwork
+    - type: pipe
+      x: 35,35,27
+      y: 35,24,24
+      z: 2,2,2
+      radius: 1.0
+      material: metalwork

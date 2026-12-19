@@ -1,0 +1,52 @@
+# Chain-link security fence - adjacent pair with 16-unit openings (24-16-24)
+output_prefix: "chainfences_gap_pair"
+canvas_height: 256
+
+colours:
+  metalwork: 0x03..0x0A
+
+objects:
+  - type: fence
+    x: 0,24
+    y: 63,63
+    z: 0
+    h: 12
+    post_spacing: 8
+    post_width: 4
+    material: metalwork
+    panel: true
+    panel_style: mesh
+    rails: 1
+  - type: fence
+    x: 40,63
+    y: 63,63
+    z: 0
+    h: 12
+    post_spacing: 8
+    post_width: 4
+    material: metalwork
+    panel: true
+    panel_style: mesh
+    rails: 1
+  - type: fence
+    x: 63,63
+    y: 0,24
+    z: 0
+    h: 12
+    post_spacing: 8
+    post_width: 4
+    material: metalwork
+    panel: true
+    panel_style: mesh
+    rails: 1
+  - type: fence
+    x: 63,63
+    y: 40,63
+    z: 0
+    h: 12
+    post_spacing: 8
+    post_width: 4
+    material: metalwork
+    panel: true
+    panel_style: mesh
+    rails: 1

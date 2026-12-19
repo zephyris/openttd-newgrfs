@@ -1,0 +1,43 @@
+# Standard stone/brick boundary wall - single edge with 16-unit opening (24-16-24)
+output_prefix: "walls_gap_single"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: stone
+
+objects:
+  - type: wall
+    x: 0,24
+    y: 63,63
+    z: 0
+    h: 12
+    material: wall_1
+  - type: post
+    x: 24
+    y: 63
+    z: 0
+    h: 14
+    width: 4
+    material: wall_1
+  - type: wall
+    x: 40,63
+    y: 63,63
+    z: 0
+    h: 12
+    material: wall_1
+  - type: post
+    x: 40
+    y: 63
+    z: 0
+    h: 14
+    width: 4
+    material: wall_1

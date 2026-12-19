@@ -1,0 +1,213 @@
+# Park tile variant: 0-way enclosed square (no paths, 4 benches)
+output_prefix: "park_0way"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: wood
+  roof_1: none
+
+ground:
+  # Transparent climate grass base
+  - type: rect
+    material: grass
+  # Central concrete square (20..44 x 20..44)
+  - type: rect
+    x: 20
+    y: 20
+    w: 24
+    d: 24
+    material: concrete
+    snow: false
+
+objects:
+  # SW edge park bench (facing NE into central square) + backing hedge
+  - type: group
+    name: "SW bench"
+    x: 28
+    y: 41
+    z: 0
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 2
+        w: 8
+        d: 3
+        h: 2
+        material: wall_1
+      - type: block
+        x: 0
+        y: 2
+        z: 4
+        w: 8
+        d: 1
+        h: 4
+        material: wall_1
+      - type: line
+        x: -0.5,-0.5,-0.5,-0.5
+        y: 0,0,3,3
+        z: 0,6,6,0
+        width: 2
+        x_repeat_count: 2
+        x_repeat_distance: 8.5
+        material: roof_1
+  - type: block
+    x: 27
+    y: 45
+    z: 0
+    w: 10
+    d: 2
+    h: 5
+    material: foliage_1
+  # SE edge park bench (facing NW into central square) + backing hedge
+  - type: group
+    name: "SE bench"
+    x: 41
+    y: 28
+    z: 0
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 2
+        w: 3
+        d: 8
+        h: 2
+        material: wall_1
+      - type: block
+        x: 2
+        y: 0
+        z: 4
+        w: 1
+        d: 8
+        h: 4
+        material: wall_1
+      - type: line
+        x: 0,0,3,3
+        y: -0.5,-0.5,-0.5,-0.5
+        z: 0,6,6,0
+        width: 2
+        y_repeat_count: 2
+        y_repeat_distance: 8.5
+        material: roof_1
+  - type: block
+    x: 45
+    y: 27
+    z: 0
+    w: 2
+    d: 10
+    h: 5
+    material: foliage_1
+  # NW edge park bench (facing SE into central square) + backing hedge
+  - type: group
+    name: "NW bench"
+    x: 20
+    y: 28
+    z: 0
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 2
+        w: 3
+        d: 8
+        h: 2
+        material: wall_1
+      - type: block
+        x: 0
+        y: 0
+        z: 4
+        w: 1
+        d: 8
+        h: 4
+        material: wall_1
+      - type: line
+        x: 0,0,3,3
+        y: -0.5,-0.5,-0.5,-0.5
+        z: 0,6,6,0
+        width: 2
+        y_repeat_count: 2
+        y_repeat_distance: 8.5
+        material: roof_1
+  - type: block
+    x: 17
+    y: 27
+    z: 0
+    w: 2
+    d: 10
+    h: 5
+    material: foliage_1
+  # NE edge park bench (facing SW into central square) + backing hedge
+  - type: group
+    name: "NE bench"
+    x: 28
+    y: 20
+    z: 0
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 2
+        w: 8
+        d: 3
+        h: 2
+        material: wall_1
+      - type: block
+        x: 0
+        y: 0
+        z: 4
+        w: 8
+        d: 1
+        h: 4
+        material: wall_1
+      - type: line
+        x: -0.5,-0.5,-0.5,-0.5
+        y: 0,0,3,3
+        z: 0,6,6,0
+        width: 2
+        x_repeat_count: 2
+        x_repeat_distance: 8.5
+        material: roof_1
+  - type: block
+    x: 27
+    y: 17
+    z: 0
+    w: 10
+    d: 2
+    h: 5
+    material: foliage_1
+  # Corner ornamental shrubs (well clear of perimeter hedges/railings)
+  - type: sphere
+    x: 12
+    y: 12
+    z: 2
+    radius: 2.2
+    material: foliage_3
+  - type: sphere
+    x: 52
+    y: 12
+    z: 2
+    radius: 2.2
+    material: foliage_4
+  - type: sphere
+    x: 12
+    y: 52
+    z: 2
+    radius: 2.2
+    material: foliage_4
+  - type: sphere
+    x: 52
+    y: 52
+    z: 2
+    radius: 2.2
+    material: foliage_3

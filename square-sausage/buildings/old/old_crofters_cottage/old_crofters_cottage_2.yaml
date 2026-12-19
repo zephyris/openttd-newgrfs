@@ -1,0 +1,153 @@
+# Crofters cottage 2 - Gable-ended croft with rear single-slope scullery
+output_prefix: "old_crofters_cottage_2"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: stone
+  wall_2: none
+  roof_1: tiles
+  roof_2: corrugated_iron
+
+ground:
+  # Transparent grass base (OpenTTD climate grass shows through)
+  - type: rect
+    material: grass
+  # Front path to street
+  - type: rect
+    x: 22
+    y: 42
+    w: 8
+    d: 22
+    material: concrete
+    snow: false
+
+objects:
+  # cottage 2
+  - type: group
+    name: "cottage 2"
+    x: 10
+    y: 18
+    z: 0
+    objects:
+      # Ground floor
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 32
+        d: 24
+        h: 20
+        material: wall_1
+        windows: w,d,0,w;0
+        window_width: 6,6,5,6;6
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      # Main pitched roof (standard gable ends)
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 20
+        w: 32
+        d: 24
+        pitch: "1:1"
+        orientation: "x"
+        end1: "gable"
+        end2: "gable"
+        roof_material: roof_1
+        wall_material: wall_1
+        overhang: 1
+        fascia: true
+
+      # Rear scullery lean-to
+      - type: storey
+        x: 6
+        y: -10
+        z: 0
+        w: 20
+        d: 10
+        h: 15
+        material: wall_1
+        windows: 0;w;w,0;0
+        window_width: 5
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 8
+      - type: single_slope_roof
+        x: 6
+        y: -10
+        z: 15
+        w: 20
+        d: 10
+        roof_material: roof_2
+        wall_material: wall_1
+        raised_edge: "SW"
+        pitch: "1:1"
+        overhang: 1
+        fascia: false
+
+      # Chimneys at ends
+      - type: chimney
+        x: 0
+        y: 11
+        z: 0
+        w: 2
+        d: 2
+        h: 44
+        material: wall_1
+        pot_material: wall_2
+      - type: chimney
+        x: 30
+        y: 11
+        z: 0
+        w: 2
+        d: 2
+        h: 44
+        material: wall_1
+        pot_material: wall_2
+
+      # Drainpipes
+      - type: line
+        x: 2,2
+        y: 24.5,24.5
+        z: 0,19
+        width: 3
+        material: metalwork
+      - type: line
+        x: 30,30
+        y: 24.5,24.5
+        z: 0,19
+        width: 3
+        material: metalwork
+      - type: line
+        x: 24,24
+        y: -10.5,-10.5
+        z: 0,14
+        width: 3
+        material: metalwork
+
+  # Sparse foliage
+  - type: group
+    name: "plants"
+    x: 0
+    y: 0
+    z: 0
+    objects:
+      - type: sphere
+        x: 13
+        y: 14
+        z: 3
+        radius: 3
+        material: foliage_3

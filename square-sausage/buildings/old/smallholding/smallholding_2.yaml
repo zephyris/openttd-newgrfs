@@ -1,0 +1,215 @@
+# Rural smallholding - Variant 2 (narrow west strip garden, central-east gabled barn + lean-to, small orchard)
+# Perimeter dry-stone walls are provided by NML bitmask walls.
+output_prefix: "smallholding_2"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+textures:
+  wall_1: stone
+  wall_2: wood
+  roof_1: tiles
+  roof_2: corrugated_iron
+
+ground:
+  - type: rect
+    material: grass
+  # Long narrow fenced vegetable strip along west side
+  - type: rect
+    x: 8
+    y: 12
+    w: 12
+    d: 34
+    material: soil
+  # Worn stone/paving yard in front of barn
+  - type: rect
+    x: 32
+    y: 36
+    w: 10
+    d: 14
+    material: paving
+    snow: false
+
+objects:
+  # Compact gabled stone barn + wooden lean-to store on east side
+  - type: group
+    name: "stone_barn"
+    x: 42
+    y: 28
+    z: 0
+    objects:
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 14
+        d: 20
+        h: 16
+        material: wall_1
+        windows: 0;0;w;w,d
+        window_width: 4
+        door_width: 5
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 7
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 16
+        w: 14
+        d: 20
+        pitch: "1:1"
+        orientation: "y"
+        end1: "gable"
+        end2: "gable"
+        roof_material: roof_2
+        wall_material: wall_1
+        overhang: 0.5
+        fascia: false
+      # Small timber lean-to tool/log store on north end of barn
+      - type: storey
+        x: 2
+        y: -8
+        z: 0
+        w: 10
+        d: 8
+        h: 12
+        material: wall_2
+        windows: 0;0;0;d
+        door_width: 5
+        window_style: uk_georgian_sash
+        frame_material: woodwork
+        glass_material: glass
+        feature_spacing: 6
+      - type: single_slope_roof
+        x: 2
+        y: -8
+        z: 12
+        w: 10
+        d: 8
+        pitch: "0.75"
+        raised_edge: SW
+        roof_material: roof_2
+        wall_material: wall_2
+        overhang: 0.5
+        fascia: false
+      # Stacked timber / stone trough
+      - type: block
+        x: -6
+        y: 16
+        z: 0
+        w: 5
+        d: 3
+        h: 3
+        material: wall_2
+
+  # Long narrow fenced strip garden on west side
+  - type: group
+    name: "strip_garden"
+    x: 8
+    y: 12
+    z: 0
+    objects:
+      - type: fence
+        x: 0,12,12,0,0
+        y: 0,0,34,34,6
+        z: 0
+        h: 7
+        material: wall_2
+        closed: false
+        post_spacing: 6
+        post_width: 2
+        panel: false
+        rails: 2
+        rail_height: 2
+      # Upper bed: leafy crops
+      - type: sphere
+        x: 3
+        y: 3
+        z: 1
+        radius: 1.5
+        x_repeat_count: 2
+        x_repeat_distance: 5
+        y_repeat_count: 4
+        y_repeat_distance: 4
+        material: foliage_4
+      # Lower bed: taller bean poles + compost bin
+      - type: block
+        x: 3
+        y: 20
+        z: 0
+        w: 1
+        d: 1
+        h: 5
+        x_repeat_count: 2
+        x_repeat_distance: 5
+        y_repeat_count: 3
+        y_repeat_distance: 4
+        material: foliage_1
+      - type: block
+        x: 2
+        y: 30
+        z: 0
+        w: 4
+        d: 3
+        h: 3
+        material: wall_2
+
+  # Small 3-tree rustic orchard in NE grassy corner
+  - type: group
+    name: "orchard"
+    x: 28
+    y: 8
+    z: 0
+    objects:
+      - type: block
+        x: 4
+        y: 4
+        z: 0
+        w: 2
+        d: 2
+        h: 8
+        material: wall_2
+      - type: sphere
+        x: 5
+        y: 5
+        z: 10
+        radius: 4
+        material: foliage_2
+      - type: block
+        x: 18
+        y: 2
+        z: 0
+        w: 2
+        d: 2
+        h: 7
+        material: wall_2
+      - type: sphere
+        x: 19
+        y: 3
+        z: 9
+        radius: 3.5
+        material: foliage_3
+      - type: block
+        x: 12
+        y: 12
+        z: 0
+        w: 2
+        d: 2
+        h: 6
+        material: wall_2
+      - type: sphere
+        x: 13
+        y: 13
+        z: 8
+        radius: 3
+        material: foliage_1

@@ -1,0 +1,172 @@
+# Scottish churchyard / graveyard variant 1: three parallel rows of headstones with natural gaps
+output_prefix: "graveyard_1"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+
+objects:
+  # Row 1 (back, y: 12): 4 headstones + gap + 2 headstones
+  - type: group
+    name: "Row 1 left"
+    x: 8
+    y: 12
+    z: 0
+    x_repeat_count: 4
+    x_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 4
+        d: 1
+        h: 8
+        material: wall_1
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 8
+        radius: 2
+        length: 1
+        axis: y
+        material: wall_1
+
+  - type: group
+    name: "Row 1 right"
+    x: 45
+    y: 12
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 4
+        d: 1
+        h: 9
+        material: wall_2
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 9
+        radius: 2
+        length: 1
+        axis: y
+        material: wall_2
+
+  # Row 2 (middle, y: 30): 3 headstones + gap + 3 headstones
+  - type: group
+    name: "Row 2 left"
+    x: 10
+    y: 30
+    z: 0
+    x_repeat_count: 3
+    x_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 4
+        d: 1
+        h: 7
+        material: concrete
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 7
+        radius: 2
+        length: 1
+        axis: y
+        material: concrete
+
+  - type: group
+    name: "Row 2 right"
+    x: 39
+    y: 30
+    z: 0
+    x_repeat_count: 3
+    x_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 4
+        d: 1
+        h: 8
+        material: wall_1
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 8
+        radius: 2
+        length: 1
+        axis: y
+        material: wall_1
+
+  # Row 3 (front, y: 48): 4 headstones + gap + 2 headstones
+  - type: group
+    name: "Row 3 left"
+    x: 8
+    y: 48
+    z: 0
+    x_repeat_count: 4
+    x_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 4
+        d: 1
+        h: 8
+        material: wall_2
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 8
+        radius: 2
+        length: 1
+        axis: y
+        material: wall_2
+
+  - type: group
+    name: "Row 3 right"
+    x: 45
+    y: 48
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 4
+        d: 1
+        h: 7
+        material: concrete
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 7
+        radius: 2
+        length: 1
+        axis: y
+        material: concrete

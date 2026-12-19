@@ -1,0 +1,468 @@
+output_prefix: modern_warehouse_2x2_4
+tiles:
+- 2
+- 2
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+textures:
+  wall_1: corrugated_iron
+  wall_2: none
+  roof_1: none
+  roof_2: none
+  woodwork: none
+definitions:
+  roof_vent:
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 0
+    radius: 2.6
+    h: 4.5
+    material: metalwork
+    open_ends: true
+    thickness: 0.6
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 1
+    radius: 2.0
+    h: 3.5
+    material:
+      colour: 0x01..0x08
+      texture: corrugated_iron
+  - type: vertical_cylinder
+    x: 0
+    y: 0
+    z: 5
+    radius: 3.0
+    h: 1.5
+    material: wall_2
+objects:
+- type: group
+  name: High-bay modern cold-store
+  x: 8
+  y: 8
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 112
+    d: 88
+    h: 48
+    material: wall_1
+    windows: 0;0;0,d,0,0,0,d,0;0
+    door_width: 12
+    window_style: uk_victorian_industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 16
+  - type: block
+    x: -1
+    y: 12
+    z: 0
+    w: 1
+    d: 2
+    h: 48
+    y_repeat_count: 4
+    y_repeat_distance: 20
+    material: wall_2
+  - type: block
+    x: 112
+    y: 12
+    z: 0
+    w: 1
+    d: 2
+    h: 48
+    y_repeat_count: 4
+    y_repeat_distance: 20
+    material: wall_2
+  - type: block
+    x: 14
+    y: -1
+    z: 0
+    w: 2
+    d: 1
+    h: 48
+    x_repeat_count: 5
+    x_repeat_distance: 20
+    material: wall_2
+  - type: block
+    x: -1
+    y: -1
+    z: 44
+    w: 114
+    d: 90
+    h: 3
+    material: woodwork
+  - type: flat_parapet_roof
+    x: 0
+    y: 0
+    z: 48
+    w: 112
+    d: 88
+    parapet_height: 5
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: pitched_roof
+    x: 4
+    y: 4
+    z: 49
+    w: 104
+    d: 38
+    y_repeat_count: 2
+    y_repeat_distance: 42
+    pitch: 0.14
+    orientation: x
+    end1: gable
+    end2: gable
+    overhang: 0
+    thickness: 1
+    fascia: false
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: fence
+    x: 1,111,111,1
+    y: 1,1,87,87
+    z: 53
+    h: 8
+    panel: false
+    rails: 2
+    post_width: 1
+    post_spacing: 10
+    material: metalwork
+    closed: true
+  - type: group
+    name: Refrigeration chillers
+    x: 14
+    y: 14
+    z: 50
+    x_repeat_count: 2
+    x_repeat_distance: 26
+    snow: false
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 20
+      d: 14
+      h: 9
+      material: wall_2
+    - type: block
+      x: 1
+      y: 13.5
+      z: 1
+      w: 18
+      d: 1
+      h: 7
+      material:
+        colour: 0x01..0x08
+        texture: corrugated_iron
+    - type: vertical_cylinder
+      x: 5.5
+      y: 7
+      z: 9
+      radius: 2.8
+      h: 1.8
+      x_repeat_count: 2
+      x_repeat_distance: 9
+      material: metalwork
+      open_ends: true
+      thickness: 0.6
+    - type: vertical_cylinder
+      x: 5.5
+      y: 7
+      z: 9
+      radius: 2.1
+      h: 1.2
+      x_repeat_count: 2
+      x_repeat_distance: 9
+      material:
+        colour: 0x01..0x08
+        texture: corrugated_iron
+  - type: vertical_cylinder
+    x: 78
+    y: 22
+    z: 50
+    radius: 5.0
+    h: 11
+    x_repeat_count: 2
+    x_repeat_distance: 14
+    material: wall_2
+    snow: false
+  - type: vertical_cylinder
+    x: 78
+    y: 22
+    z: 61
+    radius: 3.5
+    h: 2
+    x_repeat_count: 2
+    x_repeat_distance: 14
+    material: metalwork
+    open_ends: true
+    thickness: 0.7
+    snow: false
+  - type: pipe
+    x: 34,78
+    y: 21,21
+    z: 55,55
+    radius: 1.6
+    material: metalwork
+    snow: false
+  - type: pipe
+    x: 24,24,84,84
+    y: 28,38,38,38
+    z: 55,55,55,50
+    radius: 1.5
+    material: metalwork
+    snow: false
+  - type: pipe
+    x: 50,50,50
+    y: 28,38,38
+    z: 55,55,50
+    radius: 1.5
+    material: metalwork
+    snow: false
+  - type: storey
+    x: 0
+    y: 88
+    z: 0
+    w: 88
+    d: 24
+    h: 24
+    material: wall_2
+    windows: d,d,d,d,d;0;0;w
+    door_width: 11
+    window_width: 8
+    window_height: 8
+    vertical_offset: 12
+    window_style: uk_victorian_industrial
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 16
+  - type: storey
+    x: 88
+    y: 88
+    z: 0
+    w: 24
+    d: 24
+    h: 24
+    material: wall_2
+    windows: d,w;w,w;0;0
+    door_width: 6
+    window_width: 8
+    window_height: 16
+    vertical_offset: 4
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 11
+  - type: flat_roof
+    x: 2
+    y: 112
+    z: 16
+    w: 108
+    d: 4
+    overhang: 0
+    thickness: 2
+    fascia: false
+    roof_material: metalwork
+  - type: flat_parapet_roof
+    x: 0
+    y: 88
+    z: 24
+    w: 112
+    d: 24
+    parapet_height: 3
+    parapet_thickness: 1
+    roof_material: roof_1
+    wall_material: woodwork
+  - type: fence
+    x: 1,111,111,1
+    y: 89,89,111,111
+    z: 27
+    h: 9
+    panel: false
+    rails: 2
+    post_width: 1
+    post_spacing: 10
+    material: metalwork
+    closed: true
+- type: group
+  name: Main roof solar arrays
+  x: 20
+  y: 54
+  z: 53
+  x_repeat_count: 3
+  x_repeat_distance: 32
+  objects:
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 25
+    d: 6
+    y_repeat_count: 3
+    y_repeat_distance: 8
+    pitch: '1:1'
+    facing: SW
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 1
+    - 2
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 6
+    d: 25
+    x_repeat_count: 3
+    x_repeat_distance: 8
+    pitch: '1:1'
+    facing: SE
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 2
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 25
+    d: 6
+    y_repeat_count: 3
+    y_repeat_distance: 8
+    pitch: '1:1'
+    facing: NE
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 1
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 6
+    d: 25
+    x_repeat_count: 3
+    x_repeat_distance: 8
+    pitch: '1:1'
+    facing: NW
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 1
+    - 2
+- type: group
+  name: Office roof solar arrays
+  x: 56
+  y: 100
+  z: 25
+  x_repeat_count: 2
+  x_repeat_distance: 24
+  objects:
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 17
+    d: 6
+    y_repeat_count: 2
+    y_repeat_distance: 8
+    pitch: '1:1'
+    facing: SW
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 1
+    - 2
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 6
+    d: 17
+    x_repeat_count: 2
+    x_repeat_distance: 8
+    pitch: '1:1'
+    facing: SE
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 2
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 17
+    d: 6
+    y_repeat_count: 2
+    y_repeat_distance: 8
+    pitch: '1:1'
+    facing: NE
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 1
+    - 3
+  - type: solar_panel
+    x: 0
+    y: 0
+    z: 0
+    w: 6
+    d: 17
+    x_repeat_count: 2
+    x_repeat_distance: 8
+    pitch: '1:1'
+    facing: NW
+    z_offset: 1
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 8
+    panel_length: 6
+    hide_views:
+    - 0
+    - 1
+    - 2

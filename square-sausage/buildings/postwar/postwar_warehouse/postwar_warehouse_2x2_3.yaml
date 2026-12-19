@@ -1,0 +1,281 @@
+# Post-war (1950s-1970s) 2x2 trading estate terrace units (variant 3)
+# Two opposing rows of 3 abutted brick warehouse units (6 units total)
+# flanking a 28-unit central access lane running along Y (x: 50..78)
+output_prefix: "postwar_warehouse_2x2_3"
+tiles: [2, 2]
+canvas_height: 512
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: brick
+  wall_2: none
+  roof_1: corrugated_iron
+  roof_2: none
+  woodwork: none
+
+definitions:
+  # Glazed ridge roof lantern for a 42x36 unit (running along X)
+  unit_lantern_x:
+    - type: storey
+      x: 0
+      y: 0
+      z: 0
+      w: 28
+      d: 6
+      h: 6
+      material: metalwork
+      windows: "w,w,w,w;0;w,w,w,w;0"
+      window_width: 5
+      window_height: 4
+      vertical_offset: 1
+      window_style: uk_victorian_industrial
+      frame_material: metalwork
+      glass_material: glass
+      feature_spacing: 7
+    - type: pitched_roof
+      x: 0
+      y: 0
+      z: 6
+      w: 28
+      d: 6
+      pitch: 0.5
+      orientation: x
+      end1: gable
+      end2: gable
+      overhang: 0.5
+      thickness: 1
+      fascia: false
+      roof_material: roof_1
+      wall_material: metalwork
+
+  # Slender matching-diameter metal flue
+  unit_flue:
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 0
+      radius: 1.3
+      h: 24
+      material: metalwork
+      open_ends: true
+      thickness: 0.4
+    - type: vertical_cylinder
+      x: 0
+      y: 0
+      z: 16
+      radius: 1.7
+      h: 2
+      material: wall_2
+
+objects:
+  # West row: 3 abutted 42x36 warehouse units (x: 8..50, y: 10..118), loading doors facing SE into central lane
+  - type: group
+    name: "West row of 3 abutted units"
+    x: 8
+    y: 10
+    z: 0
+    y_repeat_count: 3
+    y_repeat_distance: 36
+    objects:
+      # Lower loading bay wall (z: 0..20): roller door + personnel door facing SE central lane
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 42
+        d: 36
+        h: 20
+        material: wall_1
+        windows: "0;d,d;0;0"
+        door_width: "12;12,5"
+        window_style: "uk_victorian_industrial;uk_victorian_industrial,uk_upvc;uk_victorian_industrial;uk_victorian_industrial"
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 21;18
+
+      # Concrete ring beam (z: 20..22)
+      - type: block
+        x: 0
+        y: 0
+        z: 20
+        w: 42
+        d: 36
+        h: 2
+        material: wall_2
+
+      # Upper clerestory band (z: 22..32)
+      - type: storey
+        x: 0
+        y: 0
+        z: 22
+        w: 42
+        d: 36
+        h: 10
+        material: wall_1
+        windows: "w,w,w;w,w,w;w,w,w;w,w,w"
+        window_width: 8
+        window_height: 5
+        vertical_offset: 2
+        window_style: uk_victorian_industrial
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 14;12
+
+      # Corrugated iron pitched roof (z: 32)
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 32
+        w: 42
+        d: 36
+        pitch: 0.55
+        orientation: x
+        end1: gable
+        end2: gable
+        overhang: 0.5
+        thickness: 2
+        fascia: false
+        roof_material: roof_1
+        wall_material: wall_1
+        ridge_material: roof_2
+        ridge_detail: true
+
+      # Exterior drainpipes along valleys/eaves (offset 0.5 outside NW & SE walls)
+      - type: vertical_cylinder
+        x: -0.5
+        y: 1
+        z: 0
+        radius: 0.3
+        h: 31
+        x_repeat_count: 2
+        x_repeat_distance: 43
+        material: metalwork
+
+  # Ridge lantern on West middle unit + metal flues on West end units
+  - type: group
+    name: "West middle lantern"
+    use: unit_lantern_x
+    x: 15
+    y: 61
+    z: 40
+
+  - type: group
+    name: "West end flues"
+    use: unit_flue
+    x: 16
+    y: 22
+    z: 32
+    y_repeat_count: 2
+    y_repeat_distance: 72
+    snow: false
+
+  # East row: 3 abutted 42x36 warehouse units (x: 78..120, y: 10..118), loading doors facing NW into central lane
+  - type: group
+    name: "East row of 3 abutted units"
+    x: 78
+    y: 10
+    z: 0
+    y_repeat_count: 3
+    y_repeat_distance: 36
+    objects:
+      # Lower loading bay wall (z: 0..20): roller door + personnel door facing NW central lane
+      - type: storey
+        x: 0
+        y: 0
+        z: 0
+        w: 42
+        d: 36
+        h: 20
+        material: wall_1
+        windows: "0;0;0;d,d"
+        door_width: "12;12;12;5,12"
+        window_style: "uk_victorian_industrial;uk_victorian_industrial;uk_victorian_industrial;uk_upvc,uk_victorian_industrial"
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 21;18
+
+      # Concrete ring beam (z: 20..22)
+      - type: block
+        x: 0
+        y: 0
+        z: 20
+        w: 42
+        d: 36
+        h: 2
+        material: wall_2
+
+      # Upper clerestory band (z: 22..32)
+      - type: storey
+        x: 0
+        y: 0
+        z: 22
+        w: 42
+        d: 36
+        h: 10
+        material: wall_1
+        windows: "w,w,w;w,w,w;w,w,w;w,w,w"
+        window_width: 8
+        window_height: 5
+        vertical_offset: 2
+        window_style: uk_victorian_industrial
+        frame_material: metalwork
+        glass_material: glass
+        feature_spacing: 14;12
+
+      # Corrugated iron pitched roof (z: 32)
+      - type: pitched_roof
+        x: 0
+        y: 0
+        z: 32
+        w: 42
+        d: 36
+        pitch: 0.55
+        orientation: x
+        end1: gable
+        end2: gable
+        overhang: 0.5
+        thickness: 2
+        fascia: false
+        roof_material: roof_1
+        wall_material: wall_1
+        ridge_material: roof_2
+        ridge_detail: true
+
+      # Exterior drainpipes along valleys/eaves (offset 0.5 outside NW & SE walls)
+      - type: vertical_cylinder
+        x: -0.5
+        y: 1
+        z: 0
+        radius: 0.3
+        h: 31
+        x_repeat_count: 2
+        x_repeat_distance: 43
+        material: metalwork
+
+  # Ridge lanterns on East outer units + paired flues on East middle unit
+  - type: group
+    name: "East outer lanterns"
+    use: unit_lantern_x
+    x: 85
+    y: 25
+    z: 40
+    y_repeat_count: 2
+    y_repeat_distance: 72
+
+  - type: group
+    name: "East middle flues"
+    use: unit_flue
+    x: 110
+    y: 60
+    z: 32
+    y_repeat_count: 2
+    y_repeat_distance: 6
+    snow: false

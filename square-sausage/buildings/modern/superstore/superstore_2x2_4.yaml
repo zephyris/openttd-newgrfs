@@ -1,0 +1,364 @@
+output_prefix: superstore_2x2_4
+tiles:
+- 2
+- 2
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  foliage_1: 0x52..0x59
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: corrugated_iron
+  roof_2: none
+  woodwork: none
+ground:
+- type: rect
+  x: 0
+  y: 0
+  w: 128
+  d: 128
+  material: tarmac
+- type: rect
+  x: 0
+  y: 120
+  w: 128
+  d: 8
+  material: paving
+  snow: false
+- type: rect
+  x: 116
+  y: 0
+  w: 12
+  d: 128
+  material: paving
+  snow: false
+- type: rect
+  x: 0
+  y: 0
+  w: 8
+  d: 120
+  material: concrete
+  snow: false
+objects:
+- type: group
+  name: Superstore 4
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: storey
+    x: 8
+    y: 8
+    z: 0
+    w: 108
+    d: 112
+    h: 40
+    material: wall_1
+    windows: 0,w,w,0,w,w,0;0;0,d,0,0,d,0,0;0
+    window_width: 11
+    window_height: 12
+    vertical_offset: 12
+    door_width: 12
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 14
+  - type: block
+    x: 7
+    y: 7
+    z: 36
+    w: 110
+    d: 114
+    h: 3
+    material: woodwork
+  - type: storey
+    x: 92
+    y: 66
+    z: 0
+    w: 30
+    d: 52
+    h: 46
+    material: wall_2
+    windows: 0;w,d,d,w;w,w;0
+    window_width: 9
+    window_height: 30
+    door_width: 10
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 12
+  - type: flat_parapet_roof
+    x: 92
+    y: 66
+    z: 46
+    w: 30
+    d: 52
+    parapet_height: 5
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: flat_parapet_roof
+    x: 8
+    y: 8
+    z: 40
+    w: 108
+    d: 112
+    parapet_height: 5
+    parapet_thickness: 2
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: pitched_roof
+    x: 13
+    y: 13
+    z: 41
+    w: 36
+    d: 28
+    pitch: 0.22
+    orientation: x
+    end1: full_hip
+    end2: full_hip
+    overhang: 0
+    thickness: 1
+    fascia: false
+    x_repeat_count: 2
+    x_repeat_distance: 40
+    y_repeat_count: 3
+    y_repeat_distance: 34
+    roof_material: roof_1
+    wall_material: wall_2
+- type: group
+  name: Roof gubbins
+  x: 0
+  y: 0
+  z: 43
+  objects:
+  - type: pipe
+    x: 59,88
+    y: 46,46
+    z: 2,2
+    radius: 1.0
+    material: metalwork
+  - type: pipe
+    x: 26,59
+    y: 83,83
+    z: 2,2
+    radius: 1.0
+    material: metalwork
+  - type: pipe
+    x: 59,59
+    y: 24,79
+    z: 2,2
+    radius: 1.0
+    material: metalwork
+  - type: block
+    x: 16
+    y: 79
+    z: 0
+    w: 10
+    d: 8
+    h: 5
+    material: wall_2
+  - type: block
+    x: 54
+    y: 79
+    z: 0
+    w: 10
+    d: 8
+    h: 5
+    material: wall_2
+  - type: block
+    x: 86
+    y: 42
+    z: 0
+    w: 10
+    d: 8
+    h: 5
+    material: wall_2
+  - type: block
+    x: 54
+    y: 42
+    z: 0
+    w: 10
+    d: 8
+    h: 5
+    material: wall_2
+  - type: block
+    x: 52
+    y: 14
+    z: 5
+    w: 5
+    d: 8
+    h: 2
+    x_repeat_count: 2
+    x_repeat_distance: 8
+    material: roof_1
+  - type: block
+    x: 50
+    y: 12
+    z: -2
+    w: 18
+    d: 12
+    h: 7
+    material: wall_2
+- type: group
+  name: Ground details (bollards, trolley parks, planters)
+  x: 0
+  y: 0
+  z: 0
+  objects:
+  - type: vertical_cylinder
+    x: 124
+    y: 66
+    z: 0
+    radius: 0.6
+    h: 6
+    y_repeat_count: 3
+    y_repeat_distance: 6
+    material: metalwork
+  - type: vertical_cylinder
+    x: 124
+    y: 106
+    z: 0
+    radius: 0.6
+    h: 6
+    y_repeat_count: 3
+    y_repeat_distance: 6
+    material: metalwork
+  - type: vertical_cylinder
+    x: 60
+    y: 123
+    z: 0
+    radius: 0.6
+    h: 6
+    x_repeat_count: 7
+    x_repeat_distance: 8
+    material: metalwork
+  - type: group
+    name: SE trolley shelters
+    x: 118
+    y: 14
+    z: 0
+    y_repeat_count: 2
+    y_repeat_distance: 26
+    objects:
+    - type: vertical_cylinder
+      x: 1
+      y: 1
+      z: 0
+      radius: 0.4
+      h: 10
+      x_repeat_count: 2
+      x_repeat_distance: 5
+      y_repeat_count: 3
+      y_repeat_distance: 9
+      material: metalwork
+    - type: line
+      x: 6,6
+      y: 1,19
+      z: 4,4
+      thickness: 2
+      material: metalwork
+    - type: block
+      x: 0
+      y: 0
+      z: 10
+      w: 7
+      d: 20
+      h: 1
+      material: glass
+    - type: block
+      x: 6
+      y: 0
+      z: 10
+      w: 1
+      d: 20
+      h: 2
+      material: woodwork
+    - type: block
+      x: 2
+      y: 3
+      z: 1
+      w: 3
+      d: 14
+      h: 3
+      material: metalwork
+    - type: line
+      x: 2,5
+      y: 3,3
+      z: 5,5
+      thickness: 2
+      y_repeat_count: 4
+      y_repeat_distance: 3
+      material: woodwork
+  - type: vertical_cylinder
+    x: 25
+    y: 121
+    z: 0
+    radius: 0.4
+    h: 10
+    x_repeat_count: 3
+    x_repeat_distance: 12
+    y_repeat_count: 2
+    y_repeat_distance: 4
+    material: metalwork
+  - type: line
+    x: 25,49
+    y: 125,125
+    z: 4,4
+    thickness: 2
+    material: metalwork
+  - type: block
+    x: 24
+    y: 120
+    z: 10
+    w: 26
+    d: 6
+    h: 1
+    material: glass
+  - type: block
+    x: 24
+    y: 125
+    z: 10
+    w: 26
+    d: 1
+    h: 2
+    material: woodwork
+  - type: block
+    x: 27
+    y: 122
+    z: 1
+    w: 18
+    d: 2
+    h: 3
+    material: metalwork
+  - type: line
+    x: 27,27
+    y: 122,124
+    z: 5,5
+    thickness: 2
+    x_repeat_count: 6
+    x_repeat_distance: 3
+    material: woodwork
+  - type: block
+    x: 8
+    y: 121
+    z: 0
+    w: 12
+    d: 4
+    h: 2
+    material: wall_2
+  - type: block
+    x: 9
+    y: 122
+    z: 2
+    w: 10
+    d: 2
+    h: 3
+    material: foliage_1

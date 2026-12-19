@@ -1,0 +1,340 @@
+output_prefix: 2020s_flats_1
+canvas_height: 512
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+  grass: 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: tiles
+  roof_2: none
+  woodwork: wood
+ground:
+- type: rect
+  material: grass
+- type: rect
+  x: 28
+  y: 48
+  w: 8
+  d: 16
+  material: concrete
+  snow: false
+- type: rect
+  x: 4
+  y: 52
+  w: 22
+  d: 12
+  material: paving
+  snow: false
+- type: rect
+  x: 38
+  y: 52
+  w: 22
+  d: 12
+  material: paving
+  snow: false
+- type: rect
+  x: 10
+  y: 4
+  w: 44
+  d: 8
+  material: concrete
+  snow: false
+objects:
+- type: group
+  name: 2020s flats 1
+  x: 8
+  y: 12
+  z: 0
+  objects:
+  - type: storey
+    x: 0
+    y: 0
+    z: 0
+    w: 48
+    d: 32
+    h: 24
+    material: wall_2
+    windows: w,w,0,0,0,d,w,w;0,w,w,0;w,w,d,0,0,w;0,w,w,0
+    window_width: 4;3;4;3
+    door_width: 5
+    window_style: uk_upvc
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 6;8
+  - type: storey
+    x: 0
+    y: 0
+    z: 24
+    w: 48
+    d: 32
+    h: 24
+    z_repeat_count: 3
+    z_repeat_distance: 24
+    material: wall_1
+    windows: w,w,0,0,w,w;0,w,w,0;w,w,w,0,0,w;0,w,w,0
+    window_width: 4;3;4;3
+    window_style: uk_upvc
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 6;8
+  - type: pitched_roof
+    x: 0
+    y: 0
+    z: 96
+    w: 48
+    d: 32
+    pitch: '1:1'
+    orientation: x
+    end1: gable
+    end2: gable
+    overhang: 1
+    fascia: true
+    fascia_material: metalwork
+    roof_material: roof_1
+    wall_material: wall_1
+  - type: storey
+    x: 14
+    y: 32
+    z: 0
+    w: 20
+    d: 10
+    h: 24
+    material: wall_2
+    windows: 0,d,0;0;0;0
+    door_width: 6
+    window_style: uk_aluminium
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 6
+  - type: storey
+    x: 14
+    y: 32
+    z: 24
+    w: 20
+    d: 10
+    h: 24
+    z_repeat_count: 3
+    z_repeat_distance: 24
+    material: wall_2
+    windows: w,w;0;0;0
+    window_width: 6
+    window_height: 14
+    window_style: uk_upvc
+    frame_material: metalwork
+    glass_material: glass
+    feature_spacing: 10
+  - type: pitched_roof
+    x: 14
+    y: 22
+    z: 96
+    w: 20
+    d: 20
+    pitch: '1:1'
+    orientation: y
+    end1: gable
+    end2: gable
+    overhang: 1
+    fascia: true
+    fascia_material: metalwork
+    roof_material: roof_1
+    wall_material: wall_2
+  - type: block
+    x: 16
+    y: 42
+    z: 20
+    w: 16
+    d: 4
+    h: 2
+    material: metalwork
+  - type: group
+    name: Left cantilevered balconies
+    x: 2
+    y: 32
+    z: 24
+    z_repeat_count: 3
+    z_repeat_distance: 24
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 10
+      d: 4
+      h: 2
+      material: metalwork
+    - type: fence
+      x: 0,0,10,10
+      y: 0,4,4,0
+      z: 2
+      h: 12
+      post_spacing: 4
+      post_width: 0.6
+      panel: false
+      rails: 2
+      rail_height: 2
+      closed: false
+      material: metalwork
+  - type: group
+    name: Right cantilevered balconies
+    x: 36
+    y: 32
+    z: 24
+    z_repeat_count: 3
+    z_repeat_distance: 24
+    objects:
+    - type: block
+      x: 0
+      y: 0
+      z: 0
+      w: 10
+      d: 4
+      h: 2
+      material: metalwork
+    - type: fence
+      x: 0,0,10,10
+      y: 0,4,4,0
+      z: 2
+      h: 12
+      post_spacing: 4
+      post_width: 0.6
+      panel: false
+      rails: 2
+      rail_height: 2
+      closed: false
+      material: metalwork
+  - type: solar_panel
+    x: 4
+    y: 0
+    z: 96
+    w: 19
+    d: 16
+    pitch: '1:1'
+    facing: NE
+    z_offset: 3
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 6
+    panel_length: 8
+    hide_views:
+    - 0
+    - 3
+    frame_thickness: 3
+  - type: solar_panel
+    x: 26
+    y: 0
+    z: 96
+    w: 19
+    d: 16
+    pitch: '1:1'
+    facing: NE
+    z_offset: 3
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 6
+    panel_length: 8
+    hide_views:
+    - 0
+    - 3
+  - type: solar_panel
+    x: 2
+    y: 16
+    z: 96
+    w: 13
+    d: 16
+    pitch: '1:1'
+    facing: SW
+    z_offset: 3
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 6
+    panel_length: 8
+    hide_views:
+    - 1
+    - 2
+  - type: solar_panel
+    x: 34
+    y: 16
+    z: 96
+    w: 13
+    d: 16
+    pitch: '1:1'
+    facing: SW
+    z_offset: 3
+    panel_material: glass_2
+    frame_material: metalwork
+    panel_width: 6
+    panel_length: 8
+    hide_views:
+    - 1
+    - 2
+  - type: vertical_cylinder
+    x: 0.4
+    y: 32.3
+    z: 0
+    radius: 0.35
+    h: 92
+    material: metalwork
+  - type: vertical_cylinder
+    x: 47.6
+    y: 32.3
+    z: 0
+    radius: 0.35
+    h: 92
+    material: metalwork
+  - type: vertical_cylinder
+    x: 0.4
+    y: -0.3
+    z: 0
+    radius: 0.35
+    h: 92
+    material: metalwork
+  - type: vertical_cylinder
+    x: 47.6
+    y: -0.3
+    z: 0
+    radius: 0.35
+    h: 92
+    material: metalwork
+- type: block
+  x: 4
+  y: 4
+  z: 0
+  w: 8
+  d: 6
+  h: 6
+  material: woodwork
+- type: block
+  x: 4
+  y: 4
+  z: 6
+  w: 8
+  d: 6
+  h: 2
+  material: metalwork
+- type: block
+  x: 16
+  y: 2
+  z: 0
+  w: 44
+  d: 2
+  h: 4
+  material: foliage_1
+- type: sphere
+  x: 24
+  y: 56
+  z: 2
+  radius: 2
+  material: foliage_2
+- type: sphere
+  x: 40
+  y: 56
+  z: 2
+  radius: 2
+  material: foliage_2

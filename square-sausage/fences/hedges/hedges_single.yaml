@@ -1,0 +1,12 @@
+# Garden/park hedge - single edge (SW)
+output_prefix: "hedges_single"
+canvas_height: 256
+
+objects:
+  - type: wall
+    x: 0,63
+    y: 62,62
+    z: 0
+    h: 12
+    thickness: 2
+    material: foliage_1

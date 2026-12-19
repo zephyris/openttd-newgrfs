@@ -1,0 +1,172 @@
+# Scottish churchyard / graveyard variant 2: mixed perpendicular rows and columns of headstones
+output_prefix: "graveyard_2"
+canvas_height: 256
+
+colours:
+  wall_1: 0x20..0x27;0x10..0x17
+  wall_2: 0x70..0x77
+  roof_1: 0x01..0x08
+  roof_2: 0x46..0x4D
+  woodwork: 0xC6..0xCD
+  metalwork: 0x28..0x2F
+  glass: 0x80..0x87
+
+textures:
+  wall_1: none
+  wall_2: none
+  roof_1: none
+  roof_2: none
+
+objects:
+  # Back row along x (y: 12): 3 headstones + gap + 2 headstones
+  - type: group
+    name: "Back row left"
+    x: 8
+    y: 12
+    z: 0
+    x_repeat_count: 3
+    x_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 4
+        d: 1
+        h: 8
+        material: wall_1
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 8
+        radius: 2
+        length: 1
+        axis: y
+        material: wall_1
+
+  - type: group
+    name: "Back row right"
+    x: 42
+    y: 12
+    z: 0
+    x_repeat_count: 2
+    x_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 4
+        d: 1
+        h: 9
+        material: concrete
+      - type: horizontal_cylinder
+        x: 1.5
+        y: -0.5
+        z: 9
+        radius: 2
+        length: 1
+        axis: y
+        material: concrete
+
+  # Front-left columns along y (x: 12 and x: 26)
+  - type: group
+    name: "Column 1"
+    x: 12
+    y: 26
+    z: 0
+    y_repeat_count: 4
+    y_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 1
+        d: 4
+        h: 8
+        material: wall_2
+      - type: horizontal_cylinder
+        x: -0.5
+        y: 1.5
+        z: 8
+        radius: 2
+        length: 1
+        axis: x
+        material: wall_2
+
+  - type: group
+    name: "Column 2"
+    x: 26
+    y: 26
+    z: 0
+    y_repeat_count: 3
+    y_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 1
+        d: 4
+        h: 7
+        material: concrete
+      - type: horizontal_cylinder
+        x: -0.5
+        y: 1.5
+        z: 7
+        radius: 2
+        length: 1
+        axis: x
+        material: concrete
+
+  # Front-right columns along y (x: 40 and x: 52)
+  - type: group
+    name: "Column 3"
+    x: 40
+    y: 33
+    z: 0
+    y_repeat_count: 3
+    y_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 1
+        d: 4
+        h: 9
+        material: wall_1
+      - type: horizontal_cylinder
+        x: -0.5
+        y: 1.5
+        z: 9
+        radius: 2
+        length: 1
+        axis: x
+        material: wall_1
+
+  - type: group
+    name: "Column 4"
+    x: 52
+    y: 26
+    z: 0
+    y_repeat_count: 4
+    y_repeat_distance: 7
+    objects:
+      - type: block
+        x: 0
+        y: 0
+        z: 0
+        w: 1
+        d: 4
+        h: 8
+        material: wall_2
+      - type: horizontal_cylinder
+        x: -0.5
+        y: 1.5
+        z: 8
+        radius: 2
+        length: 1
+        axis: x
+        material: wall_2

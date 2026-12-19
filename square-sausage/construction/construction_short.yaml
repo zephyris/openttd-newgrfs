@@ -1,0 +1,238 @@
+# Open tubular steel scaffolding with wooden scaffold boards and kickboards
+# Authored on SW (x: 3..61, y: 60..66) and SE (x: 60..66, y: 3..61) so nothing enters
+# the four clipped corner quadrants (-x/-y, -x/y>64, x>64/-y, x>64/y>64):
+#   View 0 (x=0)   = FRONT (SW + SE faces, drawn in front of building)
+#   View 2 (x=128) = BACK  (NW + NE faces, drawn behind building)
+output_prefix: construction_short
+canvas_height: 256
+
+colours:
+  wall_1: 0x10..0x17
+  wall_2: 0x20..0x27
+  metalwork: 0x10..0x17
+  woodwork: 0x20..0x27
+
+textures:
+  wall_1: none
+  wall_2: wood
+  metalwork: none
+  woodwork: wood
+
+objects:
+  # SW scaffolding face (x: 3..61, y: 60..66)
+  - type: group
+    name: SW scaffolding
+    x: 0
+    y: 0
+    z: 0
+    objects:
+      # Working decks at 24-unit storey heights (top at z=24 and z=48) + kickboards
+      - type: group
+        name: SW scaffold decks
+        x: 0
+        y: 0
+        z: 22
+        z_repeat_count: 2
+        z_repeat_distance: 24
+        objects:
+          # Wooden scaffold boards
+          - type: block
+            x: 3
+            y: 60
+            z: 0
+            w: 58
+            d: 6
+            h: 2
+            material: woodwork
+          # Outer wooden kickboard (toe-board)
+          - type: block
+            x: 3
+            y: 65
+            z: 2
+            w: 58
+            d: 1
+            h: 3
+            material: woodwork
+          # Horizontal ledger tube under deck
+          - type: line
+            x: 4,60
+            y: 66,66
+            z: 0,0
+            thickness: 3
+            material: metalwork
+          # Safety handrail tube at waist height above deck
+          - type: line
+            x: 4,60
+            y: 66,66
+            z: 14,14
+            thickness: 3
+            material: metalwork
+          # Horizontal transom tubes connecting inner to outer standards
+          - type: line
+            x: 4,4
+            y: 60,66
+            z: 0,0
+            thickness: 3
+            material: metalwork
+            x_repeat_count: 5
+            x_repeat_distance: 14
+
+      # Inner vertical standards (y=60)
+      - type: line
+        x: 4,4
+        y: 60,60
+        z: 0,72
+        thickness: 4
+        material: metalwork
+        x_repeat_count: 5
+        x_repeat_distance: 14
+
+      # Outer vertical standards (y=66)
+      - type: line
+        x: 4,4
+        y: 66,66
+        z: 0,72
+        thickness: 4
+        material: metalwork
+        x_repeat_count: 5
+        x_repeat_distance: 14
+
+      # Diagonal cross-bracing tubes across outer bays
+      - type: line
+        x: 18,46
+        y: 66,66
+        z: 4,48
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 46,18
+        y: 66,66
+        z: 4,48
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 18,46
+        y: 66,66
+        z: 24,68
+        thickness: 3
+        material: metalwork
+      # Base ledger tie
+      - type: line
+        x: 4,60
+        y: 66,66
+        z: 4,4
+        thickness: 3
+        material: metalwork
+
+  # SE scaffolding face (x: 60..66, y: 3..61)
+  - type: group
+    name: SE scaffolding
+    x: 0
+    y: 0
+    z: 0
+    objects:
+      # Working decks at 24-unit storey heights (top at z=24 and z=48) + kickboards
+      - type: group
+        name: SE scaffold decks
+        x: 0
+        y: 0
+        z: 22
+        z_repeat_count: 2
+        z_repeat_distance: 24
+        objects:
+          # Wooden scaffold boards
+          - type: block
+            x: 60
+            y: 3
+            z: 0
+            w: 6
+            d: 58
+            h: 2
+            material: woodwork
+          # Outer wooden kickboard (toe-board)
+          - type: block
+            x: 65
+            y: 3
+            z: 2
+            w: 1
+            d: 58
+            h: 3
+            material: woodwork
+          # Horizontal ledger tube under deck
+          - type: line
+            x: 66,66
+            y: 4,60
+            z: 0,0
+            thickness: 3
+            material: metalwork
+          # Safety handrail tube at waist height above deck
+          - type: line
+            x: 66,66
+            y: 4,60
+            z: 14,14
+            thickness: 3
+            material: metalwork
+          # Horizontal transom tubes connecting inner to outer standards
+          - type: line
+            x: 60,66
+            y: 4,4
+            z: 0,0
+            thickness: 3
+            material: metalwork
+            y_repeat_count: 5
+            y_repeat_distance: 14
+
+      # Inner vertical standards (x=60)
+      - type: line
+        x: 60,60
+        y: 4,4
+        z: 0,72
+        thickness: 4
+        material: metalwork
+        y_repeat_count: 5
+        y_repeat_distance: 14
+
+      # Outer vertical standards (x=66)
+      - type: line
+        x: 66,66
+        y: 4,4
+        z: 0,72
+        thickness: 4
+        material: metalwork
+        y_repeat_count: 5
+        y_repeat_distance: 14
+
+      # Diagonal cross-bracing tubes across outer bays
+      - type: line
+        x: 66,66
+        y: 18,46
+        z: 4,48
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 66,66
+        y: 46,18
+        z: 4,48
+        thickness: 3
+        material: metalwork
+      - type: line
+        x: 66,66
+        y: 18,46
+        z: 24,68
+        thickness: 3
+        material: metalwork
+      # Base ledger tie
+      - type: line
+        x: 66,66
+        y: 4,60
+        z: 4,4
+        thickness: 3
+        material: metalwork
+
+  # South corner tie standard at (63, 63) staying inside x<=64, y<=64
+  - type: line
+    x: 63,63
+    y: 63,63
+    z: 0,72
+    thickness: 4
+    material: metalwork

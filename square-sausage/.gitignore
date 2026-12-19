@@ -1,0 +1,24 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated pixelbuilding outputs
+*_8bpp.*.png
+*_32bpp.*.png
+*.normal.*.png
+*.material.*.png
+*.shaded.*.png
+*.texture.*.png
+*.palmask.*.png
+*.zbuf.*.png
+.tmp_brands/
+
+# Generated NML and nmlc intermediates
+*.nml
+.nmlcache/
+*.grf.cache
+*.grf.cacheindex
+
+# Release archives
+*.tar
