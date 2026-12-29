@@ -34,9 +34,9 @@ ground:
   snow: false
 - type: rect
   x: 0
-  y: 56
+  y: 52
   w: 64
-  d: 8
+  d: 12
   material: concrete
   snow: false
 objects:
@@ -197,7 +197,7 @@ objects:
         d: 16
         h: 24
         material: wall_1
-        windows: w;w
+        windows: w;0
         window_style: uk_victorian_sash
         feature_spacing: 8
       - type: pitched_roof

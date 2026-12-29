@@ -107,7 +107,7 @@ objects:
   x: 0
   y: 0
   z: 28
-  z_repeat_count: 3
+  z_repeat_count: 2
   z_repeat_distance: 28
   objects:
   - type: block
@@ -158,6 +158,78 @@ objects:
       se: w
       ne: 0,0,0,0,0
       nw: w
+    window_width: 4;5;5;6
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: line
+    x: 26,20
+    y: 15.5,15.5
+    z: 6,2
+    thickness: 2
+    material: metalwork
+  - type: line
+    x: 48.5,48.5
+    y: 42,36
+    z: 6,2
+    thickness: 2
+    material: metalwork
+- type: group
+  name: Inner corner upper storey
+  x: 0
+  y: 0
+  z: 84
+  objects:
+  - type: block
+    x: 0
+    y: 16
+    z: 0
+    w: 48
+    d: 40
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 0
+    y: 16
+    z: 4
+    w: 48
+    d: 40
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,0,0,0,0,0
+      se: w,w,0,w,w
+      ne: w,w,0,w,w,0
+      nw: 0,w,0,0,0
+    window_width: 6;5;5;4
+    window_style: uk_victorian_sash
+    surround_material: wall_2
+    frame_material: woodwork
+    glass_material: glass
+    feature_spacing: 8
+  - type: block
+    x: 8
+    y: 56
+    z: 0
+    w: 40
+    d: 8
+    h: 4
+    material: wall_2
+  - type: storey
+    x: 8
+    y: 56
+    z: 4
+    w: 40
+    d: 8
+    h: 24
+    material: wall_1
+    windows:
+      sw: 0,0,0,w,0
+      se: w
+      ne: 0,0,0,0,0
+      nw: '0'
     window_width: 4;5;5;6
     window_style: uk_victorian_sash
     surround_material: wall_2

@@ -34,15 +34,15 @@ ground:
   snow: false
 - type: rect
   x: 0
-  y: 56
+  y: 52
   w: 64
-  d: 8
+  d: 12
   material: concrete
   snow: false
 - type: rect
   x: 0
   y: 0
-  w: 8
+  w: 12
   d: 64
   material: concrete
   snow: false
@@ -223,7 +223,7 @@ objects:
       d: 16
       h: 24
       material: wall_1
-      windows: w;w
+      windows: w;0
       window_style: uk_victorian_sash
       frame_material: woodwork
       glass_material: glass
@@ -256,9 +256,7 @@ objects:
       d: 8
       h: 24
       material: wall_1
-      windows:
-        nw: w
-        se: '0'
+      windows: 0;w
       window_style: uk_victorian_sash
       frame_material: woodwork
       glass_material: glass

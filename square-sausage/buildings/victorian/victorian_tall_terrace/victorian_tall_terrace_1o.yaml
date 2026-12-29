@@ -54,7 +54,7 @@ objects:
   z: 0
   objects:
   - type: pitched_roof
-    x: 57
+    x: 49
     y: 37
     z: 24
     w: 6
@@ -262,7 +262,7 @@ objects:
     chamfer: W
     chamfer_size: 8
     material: wall_1
-    windows: 0,w,w,0,0,w,0;0,0,0,w,0;0,0,0,0,0,0,w;0,0,w,0,0
+    windows: 0,w,w,0,w,0,0;0,0,0,w,0;0,0,0,0,0,0,w;0,0,w,0,0
     window_width: 6;4;5;6
     window_style: uk_victorian_sash
     surround_material: wall_2
